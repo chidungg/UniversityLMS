@@ -22,7 +22,7 @@ export function SessionStatus() {
   )
 }
 
-export function ProtectedRoute({ roles, allowPasswordChange = false, revalidateOnSamePath = true }) {
+export function ProtectedRoute({ roles, allowPasswordChange = false, revalidateOnSamePath = true, revalidateInBackground = false }) {
   const { user, loading, sessionError, refresh } = useAuth()
   const location = useLocation()
   const sessionCheckKey = revalidateOnSamePath ? location.key : location.pathname
@@ -32,11 +32,12 @@ export function ProtectedRoute({ roles, allowPasswordChange = false, revalidateO
     refresh().then(() => { if (active) setCheckedKey(sessionCheckKey) })
     return () => { active = false }
   }, [sessionCheckKey, refresh])
-  if (loading || sessionError || checkedKey !== sessionCheckKey) return <SessionStatus />
+  const waitingForRouteCheck = checkedKey === null || (!revalidateInBackground && checkedKey !== sessionCheckKey)
+  if (loading || sessionError || waitingForRouteCheck) return <SessionStatus />
   if (!user) return <Navigate to="/login" replace />
   if (roles && !roles.includes(user.role)) return <Navigate to="/403" replace />
   if (user.mustChangePassword && !allowPasswordChange) return <Navigate to="/change-password" replace />
-  return <Outlet />
+  return <Outlet key={revalidateInBackground ? user._id : undefined} />
 }
 
 export function HomeRedirect() {

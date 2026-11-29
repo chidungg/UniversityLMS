@@ -7,6 +7,10 @@ import { StudentCourseLayout } from "../StudentCourseLayout";
 
 export const AnnouncementDetailsPage = () => {
   const { announcementId } = useParams();
+  return <AnnouncementDetails key={announcementId} announcementId={announcementId} />;
+};
+
+const AnnouncementDetails = ({ announcementId }) => {
   const [announcement, setAnnouncement] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

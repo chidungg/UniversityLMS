@@ -33,7 +33,8 @@ export const MessagesWorkspace = ({
   const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [activeThread, setActiveThread] = useState(null);
+  const [thread, setThread] = useState(null);
+  const activeThread = thread?.userId === selectedUserId ? thread.data : null;
   const [threadLoading, setThreadLoading] = useState(false);
   const [threadError, setThreadError] = useState("");
 
@@ -47,6 +48,7 @@ export const MessagesWorkspace = ({
   );
 
   const threadRequestSeq = useRef(0);
+  const sendRequestSeq = useRef(0);
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
@@ -74,7 +76,7 @@ export const MessagesWorkspace = ({
   const fetchThread = useCallback(
     async (targetId) => {
       if (!targetId) {
-        setActiveThread(null);
+        setThread(null);
         setThreadError("");
         setThreadLoading(false);
         return;
@@ -90,7 +92,7 @@ export const MessagesWorkspace = ({
         if (requestSeq !== threadRequestSeq.current) return;
 
         if (res.status === "success") {
-          setActiveThread(res.data);
+          setThread({ userId: targetId, data: res.data });
           setConversations((prev) =>
             prev.map((c) =>
               String(c.user?._id) === String(targetId) ? { ...c, unreadCount: 0 } : c
@@ -99,7 +101,7 @@ export const MessagesWorkspace = ({
         }
       } catch (err) {
         if (requestSeq !== threadRequestSeq.current) return;
-        setActiveThread(null);
+        setThread(null);
         setThreadError(err.message || "Failed to load messages.");
       } finally {
         if (requestSeq === threadRequestSeq.current) {
@@ -115,15 +117,21 @@ export const MessagesWorkspace = ({
   }, [fetchConversations]);
 
   useEffect(() => {
+    setMessageText("");
+    setSending(false);
+    setSendError("");
     if (selectedUserId) {
-      setActiveThread(null);
+      setThread(null);
       fetchThread(selectedUserId);
     } else {
-      threadRequestSeq.current += 1;
-      setActiveThread(null);
+      setThread(null);
       setThreadError("");
       setThreadLoading(false);
     }
+    return () => {
+      threadRequestSeq.current += 1;
+      sendRequestSeq.current += 1;
+    };
   }, [selectedUserId, fetchThread]);
 
   const handleSelectConversation = (contactId) => {
@@ -132,7 +140,7 @@ export const MessagesWorkspace = ({
   };
 
   const handleBackToInbox = () => {
-    setActiveThread(null);
+    setThread(null);
     setThreadError("");
     setSendError("");
     navigate(basePath);
@@ -153,6 +161,7 @@ export const MessagesWorkspace = ({
       return;
     }
 
+    const requestSeq = ++sendRequestSeq.current;
     setSending(true);
     setSendError("");
 
@@ -163,14 +172,14 @@ export const MessagesWorkspace = ({
         content: trimmed,
       });
 
-      if (res.status === "success") {
+      if (requestSeq === sendRequestSeq.current && res.status === "success") {
         setMessageText("");
         await Promise.all([fetchThread(targetId), fetchConversations()]);
       }
     } catch (err) {
-      setSendError(err.message || "Failed to send message.");
+      if (requestSeq === sendRequestSeq.current) setSendError(err.message || "Failed to send message.");
     } finally {
-      setSending(false);
+      if (requestSeq === sendRequestSeq.current) setSending(false);
     }
   };
 

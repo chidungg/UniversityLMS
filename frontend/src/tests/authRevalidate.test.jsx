@@ -1,11 +1,22 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
-import { MemoryRouter, Routes, Route } from "react-router-dom";
+import { Link, MemoryRouter, Outlet, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "../app/AuthContext";
 import { ProtectedRoute } from "../features/auth/SessionControls";
 import { AssignmentDetailsPage } from "../pages/student/AssignmentDetailsPage";
 import { authApi } from "../services/http";
 import { api } from "../services/api";
+
+const studentSession = {
+  user: {
+    _id: "student_1",
+    email: "student01@lms-demo.test",
+    fullName: "Alice Johnson",
+    role: "Student",
+    isActive: true,
+    mustChangePassword: false,
+  },
+};
 
 vi.mock("../services/http", async (importOriginal) => {
   const actual = await importOriginal();
@@ -27,19 +38,10 @@ vi.mock("../services/api", () => ({
   },
 }));
 
-describe("AuthContext background revalidation preserves assignment file upload state", () => {
+describe("Student session revalidation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    authApi.me.mockResolvedValue({
-      user: {
-        _id: "student_1",
-        email: "student01@lms-demo.test",
-        fullName: "Alice Johnson",
-        role: "Student",
-        isActive: true,
-        mustChangePassword: false,
-      },
-    });
+    authApi.me.mockResolvedValue(studentSession);
     api.getAssignmentDetails.mockResolvedValue({
       status: "success",
       data: {
@@ -117,5 +119,47 @@ describe("AuthContext background revalidation preserves assignment file upload s
     await waitFor(() => {
       expect(screen.getByText("Login Page")).toBeDefined();
     });
+  });
+
+  it("blocks initial access, keeps the shell during later checks, and redirects when the session expires", async () => {
+    let completeInitialCheck;
+    authApi.me.mockReturnValue(new Promise((resolve) => { completeInitialCheck = resolve; }));
+
+    render(
+      <MemoryRouter initialEntries={["/student/courses"]}>
+        <AuthProvider>
+          <Routes>
+            <Route element={<ProtectedRoute roles={["Student"]} revalidateOnSamePath={false} revalidateInBackground />}>
+              <Route path="/student" element={<><nav><Link to="dashboard">Dashboard</Link></nav><Outlet /></>}>
+                <Route path="courses" element={<h1>My Courses</h1>} />
+                <Route path="dashboard" element={<h1>Dashboard</h1>} />
+              </Route>
+            </Route>
+            <Route path="/login" element={<h1>Sign in</h1>} />
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole("status").textContent).toBe("Checking session…");
+    expect(screen.queryByRole("heading", { name: "My Courses" })).toBeNull();
+
+    await act(async () => { completeInitialCheck(studentSession); });
+    await screen.findByRole("heading", { name: "My Courses" });
+    const navigation = screen.getByRole("navigation");
+    const initialRequests = authApi.me.mock.calls.length;
+
+    let expireSession;
+    authApi.me.mockReturnValueOnce(new Promise((_, reject) => { expireSession = reject; }));
+    fireEvent.click(screen.getByRole("link", { name: "Dashboard" }));
+
+    expect(await screen.findByRole("heading", { name: "Dashboard" })).toBeDefined();
+    expect(screen.getByRole("navigation")).toBe(navigation);
+    expect(authApi.me).toHaveBeenCalledTimes(initialRequests + 1);
+    expect(screen.queryByText("Checking session…")).toBeNull();
+
+    await act(async () => { expireSession(Object.assign(new Error("Unauthorized"), { status: 401 })); });
+    expect(await screen.findByRole("heading", { name: "Sign in" })).toBeDefined();
+    expect(screen.queryByRole("navigation")).toBeNull();
   });
 });

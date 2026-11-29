@@ -63,7 +63,7 @@ export const AppRouter = () => {
 
         {/* Student Workspace Routes */}
         <Route element={<StudentCourseOutlinePreferences />}>
-          <Route element={<ProtectedRoute roles={["Student"]} revalidateOnSamePath={false} />}>
+          <Route element={<ProtectedRoute roles={["Student"]} revalidateOnSamePath={false} revalidateInBackground />}>
             <Route path="/student" element={<AppShell />}>
               <Route index element={<Navigate to="courses" replace />} />
               <Route path="dashboard" element={<DashboardPage />} />

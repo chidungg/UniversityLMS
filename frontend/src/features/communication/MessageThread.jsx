@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { ArrowLeft, MessageSquare, Plus, User } from "lucide-react";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
@@ -35,11 +35,14 @@ export const MessageThread = ({
   emptySelectionDescription,
   isMobileHidden,
 }) => {
-  const messagesEndRef = useRef(null);
+  const messageHistoryRef = useRef(null);
 
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView?.({ behavior: "smooth" });
-  }, [activeThread?.messages?.length, selectedUserId]);
+  useLayoutEffect(() => {
+    const messageHistory = messageHistoryRef.current;
+    if (messageHistory && !threadLoading) {
+      messageHistory.scrollTop = messageHistory.scrollHeight;
+    }
+  }, [activeThread?.messages?.length, selectedUserId, threadLoading]);
 
   return (
     <section
@@ -128,6 +131,7 @@ export const MessageThread = ({
           </div>
 
           <div
+            ref={messageHistoryRef}
             role="log"
             aria-label="Message history"
             tabIndex={0}
@@ -190,7 +194,6 @@ export const MessageThread = ({
                 );
               })
             )}
-            <div ref={messagesEndRef} />
           </div>
 
           <MessageComposer

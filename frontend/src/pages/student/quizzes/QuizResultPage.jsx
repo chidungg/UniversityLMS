@@ -22,6 +22,10 @@ import { courseActivityId } from "../courseActivities";
 
 export const QuizResultPage = () => {
   const { attemptId } = useParams();
+  return <QuizResult key={attemptId} attemptId={attemptId} />;
+};
+
+const QuizResult = ({ attemptId }) => {
   const { state } = useLocation();
   const [result, setResult] = useState(null);
   const [quizCourse, setQuizCourse] = useState(null);

@@ -53,7 +53,8 @@ export const Topbar = () => {
       <header className="student-header">
         <div className="student-header-inner">
           <Link to="/student/courses" className="student-brand">
-            University LMS
+            <img className="student-brand-logo" src="/logoUTE.webp" alt="HCM-UTE" width="82" height="82" />
+            <span>University LMS</span>
           </Link>
 
           <nav className="student-primary-nav" aria-label="Student navigation">
