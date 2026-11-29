@@ -97,6 +97,10 @@
   min-width: 0;
 }
 
+.session-password input[type="password"]::-ms-reveal {
+  display: none;
+}
+
 .session-page button,
 .session-logout button {
   height: 38px;

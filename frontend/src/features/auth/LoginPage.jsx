@@ -246,7 +246,17 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const path = location.pathname
   const [recoveryEmail, setRecoveryEmail] = useState(() => path === '/forgot-password' ? '' : null)
+  const [checkedPasswordChange, setCheckedPasswordChange] = useState(null)
+  const passwordChangeKey = path === '/login' && location.state?.passwordChanged ? location.key : null
+  const checkingPasswordChange = passwordChangeKey && checkedPasswordChange !== passwordChangeKey
   const main = useRef(null)
+
+  useEffect(() => {
+    if (!passwordChangeKey) return
+    let current = true
+    refresh().then(() => { if (current) setCheckedPasswordChange(passwordChangeKey) })
+    return () => { current = false }
+  }, [passwordChangeKey, refresh])
 
   useEffect(() => {
     if (path === '/forgot-password') {
@@ -254,10 +264,10 @@ export default function LoginPage() {
     } else if (path === '/login') {
       setRecoveryEmail(null)
     }
-    if (path !== '/forgot-password') {
+    if (path !== '/forgot-password' && !checkingPasswordChange) {
       requestAnimationFrame(() => main.current?.focus())
     }
-  }, [path])
+  }, [path, checkingPasswordChange])
 
   const isLogin = path === '/' || path === '/login' || path === '/forgot-password'
   const isSupport = path === '/support'
@@ -275,7 +285,7 @@ export default function LoginPage() {
     navigate(destination, { replace: true })
   }
 
-  if (loading) return <SessionStatus />
+  if (loading || checkingPasswordChange) return <SessionStatus />
   if (user) return <Navigate to={user.mustChangePassword ? '/change-password' : roleRoutes[user.role]} replace />
 
   return (

@@ -15,6 +15,7 @@ export const MessagesWorkspace = ({
   breadcrumbs,
   title,
   emptySelectionDescription,
+  showEmptyThreadAction = true,
   recipientLabel,
   recipientPlaceholder,
   emptyRecipientsMessage,
@@ -232,7 +233,7 @@ export const MessagesWorkspace = ({
           threadError={threadError}
           onRetryThread={() => fetchThread(selectedUserId)}
           onBackToInbox={handleBackToInbox}
-          onOpenNewModal={() => setShowNewModal(true)}
+          onOpenNewModal={showEmptyThreadAction ? () => setShowNewModal(true) : undefined}
           messageText={messageText}
           onMessageTextChange={(val) => {
             setMessageText(val);

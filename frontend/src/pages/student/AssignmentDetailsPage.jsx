@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import {
   Clock,
   Award,
@@ -20,9 +20,17 @@ import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { Modal } from "../../components/ui/Modal";
 import { getCourseTheme } from "../../utils/courseThemes";
+import { studentCoursePath } from "./studentCoursePath";
+import { StudentCourseLayout } from "./StudentCourseLayout";
+import { courseActivityId } from "./courseActivities";
 
 export const AssignmentDetailsPage = () => {
   const { assignmentId } = useParams();
+  return <AssignmentDetails key={assignmentId} assignmentId={assignmentId} />;
+};
+
+function AssignmentDetails({ assignmentId }) {
+  const { state } = useLocation();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -108,13 +116,16 @@ export const AssignmentDetailsPage = () => {
     return <LoadingSpinner message="Loading assignment..." />;
   }
 
+  const courseId = data?.courseId?._id || state?.courseId;
+  const assignmentsPath = studentCoursePath(courseId, "assignments");
+
   if (error) {
     return (
       <div className="lms-page">
         <Breadcrumb
           items={[
-            { label: "Dashboard", to: "/student/dashboard" },
-            { label: "Assignments", to: "/student/assignments" },
+            { label: "My Courses", to: "/student/courses" },
+            { label: "Assignments", to: assignmentsPath },
             { label: "Assignment Details" },
           ]}
         />
@@ -132,15 +143,15 @@ export const AssignmentDetailsPage = () => {
   const SubjectIcon = theme.icon;
 
   return (
-    <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/student/dashboard" },
-          { label: "Assignments", to: "/student/assignments" },
-          { label: data.title },
-        ]}
-      />
-
+    <StudentCourseLayout
+      courseId={courseId}
+      currentActivity={courseActivityId({ activityType: "assignments", _id: assignmentId })}
+      breadcrumbs={[
+        { label: "My Courses", to: "/student/courses" },
+        { label: "Assignments", to: assignmentsPath },
+        { label: data.title },
+      ]}
+    >
       <section className="lms-card lms-card-accent" style={{ gap: "14px", padding: "20px 22px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           <span className="lms-course-code">
@@ -378,6 +389,6 @@ export const AssignmentDetailsPage = () => {
           Your submission will be recorded with the current server timestamp.
         </p>
       </Modal>
-    </div>
+    </StudentCourseLayout>
   );
-};
+}

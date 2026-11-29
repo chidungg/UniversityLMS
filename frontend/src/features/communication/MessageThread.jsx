@@ -55,9 +55,11 @@ export const MessageThread = ({
           <p style={{ fontSize: "13px", lineHeight: 1.5, marginBottom: "14px" }}>
             {emptySelectionDescription}
           </p>
-          <Button variant="primary" size="sm" icon={Plus} onClick={onOpenNewModal}>
-            New Message
-          </Button>
+          {onOpenNewModal && (
+            <Button variant="primary" size="sm" icon={Plus} onClick={onOpenNewModal}>
+              New Message
+            </Button>
+          )}
         </div>
       ) : threadLoading && !activeThread ? (
         <div style={{ margin: "auto", padding: "32px" }}>

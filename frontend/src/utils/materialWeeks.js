@@ -6,6 +6,24 @@ export function getMaterialWeek(title) {
   return Number.isSafeInteger(week) && week > 0 ? week : null;
 }
 
+export function getMaterialTitle(title) {
+  return getMaterialWeek(title) === null ? title : title.trim().replace(weekPrefix, "");
+}
+
+export function groupMaterialsByWeek(items, unassignedLabel) {
+  const itemsByWeek = new Map();
+  for (const item of items) {
+    const week = getMaterialWeek(item.title);
+    if (!itemsByWeek.has(week)) itemsByWeek.set(week, []);
+    itemsByWeek.get(week).push(item);
+  }
+  return [...itemsByWeek].sort(([first], [second]) => (first ?? 0) - (second ?? 0)).map(([week, items]) => ({
+    week,
+    label: week === null ? unassignedLabel : `Week ${String(week).padStart(2, "0")}`,
+    items,
+  }));
+}
+
 export function titleWithWeek(title, selectedWeek) {
   const original = title.trim();
   const week = getMaterialWeek(original);

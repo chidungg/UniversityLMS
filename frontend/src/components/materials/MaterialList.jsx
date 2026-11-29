@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import { getMaterialWeek } from "../../utils/materialWeeks";
+import { groupMaterialsByWeek } from "../../utils/materialWeeks";
 import "./materialList.css";
 
 export function WeekViewToggle({ byWeek, onChange, allLabel = "All Materials" }) {
@@ -25,33 +25,26 @@ export function WeekViewToggle({ byWeek, onChange, allLabel = "All Materials" })
   );
 }
 
-export function WeekList({ items, byWeek, expandAll, singular = "material", plural = "materials", unassignedHint, children }) {
+export function WeekList({
+  items, byWeek, expandAll, openFirstWeek = false, getGroupId,
+  singular = "material", plural = "materials", unassignedHint, unassignedLabel = "Uncategorized", children,
+}) {
   if (!byWeek) return children(items);
-
-  const itemsByWeek = new Map();
-  const uncategorized = [];
-
-  for (const item of items) {
-    const week = getMaterialWeek(item.title);
-    if (week === null) {
-      uncategorized.push(item);
-    } else {
-      if (!itemsByWeek.has(week)) itemsByWeek.set(week, []);
-      itemsByWeek.get(week).push(item);
-    }
-  }
-
-  const groups = [...itemsByWeek.entries()].sort(([firstWeek], [secondWeek]) => firstWeek - secondWeek);
-  if (uncategorized.length) groups.unshift([null, uncategorized]);
-
+  const groups = groupMaterialsByWeek(items, unassignedLabel);
+  const firstWeek = groups.find(({ week }) => week !== null)?.week;
   return (
     <div className="material-week-list">
-      {unassignedHint && !itemsByWeek.size && <p className="week-assignment-hint">{unassignedHint}</p>}
-      {groups.map(([week, items], index) => (
-        <details className="material-week-group" key={week ?? "uncategorized"} open={expandAll || index === 0}>
+      {unassignedHint && firstWeek === undefined && <p className="week-assignment-hint">{unassignedHint}</p>}
+      {groups.map(({ week, label, items }, index) => (
+        <details
+          className="material-week-group"
+          key={week ?? "uncategorized"}
+          id={getGroupId?.(week)}
+          open={expandAll || index === 0 || (openFirstWeek && week === firstWeek)}
+        >
           <summary>
             <ChevronRight size={16} aria-hidden="true" />
-            <span>{week === null ? "Uncategorized" : `Week ${String(week).padStart(2, "0")}`}</span>
+            <span>{label}</span>
             <span className="material-week-count">
               {items.length} {items.length === 1 ? singular : plural}
             </span>

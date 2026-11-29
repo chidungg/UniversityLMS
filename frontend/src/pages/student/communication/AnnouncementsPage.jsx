@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   Search,
   FolderX,
@@ -21,6 +21,7 @@ import { ErrorBanner } from "../../../components/ui/ErrorBanner";
 import { getCourseTheme } from "../../../utils/courseThemes";
 
 export const AnnouncementsPage = () => {
+  const { courseId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCourseId = searchParams.get("courseId") || "";
 
@@ -34,6 +35,7 @@ export const AnnouncementsPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeAnnouncement, setActiveAnnouncement] = useState(null);
   const [modalError, setModalError] = useState("");
+  const activeCourseId = courseId || selectedCourse;
 
   const fetchEnrolledCourses = useCallback(async () => {
     try {
@@ -51,7 +53,7 @@ export const AnnouncementsPage = () => {
     setError("");
     try {
       const params = {};
-      if (selectedCourse) params.courseId = selectedCourse;
+      if (activeCourseId) params.courseId = activeCourseId;
       if (searchQuery.trim()) params.q = searchQuery.trim();
 
       const res = await api.getAnnouncements(params);
@@ -63,11 +65,11 @@ export const AnnouncementsPage = () => {
     } finally {
       setLoading(false);
     }
-  }, [selectedCourse, searchQuery]);
+  }, [activeCourseId, searchQuery]);
 
   useEffect(() => {
-    fetchEnrolledCourses();
-  }, [fetchEnrolledCourses]);
+    if (!courseId) fetchEnrolledCourses();
+  }, [courseId, fetchEnrolledCourses]);
 
   useEffect(() => {
     fetchAnnouncements();
@@ -99,16 +101,13 @@ export const AnnouncementsPage = () => {
 
   return (
     <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/student/dashboard" },
-          { label: "Announcements" },
-        ]}
-      />
+      {!courseId && (
+        <Breadcrumb items={[{ label: "My Courses", to: "/student/courses" }, { label: "Announcements" }]} />
+      )}
 
       <div className="lms-page-header">
         <div className="lms-page-header-left">
-          <h1>Course Announcements &amp; Notices</h1>
+          {courseId ? <h2>Announcements</h2> : <h1>Course Announcements</h1>}
         </div>
 
         <div className="lms-toolbar-group">
@@ -130,7 +129,7 @@ export const AnnouncementsPage = () => {
       </div>
 
       <div className="lms-toolbar">
-        <div style={{ flex: 1, minWidth: "240px", maxWidth: "460px" }}>
+        <div style={{ flex: 1, minWidth: "min(240px, 100%)", maxWidth: "460px" }}>
           <Input
             icon={Search}
             aria-label="Search notices"
@@ -141,7 +140,7 @@ export const AnnouncementsPage = () => {
         </div>
 
         <div className="lms-toolbar-controls">
-          <div style={{ width: "240px" }}>
+          {!courseId && <div style={{ width: "min(240px, 100%)" }}>
             <Select
               aria-label="Filter by course"
               value={selectedCourse}
@@ -157,7 +156,7 @@ export const AnnouncementsPage = () => {
                 </option>
               ))}
             </Select>
-          </div>
+          </div>}
 
           {(searchQuery || selectedCourse || unreadOnly) && (
             <Button
@@ -190,7 +189,7 @@ export const AnnouncementsPage = () => {
               ? "Switch to 'All Notices' to review past announcements."
               : searchQuery || selectedCourse
                 ? "No announcements matched your current filters."
-                : "No announcements have been posted for your enrolled courses yet."
+                : courseId ? "No announcements have been posted for this course yet." : "No announcements have been posted for your enrolled courses yet."
           }
           actionLabel={unreadOnly ? "Show All Notices" : searchQuery || selectedCourse ? "Clear Filters" : undefined}
           onAction={() => {
@@ -218,11 +217,11 @@ export const AnnouncementsPage = () => {
               >
                 <div className="lms-card-head">
                   <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <span className="lms-course-code">
+                    {!courseId && <span className="lms-course-code">
                       <SubjectIcon size={13} aria-hidden="true" />
                       {courseCode || "Course"}
                       {ann.courseId?.courseName ? ` — ${ann.courseId.courseName}` : ""}
-                    </span>
+                    </span>}
 
                     <span style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "5px" }}>
                       <User size={13} aria-hidden="true" />

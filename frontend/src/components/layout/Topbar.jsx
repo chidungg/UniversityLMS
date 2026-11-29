@@ -1,116 +1,101 @@
-import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, Menu, LogOut, ChevronRight, User as UserIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { ChevronDown, MessagesSquare, Search, UserRound } from "lucide-react";
 import { useAuth } from "../../app/AuthContext";
-import { Badge } from "../ui/Badge";
+import { ChangePasswordDialog } from "../../features/auth/AuthenticationPage";
 
-export const Topbar = ({ onToggleSidebar }) => {
+export const Topbar = () => {
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { user, logout } = useAuth();
-  const [searchQuery, setSearchQuery] = useState("");
+  const account = useRef(null);
+  const accountSummary = useRef(null);
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
-
-  const isSearchPage = pathname.startsWith("/student/search");
   const displayName = user?.fullName?.trim() || "Student Account";
-  const initials =
-    displayName
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part[0])
-      .join("")
-      .toUpperCase() || "";
 
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/student/search?q=${encodeURIComponent(searchQuery.trim())}`);
+  useEffect(() => {
+    account.current.open = false;
+  }, [pathname]);
+
+  useEffect(() => {
+    const disclosure = account.current;
+    function dismiss(event) {
+      if (!disclosure.contains(event.target)) disclosure.open = false;
     }
-  };
 
-  const handleLogout = async () => {
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, []);
+
+  function openPasswordDialog() {
+    account.current.open = false;
+    accountSummary.current.focus();
+    setPasswordDialogOpen(true);
+  }
+
+  async function signOut() {
     if (loggingOut) return;
     setLoggingOut(true);
     setLogoutError("");
     try {
       await logout();
       navigate("/login");
-    } catch (err) {
-      setLogoutError(err.message || "Unable to sign out. Please try again.");
+    } catch (error) {
+      setLogoutError(error.message || "Unable to sign out. Please try again.");
       setLoggingOut(false);
     }
-  };
+  }
 
   return (
-    <header className="lms-topbar">
-      <div className="lms-topbar-left">
-        <button
-          type="button"
-          onClick={onToggleSidebar}
-          className="lms-mobile-toggle"
-          aria-label="Toggle navigation"
-        >
-          <Menu size={18} />
-        </button>
+    <>
+      <header className="student-header">
+        <div className="student-header-inner">
+          <Link to="/student/courses" className="student-brand">
+            University LMS
+          </Link>
 
-        {isSearchPage ? (
-          <nav className="lms-topbar-breadcrumb" aria-label="Workspace location">
-            <Link to="/student/dashboard">Student Portal</Link>
-            <ChevronRight size={14} aria-hidden="true" />
-            <span aria-current="page">Search</span>
+          <nav className="student-primary-nav" aria-label="Student navigation">
+            <NavLink to="/student/courses">My Courses</NavLink>
+            <NavLink to="/student/dashboard">Dashboard</NavLink>
           </nav>
-        ) : (
-          <form onSubmit={handleSearchSubmit} className="lms-topbar-search">
-            <Search size={15} className="lms-topbar-search-icon" aria-hidden="true" />
-            <input
-              type="search"
-              aria-label="Search courses, materials, assignments"
-              placeholder="Search courses, materials, assignments..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </form>
-        )}
-      </div>
 
-      <div className="lms-topbar-right">
-        <div className="lms-topbar-user">
-          <span className="lms-avatar" aria-hidden="true">
-            {initials || <UserIcon size={15} />}
-          </span>
-          <div className="lms-topbar-user-info">
-            <span className="lms-topbar-user-name">{displayName}</span>
-            <div className="lms-topbar-user-meta">
-              {user?.email && <span>{user.email}</span>}
-              <Badge variant="DEFAULT" label="Student" size="sm" showDot={false} />
-            </div>
+          <div className="student-header-tools">
+            <NavLink className="student-header-tool" to="/student/messages" aria-label="Messages" title="Messages">
+              <MessagesSquare size={19} aria-hidden="true" />
+            </NavLink>
+            <Link className="student-header-tool" to="/student/search" aria-label="Search coursework" title="Search coursework">
+              <Search size={19} aria-hidden="true" />
+            </Link>
+            <details
+              className="student-account"
+              ref={account}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && event.currentTarget.open) {
+                  event.currentTarget.open = false;
+                  accountSummary.current.focus();
+                }
+              }}
+            >
+              <summary ref={accountSummary} aria-label={`Account options for ${displayName}`}>
+                <UserRound size={18} aria-hidden="true" />
+                <span>{displayName}</span>
+                <ChevronDown size={15} aria-hidden="true" />
+              </summary>
+              <div className="student-account-panel">
+                {user?.email && <span>{user.email}</span>}
+                <button type="button" aria-haspopup="dialog" onClick={openPasswordDialog}>Change password</button>
+                <button type="button" disabled={loggingOut} onClick={signOut}>
+                  {loggingOut ? "Signing out…" : "Log out"}
+                </button>
+              </div>
+            </details>
           </div>
         </div>
-
-        <span className="lms-topbar-divider" aria-hidden="true" />
-
-        <Link className="lms-topbar-link" to="/change-password">
-          Change password
-        </Link>
-
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={loggingOut}
-          aria-label={loggingOut ? "Signing out…" : "Log out"}
-          className="lms-topbar-logout"
-        >
-          <LogOut size={15} aria-hidden="true" />
-          <span>{loggingOut ? "Signing out…" : "Log out"}</span>
-        </button>
-
-        {logoutError && (
-          <span role="alert" className="lms-topbar-error">
-            {logoutError}
-          </span>
-        )}
-      </div>
-    </header>
+        {logoutError && <p role="alert" className="student-logout-error">{logoutError}</p>}
+      </header>
+      {passwordDialogOpen && <ChangePasswordDialog onDismiss={() => setPasswordDialogOpen(false)} />}
+    </>
   );
 };

@@ -11,6 +11,9 @@ async function signIn(page, email) {
 }
 
 async function signOut(page) {
+  if (new URL(page.url()).pathname.startsWith("/student/")) {
+    await page.getByLabel(/Account options for/).click();
+  }
   await page.getByRole("button", { name: /Log out|Đăng xuất/i }).click();
   await expect(page).toHaveURL(/\/login/);
 }
@@ -61,8 +64,9 @@ test("live E2E: bidirectional Instructor <-> Student Announcements and Messaging
   await signIn(page, "student.a@comm-e2e.test");
   await expect(page).toHaveURL(/\/student\//);
 
+  await page.getByRole("link", { name: /COMM-101.*Distributed Systems/ }).click();
   await page.getByRole("link", { name: "Announcements", exact: true }).click();
-  await expect(page).toHaveURL(/\/student\/announcements$/);
+  await expect(page).toHaveURL(/\/student\/courses\/[^/]+\/announcements$/);
   await expect(page.getByText(annTitle)).toBeVisible();
 
   await page.getByRole("button", { name: annTitle }).click();

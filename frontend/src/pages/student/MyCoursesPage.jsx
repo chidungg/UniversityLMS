@@ -1,154 +1,145 @@
-import { useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
-import { Search, ArrowRight, FolderX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
+import { Search } from "lucide-react";
 import { api } from "../../services/api";
-import { Breadcrumb } from "../../components/ui/Breadcrumb";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
+import { Select } from "../../components/ui/Select";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
-import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
-import { getCourseTheme } from "../../utils/courseThemes";
 
-const STATUS_TABS = [
-  { id: "all", label: "All Courses" },
-  { id: "active", label: "Active" },
-  { id: "inactive", label: "Inactive" },
+const courseStatuses = [
+  { value: "all", label: "All statuses" },
+  { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
 ];
 
 export const MyCoursesPage = () => {
-  const [courses, setCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [params, setParams] = useSearchParams();
+  const { key: locationKey } = useLocation();
+  const navigationType = useNavigationType();
+  const [previousLocationKey, setPreviousLocationKey] = useState(locationKey);
+  const [queryDraft, setQueryDraft] = useState(null);
+  const [result, setResult] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const searchInput = useRef(null);
 
-  const fetchCourses = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const res = await api.getCourses({ q: searchQuery, status: statusFilter });
-      if (res.status === "success") {
-        setCourses(res.data);
-      }
-    } catch (err) {
-      setError(err.message || "Failed to load enrolled courses.");
-    } finally {
-      setLoading(false);
-    }
-  }, [searchQuery, statusFilter]);
+  if (previousLocationKey !== locationKey) {
+    setPreviousLocationKey(locationKey);
+    if (navigationType !== "REPLACE") setQueryDraft(null);
+  }
+
+  const query = queryDraft ?? params.get("q") ?? "";
+  const search = query.trim();
+  const status = courseStatuses.find(({ value }) => value === params.get("status"))?.value ?? "all";
+  const hasFilters = Boolean(query) || status !== "all";
 
   useEffect(() => {
-    fetchCourses();
-  }, [fetchCourses]);
+    let current = true;
+    const timer = setTimeout(() => {
+      api.getCourses({ q: search, status })
+        .then(({ data }) => {
+          if (current) setResult({ search, status, retry, courses: data });
+        })
+        .catch((error) => {
+          if (current) setResult({ search, status, retry, error });
+        });
+    }, search ? 180 : 0);
+    return () => {
+      current = false;
+      clearTimeout(timer);
+    };
+  }, [search, status, retry]);
 
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    fetchCourses();
-  };
+  const loaded = result?.search === search && result?.status === status && result?.retry === retry;
+  const courses = loaded ? result.courses : [];
+
+  function setFilters(nextQuery, nextStatus) {
+    const next = new URLSearchParams(params);
+    if (nextQuery) next.set("q", nextQuery);
+    else next.delete("q");
+    if (nextStatus !== "all") next.set("status", nextStatus);
+    else next.delete("status");
+    setParams(next, { replace: true });
+  }
 
   return (
-    <div className="lms-page">
-      <Breadcrumb items={[{ label: "Dashboard", to: "/student/dashboard" }, { label: "My Courses" }]} />
+    <div className="student-courses-page">
+      <header className="student-page-heading">
+        <h1>My Courses</h1>
+      </header>
 
-      <div className="lms-page-header">
-        <div className="lms-page-header-left">
-          <div className="lms-page-title-row">
-            <h1>My Enrolled Courses</h1>
-            {!loading && !error && <span className="lms-count-tag">{courses.length}</span>}
-          </div>
-        </div>
-      </div>
-
-      <div className="lms-toolbar">
-        <div className="lms-toolbar-group">
-          {STATUS_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setStatusFilter(tab.id)}
-              className={`lms-pill-tab ${statusFilter === tab.id ? "active" : ""}`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <form onSubmit={handleSearchSubmit} style={{ width: "min(280px, 100%)" }}>
+      <div className="student-course-catalog">
+        <div className="student-course-toolbar">
           <Input
+            ref={searchInput}
+            type="search"
             icon={Search}
             aria-label="Search courses"
-            placeholder="Search by code or title..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by course name or code"
+            value={query}
+            onChange={(event) => {
+              const value = event.target.value;
+              setQueryDraft(value);
+              setFilters(value, status);
+            }}
           />
-        </form>
-      </div>
-
-      {loading ? (
-        <LoadingSpinner message="Loading your courses..." />
-      ) : error ? (
-        <ErrorBanner message={error} onRetry={fetchCourses} />
-      ) : courses.length === 0 ? (
-        <EmptyState
-          icon={FolderX}
-          title={searchQuery ? "No matching courses found" : "No enrolled courses"}
-          description={
-            searchQuery
-              ? "No enrolled courses matched your search query."
-              : "You are not enrolled in any courses yet."
-          }
-          actionLabel={searchQuery || statusFilter !== "all" ? "Reset Filters" : undefined}
-          onAction={() => {
-            setSearchQuery("");
-            setStatusFilter("all");
-            api.getCourses({ q: "", status: "all" }).then((res) => setCourses(res.data));
-          }}
-        />
-      ) : (
-        <div className="lms-grid-cards-wide">
-          {courses.map((course) => {
-            const theme = getCourseTheme(course);
-            const ThemeIcon = theme.icon;
-
-            return (
-              <article key={course._id} className="lms-card lms-card-accent lms-card-clickable">
-                <div className="lms-card-head">
-                  <span className="lms-course-code">
-                    <ThemeIcon size={13} aria-hidden="true" />
-                    {course.courseCode}
-                  </span>
-                  <Badge variant={course.isActive ? "ACTIVE" : "INACTIVE"} size="sm" />
-                </div>
-
-                <h2 className="lms-card-title">
-                  <Link to={`/student/courses/${course._id}`}>{course.courseName}</Link>
-                </h2>
-
-                {course.description && <p className="lms-clamp-2">{course.description}</p>}
-
-                <div className="lms-info-box tabular-nums" style={{ padding: "8px 12px", fontSize: "12px" }}>
-                  {course.materialCount ?? 0} Materials · {course.assignmentCount ?? 0} Assignments
-                </div>
-
-                <div className="lms-card-footer">
-                  <Link to={`/student/courses/${course._id}`} style={{ flex: 1 }}>
-                    <Button variant="primary" size="sm" style={{ width: "100%" }}>
-                      Enter Course
-                    </Button>
-                  </Link>
-                  <Link to={`/student/courses/${course._id}/materials`}>
-                    <Button variant="secondary" size="sm" icon={ArrowRight}>
-                      Materials
-                    </Button>
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+          <Select
+            aria-label="Course status"
+            options={courseStatuses}
+            value={status}
+            onChange={(event) => setFilters(query, event.target.value)}
+          />
+          {hasFilters && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                setQueryDraft("");
+                setFilters("", "all");
+                searchInput.current?.focus();
+              }}
+            >
+              Clear filters
+            </Button>
+          )}
         </div>
-      )}
+
+        {!loaded ? (
+          <LoadingSpinner message="Loading courses…" />
+        ) : result.error ? (
+          <ErrorBanner message={result.error.message || "Unable to load courses."} onRetry={() => setRetry(retry + 1)} />
+        ) : courses.length === 0 ? (
+          <p className="student-course-empty" role="status">
+            {hasFilters ? "No matching courses" : "No enrolled courses"}
+          </p>
+        ) : (
+          <ul className="student-course-grid">
+            {courses.map((course) => (
+              <li key={course._id}>
+                <Link className="student-course-card" to={`/student/courses/${course._id}`}>
+                  <img
+                    className="student-course-card-banner"
+                    src="/banner_lms.png"
+                    alt=""
+                    width="2336"
+                    height="744"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="student-course-card-body">
+                    <h2>{course.courseName}</h2>
+                    <div className="student-course-card-meta">
+                      <span>{course.courseCode}</span>
+                      {course.isActive === false && <Badge variant="INACTIVE" size="sm" showDot={false} />}
+                    </div>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 };

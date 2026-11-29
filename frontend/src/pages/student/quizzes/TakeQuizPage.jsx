@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useLocation, useParams, useNavigate } from "react-router-dom";
 import {
   Clock,
   AlertTriangle,
@@ -13,14 +13,20 @@ import { Button } from "../../../components/ui/Button";
 import { Modal } from "../../../components/ui/Modal";
 import { LoadingSpinner } from "../../../components/ui/LoadingSpinner";
 import { ErrorBanner } from "../../../components/ui/ErrorBanner";
+import { studentCoursePath } from "../studentCoursePath";
+import { StudentCourseLayout } from "../StudentCourseLayout";
+import { courseActivityId } from "../courseActivities";
 
 export const TakeQuizPage = () => {
   const { quizId } = useParams();
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const [quizData, setQuizData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const courseId = quizData?.course?._id || state?.courseId;
+  const quizzesPath = studentCoursePath(courseId, "quizzes");
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -61,13 +67,13 @@ export const TakeQuizPage = () => {
     try {
       const res = await api.submitQuiz(quizId, answers);
       if (res.status === "success" && res.data) {
-        navigate(`/student/quiz-attempts/${res.data._id}/result`);
+        navigate(`/student/quiz-attempts/${res.data._id}/result`, { state: { courseId } });
       }
     } catch (err) {
       setSubmitError(err.message || "Failed to submit quiz. Please try again.");
       setSubmitting(false);
     }
-  }, [quizId, answers, submitting, navigate]);
+  }, [quizId, answers, submitting, navigate, courseId]);
 
   useEffect(() => {
     if (!quizData || remainingSeconds <= 0) return;
@@ -116,8 +122,8 @@ export const TakeQuizPage = () => {
       <div className="lms-page">
         <Breadcrumb
           items={[
-            { label: "Dashboard", to: "/student/dashboard" },
-            { label: "Quizzes", to: "/student/quizzes" },
+            { label: "My Courses", to: "/student/courses" },
+            { label: "Quizzes", to: quizzesPath },
             { label: "Take Quiz" },
           ]}
         />
@@ -131,8 +137,8 @@ export const TakeQuizPage = () => {
       <div className="lms-page">
         <Breadcrumb
           items={[
-            { label: "Dashboard", to: "/student/dashboard" },
-            { label: "Quizzes", to: "/student/quizzes" },
+            { label: "My Courses", to: "/student/courses" },
+            { label: "Quizzes", to: quizzesPath },
             { label: "Quiz" },
           ]}
         />
@@ -142,16 +148,17 @@ export const TakeQuizPage = () => {
   }
 
   return (
-    <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/student/dashboard" },
-          { label: "Quizzes", to: "/student/quizzes" },
-          { label: quizData.title, to: `/student/quizzes/${quizId}` },
-          { label: "Live Attempt" },
-        ]}
-      />
-
+    <StudentCourseLayout
+      courseId={courseId}
+      currentActivity={courseActivityId({ activityType: "quizzes", _id: quizId })}
+      startCollapsed
+      breadcrumbs={[
+        { label: "My Courses", to: "/student/courses" },
+        { label: "Quizzes", to: quizzesPath },
+        { label: quizData.title, to: `/student/quizzes/${quizId}` },
+        { label: "Live Attempt" },
+      ]}
+    >
       <div className="lms-quiz-sticky">
         <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", minWidth: 0 }}>
           {quizData.course?.courseCode && (
@@ -180,15 +187,7 @@ export const TakeQuizPage = () => {
 
       {submitError && <ErrorBanner message={submitError} onRetry={handleFinalSubmit} />}
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 1fr) 270px",
-          gap: "18px",
-          alignItems: "start",
-        }}
-        className="quiz-take-layout"
-      >
+      <div className="quiz-take-layout">
         <div className="lms-panel lms-panel-pad lms-form-stack" style={{ gap: "18px" }}>
           <div
             className="lms-card-head"
@@ -405,13 +404,6 @@ export const TakeQuizPage = () => {
         </div>
       </Modal>
 
-      <style>{`
-        @media (max-width: 860px) {
-          .quiz-take-layout {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
-    </div>
+    </StudentCourseLayout>
   );
 };

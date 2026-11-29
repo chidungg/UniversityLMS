@@ -58,7 +58,7 @@ export const AnnouncementDetailView = ({
 
   return (
     <div className="lms-page">
-      <Breadcrumb items={[...breadcrumbs.slice(0, -1), { label: announcement.title }]} />
+      {breadcrumbs && <Breadcrumb items={[...breadcrumbs.slice(0, -1), { label: announcement.title }]} />}
 
       <article className="lms-card lms-card-accent" style={{ gap: "18px", padding: "24px" }}>
         <div className="lms-card-head" style={{ alignItems: "flex-start" }}>

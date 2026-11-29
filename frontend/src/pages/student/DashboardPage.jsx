@@ -1,381 +1,406 @@
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  BookOpen,
-  FileText,
-  Clock,
-  ArrowRight,
-  Bell,
-  AlertCircle,
-  FolderOpen,
-} from "lucide-react";
-import { useAuth } from "../../app/AuthContext";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { api } from "../../services/api";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
-import { Modal } from "../../components/ui/Modal";
-import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
-import { EmptyState } from "../../components/ui/EmptyState";
+import Dialog from "../../components/ui/Dialog";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
-import { getCourseTheme } from "../../utils/courseThemes";
+import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
+import { Select } from "../../components/ui/Select";
+import { getMaterialTitle } from "../../utils/materialWeeks";
+import "./dashboard.css";
 
-export const DashboardPage = () => {
-  const { user } = useAuth();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [activeAnnouncement, setActiveAnnouncement] = useState(null);
+const pageSize = 5;
+const defaultTimelinePeriod = "7-days";
+const upcomingPeriods = {
+  "7-days": { label: "Next 7 days", days: 7 },
+  "30-days": { label: "Next 30 days", days: 30 },
+  "3-months": { label: "Next 3 months", months: 3 },
+  "6-months": { label: "Next 6 months", months: 6 },
+};
+const eventLabels = { assignment: "Assignment due", opens: "Quiz opens", closes: "Quiz closes" };
+const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const dateTime = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
+const monthTitle = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
+const dayTitle = new Intl.DateTimeFormat("en-GB", { dateStyle: "full" });
 
-  const fetchDashboard = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const res = await api.getDashboard();
-      if (res.status === "success") {
-        setData(res.data);
-      }
-    } catch (err) {
-      setError(err.message || "Failed to load dashboard data.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+function monthStart(date, offset = 0) {
+  return new Date(date.getFullYear(), date.getMonth() + offset, 1);
+}
 
-  useEffect(() => {
-    fetchDashboard();
-  }, [fetchDashboard]);
-
-  if (loading) {
-    return <LoadingSpinner message="Loading your student workspace..." />;
+function filterTimeline(events, period, now) {
+  if (period === "all") return events;
+  if (period === "overdue") {
+    return events.filter(({ kind, status, date }) =>
+      date < now && ((kind === "assignment" && status === "OVERDUE") || (kind === "closes" && status === "EXPIRED"))
+    ).reverse();
   }
 
-  if (error) {
-    return <ErrorBanner message={error} onRetry={fetchDashboard} />;
+  const { days, months } = upcomingPeriods[period];
+  const cutoff = new Date(now);
+  if (days) {
+    cutoff.setDate(now.getDate() + days);
+  } else {
+    const lastDay = new Date(now.getFullYear(), now.getMonth() + months + 1, 0).getDate();
+    cutoff.setMonth(now.getMonth() + months, Math.min(now.getDate(), lastDay));
+  }
+  return events.filter(({ date }) => date >= now && date <= cutoff);
+}
+
+function dayKey(date) {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function calendarWeeks(month) {
+  const year = month.getFullYear();
+  const monthIndex = month.getMonth();
+  const firstDay = (month.getDay() + 6) % 7;
+  const numDays = new Date(year, monthIndex + 1, 0).getDate();
+  return Array.from({ length: Math.ceil((firstDay + numDays) / 7) }, (_, week) =>
+    weekdays.map((_, weekday) => {
+      const date = week * 7 + weekday - firstDay + 1;
+      return date >= 1 && date <= numDays ? new Date(year, monthIndex, date) : null;
+    }),
+  );
+}
+
+function dashboardEvents(assignments, quizzes) {
+  const events = [];
+
+  function addEvent(item, kind, timestamp) {
+    if (!timestamp) return;
+    const date = new Date(timestamp);
+    if (!Number.isFinite(date.getTime())) return;
+
+    events.push({
+      id: `${kind}-${item._id}`,
+      href: `/student/${kind === "assignment" ? "assignments" : "quizzes"}/${item._id}`,
+      title: getMaterialTitle(item.title),
+      kind,
+      date,
+      status: item.status,
+      course: item.courseId,
+    });
   }
 
-  const {
-    courses = [],
-    upcomingAssignments = [],
-    recentAnnouncements = [],
-    stats = {},
-  } = data || {};
+  assignments.forEach((assignment) => addEvent(assignment, "assignment", assignment.dueDate));
+  quizzes.forEach((quiz) => {
+    addEvent(quiz, "opens", quiz.startTime);
+    addEvent(quiz, "closes", quiz.endTime);
+  });
+  return events.sort((first, second) => first.date - second.date);
+}
 
-  const nextPriorityTask = upcomingAssignments.find((a) => a.status === "PENDING");
+function DashboardActivityList({ events, onPreview }) {
+  return (
+    <ul className="student-dashboard-activity-list">
+      {events.map((event) => (
+        <li key={event.id}>
+          <div className="student-dashboard-activity-details">
+            {onPreview ? (
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`${event.title}, ${eventLabels[event.kind]}`}
+                onClick={() => onPreview(event)}
+              >
+                {event.title}
+              </button>
+            ) : (
+              <Link to={event.href} state={{ courseId: event.course?._id }}>{event.title}</Link>
+            )}
+            <div className="student-dashboard-activity-meta">
+              <span>{eventLabels[event.kind]}</span>
+              {event.course?.courseCode && <span>{event.course.courseCode}</span>}
+            </div>
+          </div>
+          <div className="student-dashboard-activity-date">
+            <time dateTime={event.date.toISOString()}>{dateTime.format(event.date)}</time>
+            {event.status && <Badge variant={event.status} size="sm" showDot={false} />}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CalendarActivityPreview({ event, onClose }) {
+  const titleId = useId();
+  const closeButton = useRef(null);
+  const course = [event.course?.courseCode, event.course?.courseName].filter(Boolean).join(" · ");
 
   return (
-    <div className="lms-page">
-      <div className="lms-page-header">
-        <div className="lms-page-header-left">
-          <h1>Welcome back, {user?.fullName || "Student"}</h1>
-        </div>
-
-        <div className="lms-page-actions">
-          <Link to="/student/assignments">
-            <Button variant="secondary" size="sm" icon={FileText}>
-              All Assignments
-            </Button>
-          </Link>
-          <Link to="/student/courses">
-            <Button variant="primary" size="sm" icon={BookOpen}>
-              My Courses
-            </Button>
-          </Link>
-        </div>
+    <Dialog aria-labelledby={titleId} onDismiss={onClose} initialFocusRef={closeButton} className="dialog student-calendar-preview">
+      <header className="dialog-header">
+        <h2 id={titleId}>{event.title}</h2>
+        <button ref={closeButton} type="button" className="dialog-close" aria-label="Close activity preview" onClick={onClose}>
+          <X size={18} aria-hidden="true" />
+        </button>
+      </header>
+      <div className="dialog-body">
+        <dl className="student-calendar-preview-details">
+          <div>
+            <dt>{eventLabels[event.kind]}</dt>
+            <dd><time dateTime={event.date.toISOString()}>{dateTime.format(event.date)}</time></dd>
+          </div>
+          {course && <div><dt>Course</dt><dd>{course}</dd></div>}
+          {event.status && (
+            <div><dt>Status</dt><dd><Badge variant={event.status} size="sm" showDot={false} /></dd></div>
+          )}
+        </dl>
       </div>
+      <footer className="dialog-actions">
+        <Link className="lms-button lms-button--primary lms-button--md" to={event.href} state={{ courseId: event.course?._id }}>
+          Go to activity
+        </Link>
+      </footer>
+    </Dialog>
+  );
+}
 
-      {nextPriorityTask && (
-        <div
-          className="lms-card lms-card-accent"
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "14px",
-            padding: "14px 18px",
-          }}
-        >
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-              <span className="lms-course-code">
-                {nextPriorityTask.courseId?.courseCode || "Course"}
-              </span>
-              <span style={{ fontSize: "12px", fontWeight: 600 }}>Next Due Assignment</span>
-            </div>
-            <h2 style={{ fontSize: "15px", margin: 0 }}>{nextPriorityTask.title}</h2>
-          </div>
+function DashboardCalendar({ events, today }) {
+  const [month, setMonth] = useState(() => monthStart(today));
+  const [selectedDay, setSelectedDay] = useState(null);
+  const [previewEvent, setPreviewEvent] = useState(null);
+  const agendaHeading = useRef(null);
+  const title = monthTitle.format(month);
+  const todayKey = dayKey(today);
+  const selectedKey = selectedDay ? dayKey(selectedDay) : "";
+  const eventsByDay = new Map();
+  for (const event of events) {
+    const key = dayKey(event.date);
+    if (!eventsByDay.has(key)) eventsByDay.set(key, []);
+    eventsByDay.get(key).push(event);
+  }
+  const selectedEvents = eventsByDay.get(selectedKey) ?? [];
 
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-            <span
-              className="tabular-nums"
-              style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "5px" }}
-            >
-              <Clock size={14} aria-hidden="true" />
-              Due{" "}
-              {new Date(nextPriorityTask.dueDate).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </span>
-            <Link to={`/student/assignments/${nextPriorityTask._id}`}>
-              <Button variant="primary" size="sm" icon={ArrowRight}>
-                Submit Now
-              </Button>
-            </Link>
-          </div>
-        </div>
-      )}
+  useEffect(() => {
+    if (selectedDay) agendaHeading.current?.focus();
+  }, [selectedDay]);
 
-      <div className="lms-metric-strip">
-        <div className="lms-metric-cell">
-          <span className="lms-metric-label">Enrolled Courses</span>
-          <span className="lms-metric-value">{stats.totalCourses ?? courses.length}</span>
-        </div>
-        <div className="lms-metric-cell">
-          <span className="lms-metric-label">Pending Assignments</span>
-          <span className="lms-metric-value">{stats.pendingAssignments ?? 0}</span>
-        </div>
-        <div className="lms-metric-cell">
-          <span className="lms-metric-label">Completed Submissions</span>
-          <span className="lms-metric-value">{stats.submittedAssignments ?? 0}</span>
-        </div>
-      </div>
+  function changeMonth(nextMonth) {
+    setMonth(nextMonth);
+    setSelectedDay(null);
+  }
 
-      <section className="lms-section">
-        <div className="lms-section-head">
-          <div className="lms-section-title">
-            <BookOpen size={17} aria-hidden="true" />
-            <h2>My Enrolled Courses</h2>
-          </div>
-          <Link to="/student/courses" className="lms-link" style={{ fontSize: "13px" }}>
-            View all courses
-          </Link>
-        </div>
-
-        {courses.length === 0 ? (
-          <EmptyState
-            icon={FolderOpen}
-            title="No enrolled courses"
-            description="You are not currently enrolled in any courses."
+  return (
+    <section className="lms-panel student-dashboard-panel" aria-labelledby="student-calendar-title">
+      <header className="student-dashboard-panel-heading">
+        <h2 id="student-calendar-title">Calendar</h2>
+        <div className="student-dashboard-controls">
+          <Button variant="outline" size="sm" onClick={() => changeMonth(monthStart(today))}>Today</Button>
+          <Button
+            variant="outline"
+            size="sm"
+            icon={ChevronLeft}
+            aria-label="Previous month"
+            onClick={() => changeMonth(monthStart(month, -1))}
           />
-        ) : (
-          <div className="lms-grid-cards">
-            {courses.slice(0, 6).map((course) => {
-              const theme = getCourseTheme(course);
-              const ThemeIcon = theme.icon;
+          <span aria-live="polite" className="student-dashboard-month">{title}</span>
+          <Button
+            variant="outline"
+            size="sm"
+            icon={ChevronRight}
+            aria-label="Next month"
+            onClick={() => changeMonth(monthStart(month, 1))}
+          />
+        </div>
+      </header>
 
-              return (
-                <article key={course._id} className="lms-card lms-card-accent lms-card-clickable">
-                  <div className="lms-card-head">
-                    <span className="lms-course-code">
-                      <ThemeIcon size={13} aria-hidden="true" />
-                      {course.courseCode}
-                    </span>
-                    <Badge variant={course.isActive ? "ACTIVE" : "INACTIVE"} size="sm" />
-                  </div>
-
-                  <h3 className="lms-card-title">
-                    <Link to={`/student/courses/${course._id}`}>{course.courseName}</Link>
-                  </h3>
-
-                  <div className="lms-card-meta">
-                    <span>{course.materialCount ?? 0} Materials</span>
-                    <span>·</span>
-                    <span>{course.assignmentCount ?? 0} Assignments</span>
-                  </div>
-
-                  <div className="lms-card-footer">
-                    <Link
-                      to={`/student/courses/${course._id}`}
-                      className="lms-link"
-                      style={{ fontSize: "13px", fontWeight: 600 }}
-                    >
-                      Enter Course
-                    </Link>
-
-                    <Link
-                      to={`/student/courses/${course._id}/materials`}
-                      className="lms-link"
-                      style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px" }}
-                    >
-                      Materials <ArrowRight size={13} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      <div className="lms-grid-2">
-        <div className="lms-panel">
-          <div className="lms-panel-header">
-            <div className="lms-section-title">
-              <Clock size={16} aria-hidden="true" />
-              <h2>Upcoming Deadlines</h2>
-            </div>
-            <Link to="/student/assignments" className="lms-link" style={{ fontSize: "13px" }}>
-              View all
-            </Link>
-          </div>
-
-          <div className="lms-feed-list">
-            {upcomingAssignments.length === 0 ? (
-              <div className="lms-feed-empty">All caught up. No pending assignments.</div>
-            ) : (
-              upcomingAssignments.slice(0, 4).map((assignment) => {
-                const dueDate = new Date(assignment.dueDate);
-                const isOverdue = dueDate < new Date() && assignment.status === "PENDING";
+      <table className="student-dashboard-calendar" aria-label={`Calendar for ${title}`}>
+        <thead>
+          <tr>
+            {weekdays.map((day) => <th key={day} scope="col" aria-label={day}>{day.slice(0, 3)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {calendarWeeks(month).map((week) => (
+            <tr key={dayKey(week.find(Boolean))}>
+              {week.map((day, index) => {
+                if (!day) return <td className="student-dashboard-calendar-blank" key={index} />;
+                const key = dayKey(day);
+                const dayEvents = eventsByDay.get(key) ?? [];
+                const isToday = key === todayKey;
+                const activityCount = `${dayEvents.length} ${dayEvents.length === 1 ? "activity" : "activities"}`;
 
                 return (
-                  <div key={assignment._id} className="lms-feed-row">
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "3px", flexWrap: "wrap" }}>
-                        <span className="lms-course-code">
-                          {assignment.courseId?.courseCode || "Course"}
-                        </span>
-                        <span
-                          className="tabular-nums"
-                          style={{
-                            fontSize: "12px",
-                            fontWeight: isOverdue ? 600 : 400,
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: "4px",
-                          }}
-                        >
-                          {isOverdue && <AlertCircle size={12} aria-hidden="true" />}
-                          {isOverdue ? "Past Due" : "Due"}{" "}
-                          {dueDate.toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                        </span>
-                      </div>
-
-                      <Link
-                        to={`/student/assignments/${assignment._id}`}
-                        style={{
-                          fontSize: "14px",
-                          fontWeight: 600,
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                          whiteSpace: "nowrap",
-                          display: "block",
-                        }}
+                  <td key={index} className={key === selectedKey ? "student-dashboard-calendar-selected" : undefined}>
+                    {dayEvents.length ? (
+                      <button
+                        type="button"
+                        className="student-dashboard-day"
+                        aria-current={isToday ? "date" : undefined}
+                        aria-pressed={key === selectedKey}
+                        aria-label={`${dayTitle.format(day)}, ${activityCount}`}
+                        onClick={() => setSelectedDay(day)}
                       >
-                        {assignment.title}
-                      </Link>
-                    </div>
-
-                    <Link to={`/student/assignments/${assignment._id}`}>
-                      <Button
-                        variant={assignment.status === "PENDING" ? "primary" : "outline"}
-                        size="sm"
-                      >
-                        {assignment.status === "PENDING" ? "Submit" : "Details"}
-                      </Button>
-                    </Link>
-                  </div>
+                        {day.getDate()}
+                        <span className="student-dashboard-day-count" aria-hidden="true">{dayEvents.length}</span>
+                      </button>
+                    ) : (
+                      <time className="student-dashboard-day" dateTime={key} aria-current={isToday ? "date" : undefined}>
+                        {day.getDate()}
+                      </time>
+                    )}
+                    {dayEvents.length > 0 && (
+                      <ul className="student-dashboard-calendar-events">
+                        {dayEvents.slice(0, 2).map((event) => (
+                          <li key={event.id}>
+                            <button
+                              type="button"
+                              className="student-dashboard-calendar-event"
+                              aria-haspopup="dialog"
+                              aria-label={`${event.title}, ${eventLabels[event.kind]}`}
+                              title={`${eventLabels[event.kind]} · ${event.title}`}
+                              data-kind={event.kind}
+                              onClick={() => setPreviewEvent(event)}
+                            >
+                              <span>{event.title}</span>
+                            </button>
+                          </li>
+                        ))}
+                        {dayEvents.length > 2 && (
+                          <li><button type="button" onClick={() => setSelectedDay(day)}>+{dayEvents.length - 2} more</button></li>
+                        )}
+                      </ul>
+                    )}
+                  </td>
                 );
-              })
-            )}
-          </div>
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {selectedDay && (
+        <div className="student-dashboard-agenda">
+          <h3 ref={agendaHeading} tabIndex={-1}>{dayTitle.format(selectedDay)}</h3>
+          {selectedEvents.length > 0 ? (
+            <DashboardActivityList events={selectedEvents} onPreview={setPreviewEvent} />
+          ) : (
+            <p className="student-dashboard-empty">No scheduled activities on this day.</p>
+          )}
         </div>
+      )}
+      {previewEvent && <CalendarActivityPreview event={previewEvent} onClose={() => setPreviewEvent(null)} />}
+    </section>
+  );
+}
 
-        <div className="lms-panel">
-          <div className="lms-panel-header">
-            <div className="lms-section-title">
-              <Bell size={16} aria-hidden="true" />
-              <h2>Latest Announcements</h2>
-            </div>
-            <Link to="/student/announcements" className="lms-link" style={{ fontSize: "13px" }}>
-              View all
-            </Link>
-          </div>
+export function DashboardPage() {
+  const [result, setResult] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const [courseId, setCourseId] = useState("");
+  const [period, setPeriod] = useState(defaultTimelinePeriod);
+  const [visibleCount, setVisibleCount] = useState(pageSize);
+  const today = new Date();
 
-          <div className="lms-feed-list">
-            {recentAnnouncements.length === 0 ? (
-              <div className="lms-feed-empty">No recent announcements.</div>
-            ) : (
-              recentAnnouncements.slice(0, 4).map((ann) => (
-                <button
-                  key={ann._id}
-                  type="button"
-                  className="lms-feed-row"
-                  style={{
-                    width: "100%",
-                    border: "none",
-                    borderBottom: "1px solid var(--color-border-subtle)",
-                    background: "transparent",
-                    textAlign: "left",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => setActiveAnnouncement(ann)}
-                >
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "3px" }}>
-                      <span className="lms-course-code">{ann.courseId?.courseCode}</span>
-                      <span className="tabular-nums" style={{ fontSize: "12px" }}>
-                        {new Date(ann.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                      </span>
-                    </div>
+  useEffect(() => {
+    let current = true;
+    Promise.allSettled([api.getAssignments(), api.getQuizzes()]).then(([assignments, quizzes]) => {
+      if (!current) return;
+      const failed = [];
+      if (assignments.status === "rejected") failed.push("assignments");
+      if (quizzes.status === "rejected") failed.push("quizzes");
+      setResult({
+        retry,
+        failed,
+        events: dashboardEvents(assignments.value?.data ?? [], quizzes.value?.data ?? []),
+      });
+    });
+    return () => { current = false; };
+  }, [retry]);
 
-                    <div style={{ fontSize: "14px", fontWeight: 600, marginBottom: "2px" }}>
-                      {ann.title}
-                    </div>
+  const currentResult = result?.retry === retry ? result : null;
+  const events = currentResult?.events ?? [];
+  const courses = new Map();
+  for (const { course } of events) {
+    if (course?._id) courses.set(course._id, course.courseName || course.courseCode || "Course");
+  }
+  const selectedCourse = courses.has(courseId) ? courseId : "";
+  const filteredEvents = selectedCourse ? events.filter(({ course }) => course?._id === selectedCourse) : events;
+  const timeline = filterTimeline(filteredEvents, period, today);
+  const emptyMessage = {
+    all: "No scheduled activities.",
+    overdue: "No overdue activities.",
+  }[period] ?? "No activities in this date range.";
 
-                    <p
-                      style={{
-                        fontSize: "12px",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                        margin: 0,
+  return (
+    <div className="student-dashboard">
+      <header className="student-page-heading">
+        <h1>Dashboard</h1>
+      </header>
+      {!currentResult ? (
+        <div className="lms-panel student-dashboard-panel"><LoadingSpinner message="Loading dashboard…" /></div>
+      ) : (
+        <>
+          {currentResult.failed.length > 0 && (
+            <ErrorBanner
+              message={`Unable to load ${currentResult.failed.join(" and ")}.`}
+              onRetry={() => setRetry((current) => current + 1)}
+            />
+          )}
+          {currentResult.failed.length < 2 && (
+            <>
+              <section className="lms-panel student-dashboard-panel" aria-labelledby="student-timeline-title">
+                <header className="student-dashboard-panel-heading">
+                  <h2 id="student-timeline-title">Timeline</h2>
+                  <div className="student-timeline-filters">
+                    <Select
+                      aria-label="Activity period"
+                      value={period}
+                      onChange={(event) => {
+                        setPeriod(event.target.value);
+                        setVisibleCount(pageSize);
                       }}
                     >
-                      {ann.content}
-                    </p>
+                      <option value="all">All</option>
+                      <option value="overdue">Overdue</option>
+                      <optgroup label="Date range">
+                        {Object.entries(upcomingPeriods).map(([value, { label }]) => (
+                          <option key={value} value={value}>{label}</option>
+                        ))}
+                      </optgroup>
+                    </Select>
+                    {courses.size > 0 && (
+                      <Select
+                        aria-label="Filter dashboard by course"
+                        value={selectedCourse}
+                        onChange={(event) => {
+                          setCourseId(event.target.value);
+                          setVisibleCount(pageSize);
+                        }}
+                        options={[
+                          { value: "", label: "All courses" },
+                          ...Array.from(courses, ([value, label]) => ({ value, label })).sort((a, b) => a.label.localeCompare(b.label)),
+                        ]}
+                      />
+                    )}
                   </div>
-
-                  <ArrowRight size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
-                </button>
-              ))
-            )}
-          </div>
-        </div>
-      </div>
-
-      {activeAnnouncement && (
-        <Modal
-          isOpen={Boolean(activeAnnouncement)}
-          onClose={() => setActiveAnnouncement(null)}
-          title={activeAnnouncement.title}
-          maxWidth="620px"
-          footer={
-            <Button variant="secondary" size="sm" onClick={() => setActiveAnnouncement(null)}>
-              Close
-            </Button>
-          }
-        >
-          <div className="lms-form-stack">
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", fontSize: "12px" }}>
-              <span className="lms-course-code">{activeAnnouncement.courseId?.courseCode}</span>
-              <span className="tabular-nums">
-                {new Date(activeAnnouncement.createdAt).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </span>
-            </div>
-
-            <p style={{ fontSize: "14px", lineHeight: 1.65, whiteSpace: "pre-wrap", margin: 0 }}>
-              {activeAnnouncement.content}
-            </p>
-          </div>
-        </Modal>
+                </header>
+                {timeline.length > 0 ? (
+                  <DashboardActivityList events={timeline.slice(0, visibleCount)} />
+                ) : (
+                  <p className="student-dashboard-empty" role="status">{emptyMessage}</p>
+                )}
+                {visibleCount < timeline.length && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="student-dashboard-more"
+                    onClick={() => setVisibleCount((current) => current + pageSize)}
+                  >
+                    Show more
+                  </Button>
+                )}
+              </section>
+              <DashboardCalendar events={filteredEvents} today={today} />
+            </>
+          )}
+        </>
       )}
     </div>
   );
-};
+}

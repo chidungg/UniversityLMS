@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Clock,
   HelpCircle,
@@ -8,7 +8,6 @@ import {
   AlertTriangle,
   PlayCircle,
   CheckCircle2,
-  ArrowLeft,
   ShieldCheck,
 } from "lucide-react";
 import { api } from "../../../services/api";
@@ -18,15 +17,25 @@ import { Button } from "../../../components/ui/Button";
 import { LoadingSpinner } from "../../../components/ui/LoadingSpinner";
 import { ErrorBanner } from "../../../components/ui/ErrorBanner";
 import { getCourseTheme } from "../../../utils/courseThemes";
+import { studentCoursePath } from "../studentCoursePath";
+import { StudentCourseLayout } from "../StudentCourseLayout";
+import { courseActivityId } from "../courseActivities";
 
 export const QuizInstructionsPage = () => {
   const { quizId } = useParams();
+  return <QuizInstructions key={quizId} quizId={quizId} />;
+};
+
+function QuizInstructions({ quizId }) {
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const [quiz, setQuiz] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [starting, setStarting] = useState(false);
+  const courseId = quiz?.courseId?._id || state?.courseId;
+  const quizzesPath = studentCoursePath(courseId, "quizzes");
 
   const fetchQuiz = useCallback(async () => {
     setLoading(true);
@@ -51,7 +60,7 @@ export const QuizInstructionsPage = () => {
     setStarting(true);
     try {
       await api.startQuiz(quizId);
-      navigate(`/student/quizzes/${quizId}/attempt`);
+      navigate(`/student/quizzes/${quizId}/attempt`, { state: { courseId } });
     } catch (err) {
       setError(err.message || "Failed to start quiz attempt.");
       setStarting(false);
@@ -67,8 +76,8 @@ export const QuizInstructionsPage = () => {
       <div className="lms-page">
         <Breadcrumb
           items={[
-            { label: "Dashboard", to: "/student/dashboard" },
-            { label: "Quizzes", to: "/student/quizzes" },
+            { label: "My Courses", to: "/student/courses" },
+            { label: "Quizzes", to: quizzesPath },
             { label: "Instructions" },
           ]}
         />
@@ -86,34 +95,26 @@ export const QuizInstructionsPage = () => {
   const SubjectIcon = theme.icon;
 
   return (
-    <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/student/dashboard" },
-          { label: "Quizzes", to: "/student/quizzes" },
-          { label: quiz.title },
-        ]}
-      />
-
+    <StudentCourseLayout
+      courseId={courseId}
+      currentActivity={courseActivityId({ activityType: "quizzes", _id: quizId })}
+      breadcrumbs={[
+        { label: "My Courses", to: "/student/courses" },
+        { label: "Quizzes", to: quizzesPath },
+        { label: quiz.title },
+      ]}
+    >
       <section className="lms-card lms-card-accent" style={{ gap: "18px", padding: "22px 24px" }}>
-        <div className="lms-card-head" style={{ alignItems: "flex-start" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-              <span className="lms-course-code">
-                <SubjectIcon size={13} aria-hidden="true" />
-                {quiz.courseId?.courseCode || "Course"} — {quiz.courseId?.courseName}
-              </span>
-              <Badge variant={quiz.status} size="sm" />
-            </div>
-            <h1 style={{ margin: 0 }}>{quiz.title}</h1>
+        <header style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+            <span className="lms-course-code">
+              <SubjectIcon size={13} aria-hidden="true" />
+              {quiz.courseId?.courseCode || "Course"} — {quiz.courseId?.courseName}
+            </span>
+            <Badge variant={quiz.status} size="sm" />
           </div>
-
-          <Link to="/student/quizzes">
-            <Button variant="secondary" size="sm" icon={ArrowLeft}>
-              Back to Quizzes
-            </Button>
-          </Link>
-        </div>
+          <h1 style={{ margin: 0 }}>{quiz.title}</h1>
+        </header>
 
         <div className="lms-metric-strip">
           <div className="lms-metric-cell">
@@ -208,7 +209,7 @@ export const QuizInstructionsPage = () => {
 
           <div className="lms-page-actions">
             {quiz.status === "COMPLETED" && quiz.attemptId && (
-              <Link to={`/student/quiz-attempts/${quiz.attemptId}/result`}>
+              <Link to={`/student/quiz-attempts/${quiz.attemptId}/result`} state={{ courseId }}>
                 <Button variant="primary" size="md" icon={Award}>
                   Review Assessment Results
                 </Button>
@@ -229,6 +230,6 @@ export const QuizInstructionsPage = () => {
           </div>
         </div>
       </section>
-    </div>
+    </StudentCourseLayout>
   );
-};
+}

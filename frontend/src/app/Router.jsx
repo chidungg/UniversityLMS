@@ -7,6 +7,8 @@ import { ProtectedRoute, HomeRedirect } from "../features/auth/SessionControls";
 import { DashboardPage } from "../pages/student/DashboardPage";
 import { MyCoursesPage } from "../pages/student/MyCoursesPage";
 import { CourseDetailsPage } from "../pages/student/CourseDetailsPage";
+import { StudentCourseOutlinePreferences } from "../pages/student/StudentCourseLayout";
+import { CourseActivitiesPage } from "../pages/student/CourseActivitiesPage";
 import { CourseMaterialsPage } from "../pages/student/CourseMaterialsPage";
 import { MyAssignmentsPage } from "../pages/student/MyAssignmentsPage";
 import { AssignmentDetailsPage } from "../pages/student/AssignmentDetailsPage";
@@ -60,30 +62,37 @@ export const AppRouter = () => {
         </Route>
 
         {/* Student Workspace Routes */}
-        <Route element={<ProtectedRoute roles={["Student"]} />}>
-          <Route path="/student" element={<AppShell />}>
-            <Route index element={<Navigate to="/student/dashboard" replace />} />
-            <Route path="dashboard" element={<DashboardPage />} />
-            <Route path="courses" element={<MyCoursesPage />} />
-            <Route path="courses/:courseId" element={<CourseDetailsPage />} />
-            <Route path="courses/:courseId/materials" element={<CourseMaterialsPage />} />
-            <Route path="assignments" element={<MyAssignmentsPage />} />
-            <Route path="assignments/:assignmentId" element={<AssignmentDetailsPage />} />
+        <Route element={<StudentCourseOutlinePreferences />}>
+          <Route element={<ProtectedRoute roles={["Student"]} revalidateOnSamePath={false} />}>
+            <Route path="/student" element={<AppShell />}>
+              <Route index element={<Navigate to="courses" replace />} />
+              <Route path="dashboard" element={<DashboardPage />} />
+              <Route path="courses" element={<MyCoursesPage />} />
+              <Route path="courses/:courseId" element={<CourseDetailsPage />}>
+                <Route index element={<CourseActivitiesPage key="content" view="content" />} />
+                <Route path="assignments" element={<CourseActivitiesPage key="assignments" view="assignments" />} />
+                <Route path="quizzes" element={<CourseActivitiesPage key="quizzes" view="quizzes" />} />
+                <Route path="announcements" element={<AnnouncementsPage />} />
+                <Route path="materials" element={<CourseMaterialsPage inCourse />} />
+              </Route>
+              <Route path="assignments" element={<MyAssignmentsPage />} />
+              <Route path="assignments/:assignmentId" element={<AssignmentDetailsPage />} />
 
-            {/* S03: Quiz Assessment Routes */}
-            <Route path="quizzes" element={<QuizListPage />} />
-            <Route path="quizzes/:quizId" element={<QuizInstructionsPage />} />
-            <Route path="quizzes/:quizId/attempt" element={<TakeQuizPage />} />
-            <Route path="quiz-attempts/:attemptId/result" element={<QuizResultPage />} />
+              {/* S03: Quiz Assessment Routes */}
+              <Route path="quizzes" element={<QuizListPage />} />
+              <Route path="quizzes/:quizId" element={<QuizInstructionsPage />} />
+              <Route path="quizzes/:quizId/attempt" element={<TakeQuizPage />} />
+              <Route path="quiz-attempts/:attemptId/result" element={<QuizResultPage />} />
 
-            {/* S04: Student Communication Routes */}
-            <Route path="announcements" element={<AnnouncementsPage />} />
-            <Route path="announcements/:announcementId" element={<AnnouncementDetailsPage />} />
-            <Route path="messages" element={<MessagesPage />} />
-            <Route path="messages/:userId" element={<MessagesPage />} />
+              {/* S04: Student Communication Routes */}
+              <Route path="announcements" element={<AnnouncementsPage />} />
+              <Route path="announcements/:announcementId" element={<AnnouncementDetailsPage />} />
+              <Route path="messages" element={<MessagesPage />} />
+              <Route path="messages/:userId" element={<MessagesPage />} />
 
-            {/* S05: Search */}
-            <Route path="search" element={<GlobalSearchPage />} />
+              {/* S05: Search */}
+              <Route path="search" element={<GlobalSearchPage />} />
+            </Route>
           </Route>
         </Route>
 

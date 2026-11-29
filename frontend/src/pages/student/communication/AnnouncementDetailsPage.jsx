@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import { api } from "../../../services/api";
 import { AnnouncementDetailView } from "../../../features/communication/AnnouncementDetailView";
+import { studentCoursePath } from "../studentCoursePath";
+import { StudentCourseLayout } from "../StudentCourseLayout";
 
 export const AnnouncementDetailsPage = () => {
   const { announcementId } = useParams();
@@ -28,23 +30,28 @@ export const AnnouncementDetailsPage = () => {
     fetchAnnouncement();
   }, [fetchAnnouncement]);
 
+  const courseId = announcement?.courseId?._id;
+  const announcementsPath = studentCoursePath(courseId, "announcements");
+
   return (
-    <AnnouncementDetailView
-      announcement={announcement}
-      loading={loading}
-      error={error}
-      onRetry={fetchAnnouncement}
+    <StudentCourseLayout
+      courseId={courseId}
       breadcrumbs={[
-        { label: "Dashboard", to: "/student/dashboard" },
-        { label: "Announcements", to: "/student/announcements" },
-        { label: "Announcement Details" },
+        { label: "My Courses", to: "/student/courses" },
+        { label: "Announcements", to: announcementsPath },
+        { label: announcement?.title || "Announcement Details" },
       ]}
-      backTo="/student/announcements"
-      backLabel="Back to Announcements"
-      courseWorkspacePath={
-        announcement?.courseId?._id ? `/student/courses/${announcement.courseId._id}` : undefined
-      }
-      courseWorkspaceLabel="Go to Course Workspace"
-    />
+    >
+      <AnnouncementDetailView
+        announcement={announcement}
+        loading={loading}
+        error={error}
+        onRetry={fetchAnnouncement}
+        backTo={announcementsPath}
+        backLabel="Back to Announcements"
+        courseWorkspacePath={courseId ? studentCoursePath(courseId) : undefined}
+        courseWorkspaceLabel="Go to Course Workspace"
+      />
+    </StudentCourseLayout>
   );
 };

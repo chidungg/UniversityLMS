@@ -1,286 +1,173 @@
-import { useState, useEffect, useCallback } from "react";
-import { useSearchParams, Link } from "react-router-dom";
-import {
-  Search,
-  BookOpen,
-  FolderOpen,
-  FileText,
-  ArrowRight,
-  FolderX,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Search } from "lucide-react";
 import { api } from "../../services/api";
-import { Breadcrumb } from "../../components/ui/Breadcrumb";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
-import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { studentCoursePath } from "./studentCoursePath";
+
+const categories = [
+  { id: "all", label: "All results" },
+  { id: "materials", label: "Materials" },
+  { id: "assignments", label: "Assignments" },
+];
+
+function CourseworkResult({ item, category }) {
+  const isMaterial = category === "materials";
+  const to = isMaterial
+    ? `${studentCoursePath(item.courseId?._id)}?${new URLSearchParams({ q: item.title })}`
+    : `/student/assignments/${item._id}`;
+
+  return (
+    <li className="lms-feed-row">
+      <div className="student-coursework-result">
+        <div className="student-coursework-result-meta">
+          {item.courseId?.courseCode && <span>{item.courseId.courseCode}</span>}
+          {isMaterial && item.type && <Badge variant={item.type} size="sm" showDot={false} />}
+          {!isMaterial && item.dueDate && (
+            <time dateTime={item.dueDate}>
+              Due {new Date(item.dueDate).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+            </time>
+          )}
+        </div>
+        <Link className="student-coursework-result-title" to={to}>{item.title}</Link>
+        {item.description && <p className="lms-clamp-2">{item.description}</p>}
+      </div>
+    </li>
+  );
+}
 
 export const GlobalSearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const queryParam = searchParams.get("q") || "";
-  const categoryParam = searchParams.get("category") || "all";
+  const query = searchParams.get("q")?.trim() ?? "";
+  const category = categories.find(({ id }) => id === searchParams.get("category"))?.id ?? "all";
+  const [previousQuery, setPreviousQuery] = useState(query);
+  const [keyword, setKeyword] = useState(query);
+  const [result, setResult] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const searchInput = useRef(null);
 
-  const [keyword, setKeyword] = useState(queryParam);
-  const [activeTab, setActiveTab] = useState(categoryParam);
-  const [results, setResults] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  const performSearch = useCallback(async (term, category) => {
-    if (!term || !term.trim()) {
-      setResults(null);
-      setError("");
-      return;
-    }
-
-    setLoading(true);
-    setError("");
-    try {
-      const res = await api.search({ q: term.trim(), category });
-      if (res.status === "success") {
-        setResults(res.data);
-      }
-    } catch (err) {
-      setError(err.message || "Search failed. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  if (previousQuery !== query) {
+    setPreviousQuery(query);
+    setKeyword(query);
+  }
 
   useEffect(() => {
-    setKeyword(queryParam);
-    setActiveTab(categoryParam);
-    if (queryParam) {
-      performSearch(queryParam, categoryParam);
-    } else {
-      setResults(null);
-    }
-  }, [queryParam, categoryParam, performSearch]);
+    if (!query) return;
+    let current = true;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!keyword.trim()) {
-      setError("Please enter a keyword to search.");
-      return;
-    }
-    setSearchParams({ q: keyword.trim(), category: activeTab });
-  };
+    api.search({ q: query, category: "all" })
+      .then(({ data }) => {
+        if (current) setResult({ query, retry, data });
+      })
+      .catch((error) => {
+        if (current) setResult({ query, retry, error });
+      });
 
-  const handleTabChange = (newTab) => {
-    setActiveTab(newTab);
-    if (keyword.trim()) {
-      setSearchParams({ q: keyword.trim(), category: newTab });
-    }
-  };
+    return () => { current = false; };
+  }, [query, retry]);
 
-  const counts = results?.counts || { courses: 0, materials: 0, assignments: 0, total: 0 };
-  const coursesList = results?.courses || [];
-  const materialsList = results?.materials || [];
-  const assignmentsList = results?.assignments || [];
+  const currentResult = result?.query === query && result?.retry === retry ? result : null;
+  const loading = Boolean(query) && !currentResult;
+  const materials = currentResult?.data?.materials ?? [];
+  const assignments = currentResult?.data?.assignments ?? [];
+  const counts = { all: materials.length + assignments.length, materials: materials.length, assignments: assignments.length };
+  const sections = [
+    { id: "materials", title: "Materials", items: materials },
+    { id: "assignments", title: "Assignments", items: assignments },
+  ];
+
+  function submitSearch(event) {
+    event.preventDefault();
+    const value = keyword.trim();
+    if (!value) return;
+    if (value === query) setRetry((current) => current + 1);
+    else setSearchParams({ q: value, category });
+  }
+
+  function clearSearch() {
+    setKeyword("");
+    setResult(null);
+    setSearchParams({}, { replace: true });
+    searchInput.current?.focus();
+  }
 
   return (
-    <div className="lms-page">
-      <Breadcrumb items={[{ label: "Dashboard", to: "/student/dashboard" }, { label: "Search" }]} />
+    <div className="student-coursework-page">
+      <header className="student-page-heading">
+        <h1>Search coursework</h1>
+      </header>
 
-      <div className="lms-page-header">
-        <div className="lms-page-header-left">
-          <h1>Global Search</h1>
-        </div>
-      </div>
-
-      <form onSubmit={handleSubmit} className="lms-toolbar">
-        <div style={{ flex: 1, minWidth: "240px" }}>
-          <Input
-            icon={Search}
-            aria-label="Global search"
-            placeholder="Search courses, materials, or assignments..."
-            value={keyword}
-            onChange={(e) => setKeyword(e.target.value)}
-          />
-        </div>
-        <Button type="submit" variant="primary" size="md" icon={Search} loading={loading}>
-          Search
-        </Button>
-      </form>
-
-      {error && <ErrorBanner message={error} onRetry={() => performSearch(keyword, activeTab)} />}
-
-      {!queryParam && !results && !loading && (
-        <EmptyState
-          icon={Search}
-          title="Search your university coursework"
-          description="Enter a keyword above to find courses, materials, and assignments."
-        />
-      )}
-
-      {loading && <LoadingSpinner message={`Searching for "${keyword}"...`} />}
-
-      {!loading && results && (
-        <div className="lms-section" style={{ gap: "16px" }}>
-          <div
-            className="tabular-nums"
-            style={{
-              display: "flex",
-              gap: "6px",
-              borderBottom: "1px solid var(--color-border)",
-              paddingBottom: "10px",
-              flexWrap: "wrap",
-            }}
-          >
-            {[
-              { id: "all", label: `All Results (${counts.total})` },
-              { id: "courses", label: `Courses (${counts.courses})` },
-              { id: "materials", label: `Materials (${counts.materials})` },
-              { id: "assignments", label: `Assignments (${counts.assignments})` },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => handleTabChange(tab.id)}
-                className={`lms-pill-tab ${activeTab === tab.id ? "active" : ""}`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {counts.total === 0 ? (
-            <EmptyState
-              icon={FolderX}
-              title="No matching results."
-              description={`No courses, materials, or assignments matched "${queryParam}".`}
-              actionLabel="Clear Search"
-              onAction={() => {
-                setKeyword("");
-                setSearchParams({});
-                setResults(null);
-              }}
+      <div className="student-coursework-panel">
+        <form onSubmit={submitSearch} className="student-course-toolbar student-coursework-form">
+          <div className="student-coursework-query">
+            <Input
+              ref={searchInput}
+              type="search"
+              icon={Search}
+              aria-label="Search materials and assignments"
+              placeholder="Search materials and assignments"
+              spellCheck={false}
+              value={keyword}
+              onChange={(event) => setKeyword(event.target.value)}
             />
-          ) : (
-            <div className="lms-section" style={{ gap: "20px" }}>
-              {(activeTab === "all" || activeTab === "courses") && coursesList.length > 0 && (
-                <section className="lms-section">
-                  <div className="lms-section-title">
-                    <BookOpen size={17} aria-hidden="true" />
-                    <h2>Courses ({coursesList.length})</h2>
-                  </div>
-                  <div className="lms-grid-cards">
-                    {coursesList.map((course) => (
-                      <article key={course._id} className="lms-card lms-card-accent lms-card-clickable">
-                        <div className="lms-card-head">
-                          <span className="lms-course-code">{course.courseCode}</span>
-                          <Badge variant={course.isActive ? "ACTIVE" : "INACTIVE"} size="sm" />
-                        </div>
-                        <Link to={`/student/courses/${course._id}`} className="lms-card-title">
-                          {course.courseName}
-                        </Link>
-                        {course.description && <p className="lms-clamp-2">{course.description}</p>}
-                        <div className="lms-card-footer">
-                          <Link to={`/student/courses/${course._id}`} style={{ width: "100%" }}>
-                            <Button variant="secondary" size="sm" icon={ArrowRight} style={{ width: "100%" }}>
-                              View Course Details
-                            </Button>
-                          </Link>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {(activeTab === "all" || activeTab === "materials") && materialsList.length > 0 && (
-                <section className="lms-section">
-                  <div className="lms-section-title">
-                    <FolderOpen size={17} aria-hidden="true" />
-                    <h2>Learning Materials ({materialsList.length})</h2>
-                  </div>
-                  <div className="lms-panel">
-                    <div className="lms-feed-list">
-                      {materialsList.map((material) => (
-                        <div key={material._id} className="lms-feed-row">
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px", flexWrap: "wrap" }}>
-                              <Badge variant={material.type} size="sm" />
-                              {material.courseId?.courseCode && (
-                                <span className="lms-course-code">{material.courseId.courseCode}</span>
-                              )}
-                            </div>
-                            <Link
-                              to={`/student/courses/${material.courseId?._id}/materials`}
-                              style={{ fontWeight: 600, fontSize: "14px", display: "block" }}
-                            >
-                              {material.title}
-                            </Link>
-                            {material.description && (
-                              <p className="lms-clamp-2" style={{ marginTop: "2px" }}>
-                                {material.description}
-                              </p>
-                            )}
-                          </div>
-                          <Link to={`/student/courses/${material.courseId?._id}/materials`}>
-                            <Button variant="outline" size="sm" icon={ArrowRight}>
-                              View in Course
-                            </Button>
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              )}
-
-              {(activeTab === "all" || activeTab === "assignments") && assignmentsList.length > 0 && (
-                <section className="lms-section">
-                  <div className="lms-section-title">
-                    <FileText size={17} aria-hidden="true" />
-                    <h2>Assignments ({assignmentsList.length})</h2>
-                  </div>
-                  <div className="lms-panel">
-                    <div className="lms-feed-list">
-                      {assignmentsList.map((assignment) => (
-                        <div key={assignment._id} className="lms-feed-row">
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px", flexWrap: "wrap" }}>
-                              <span className="lms-course-code">{assignment.courseId?.courseCode}</span>
-                              <span className="tabular-nums" style={{ fontSize: "12px" }}>
-                                Due:{" "}
-                                {new Date(assignment.dueDate).toLocaleDateString("en-US", {
-                                  month: "short",
-                                  day: "numeric",
-                                  hour: "2-digit",
-                                  minute: "2-digit",
-                                })}
-                              </span>
-                            </div>
-                            <Link
-                              to={`/student/assignments/${assignment._id}`}
-                              style={{ fontWeight: 600, fontSize: "14px", display: "block" }}
-                            >
-                              {assignment.title}
-                            </Link>
-                            {assignment.description && (
-                              <p className="lms-clamp-2" style={{ marginTop: "2px" }}>
-                                {assignment.description}
-                              </p>
-                            )}
-                          </div>
-                          <Link to={`/student/assignments/${assignment._id}`}>
-                            <Button variant="primary" size="sm" icon={ArrowRight}>
-                              View Assignment
-                            </Button>
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              )}
-            </div>
+            <Button type="submit" variant="primary" loading={loading} disabled={!keyword.trim()}>
+              Search
+            </Button>
+          </div>
+          {(query || keyword) && (
+            <Button type="button" variant="outline" onClick={clearSearch}>Clear search</Button>
           )}
-        </div>
-      )}
+        </form>
+
+        {!query && <p className="student-coursework-note">Enter a keyword to find materials and assignments across your courses.</p>}
+        {loading && <LoadingSpinner message="Searching coursework…" />}
+        {currentResult?.error && (
+          <ErrorBanner
+            message={currentResult.error.message || "Search failed. Please try again."}
+            onRetry={() => setRetry((current) => current + 1)}
+          />
+        )}
+        {currentResult?.data && (
+          <>
+            {counts.all > 0 && (
+              <div className="student-coursework-categories" role="group" aria-label="Result type">
+                {categories.map(({ id, label }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={category === id ? "lms-pill-tab active" : "lms-pill-tab"}
+                    aria-pressed={category === id}
+                    onClick={() => setSearchParams({ q: query, category: id })}
+                  >
+                    {label} ({counts[id]})
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {counts[category] === 0 ? (
+              <p className="student-coursework-note" role="status">No matching results.</p>
+            ) : (
+              <div className="lms-section student-coursework-results">
+                {sections.map(({ id, title, items }) => (
+                  (category === "all" || category === id) && items.length > 0 && (
+                    <section className="lms-section" key={id}>
+                      <h2>{title} ({items.length})</h2>
+                      <ul className="lms-panel lms-feed-list">
+                        {items.map((item) => <CourseworkResult key={item._id} item={item} category={id} />)}
+                      </ul>
+                    </section>
+                  )
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 };

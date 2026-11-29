@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useLocation, useParams, Link } from "react-router-dom";
 import {
   Award,
   Clock,
@@ -16,12 +16,20 @@ import { Button } from "../../../components/ui/Button";
 import { LoadingSpinner } from "../../../components/ui/LoadingSpinner";
 import { ErrorBanner } from "../../../components/ui/ErrorBanner";
 import { getCourseTheme } from "../../../utils/courseThemes";
+import { studentCoursePath } from "../studentCoursePath";
+import { StudentCourseLayout } from "../StudentCourseLayout";
+import { courseActivityId } from "../courseActivities";
 
 export const QuizResultPage = () => {
   const { attemptId } = useParams();
+  const { state } = useLocation();
   const [result, setResult] = useState(null);
+  const [quizCourse, setQuizCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const quizId = result?.quizId;
+  const courseId = state?.courseId || (quizCourse?.quizId === quizId ? quizCourse?.courseId : undefined);
+  const quizzesPath = studentCoursePath(courseId, "quizzes");
 
   const fetchResult = useCallback(async () => {
     setLoading(true);
@@ -42,6 +50,19 @@ export const QuizResultPage = () => {
     fetchResult();
   }, [fetchResult]);
 
+  useEffect(() => {
+    if (!quizId || state?.courseId) return;
+    let current = true;
+    api.getQuizDetails(quizId)
+      .then(({ data }) => {
+        if (current && data?.courseId?._id) setQuizCourse({ quizId, courseId: data.courseId._id });
+      })
+      .catch(() => {
+        // The result remains available if the associated course cannot be opened.
+      });
+    return () => { current = false; };
+  }, [quizId, state?.courseId]);
+
   if (loading) {
     return <LoadingSpinner message="Loading assessment results..." />;
   }
@@ -51,8 +72,8 @@ export const QuizResultPage = () => {
       <div className="lms-page">
         <Breadcrumb
           items={[
-            { label: "Dashboard", to: "/student/dashboard" },
-            { label: "Quizzes", to: "/student/quizzes" },
+            { label: "My Courses", to: "/student/courses" },
+            { label: "Quizzes", to: quizzesPath },
             { label: "Assessment Results" },
           ]}
         />
@@ -70,16 +91,16 @@ export const QuizResultPage = () => {
   const SubjectIcon = theme.icon;
 
   return (
-    <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/student/dashboard" },
-          { label: "Quizzes", to: "/student/quizzes" },
-          { label: result.quizTitle || "Quiz", to: `/student/quizzes/${result.quizId}` },
-          { label: "Results & Feedback" },
-        ]}
-      />
-
+    <StudentCourseLayout
+      courseId={courseId}
+      currentActivity={courseActivityId({ activityType: "quizzes", _id: quizId })}
+      breadcrumbs={[
+        { label: "My Courses", to: "/student/courses" },
+        { label: "Quizzes", to: quizzesPath },
+        { label: result.quizTitle || "Quiz", to: `/student/quizzes/${quizId}` },
+        { label: "Results & Feedback" },
+      ]}
+    >
       <section className="lms-card lms-card-accent" style={{ gap: "18px", padding: "22px 24px" }}>
         <div className="lms-card-head" style={{ alignItems: "flex-start" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -93,9 +114,9 @@ export const QuizResultPage = () => {
             <h1 style={{ margin: 0 }}>{result.quizTitle}</h1>
           </div>
 
-          <Link to="/student/quizzes">
+          <Link to={quizzesPath}>
             <Button variant="secondary" size="sm" icon={ArrowLeft}>
-              All Quizzes
+              Back to Quizzes
             </Button>
           </Link>
         </div>
@@ -207,18 +228,18 @@ export const QuizResultPage = () => {
       </section>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
-        <Link to="/student/quizzes">
+        <Link to={quizzesPath}>
           <Button variant="secondary" size="md" icon={ArrowLeft}>
             Back to All Quizzes
           </Button>
         </Link>
 
-        <Link to="/student/dashboard">
+        <Link to="/student/courses">
           <Button variant="primary" size="md" icon={BookOpen}>
             Return to Dashboard
           </Button>
         </Link>
       </div>
-    </div>
+    </StudentCourseLayout>
   );
 };

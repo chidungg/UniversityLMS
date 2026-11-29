@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import {
   FolderOpen,
@@ -15,7 +15,6 @@ import { Breadcrumb } from "../../components/ui/Breadcrumb";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
-import { Modal } from "../../components/ui/Modal";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
@@ -23,6 +22,8 @@ import { WeekList, WeekViewToggle } from "../../components/materials/MaterialLis
 import { getCourseTheme } from "../../utils/courseThemes";
 import { openMaterialResource } from "../../utils/materialDownloads";
 import { getMaterialWeek } from "../../utils/materialWeeks";
+import { StudentMaterialDialog } from "./StudentMaterialDialog";
+import { CourseActivitiesContext } from "./courseActivities";
 
 const MATERIAL_TABS = [
   { label: "All Types", value: "all" },
@@ -44,8 +45,9 @@ const getMaterialIcon = (type) => {
   }
 };
 
-export const CourseMaterialsPage = () => {
+export const CourseMaterialsPage = ({ inCourse = false }) => {
   const { courseId } = useParams();
+  const sharedActivities = useContext(CourseActivitiesContext);
   const [result, setResult] = useState(null);
   const [attempt, setAttempt] = useState(0);
   const [typeFilter, setTypeFilter] = useState("all");
@@ -57,16 +59,17 @@ export const CourseMaterialsPage = () => {
   const [downloadError, setDownloadError] = useState("");
 
   useEffect(() => {
+    if (inCourse) return;
     let ignore = false;
     api.getMaterials(courseId)
       .then(({ course, data }) => {
-        if (!ignore) setResult({ courseId, attempt, course, materials: data });
+        if (!ignore) setResult({ courseId, attempt, course, items: data });
       })
       .catch((error) => {
         if (!ignore) setResult({ courseId, attempt, error });
       });
     return () => { ignore = true; };
-  }, [courseId, attempt]);
+  }, [courseId, attempt, inCourse]);
 
   const handleDownload = async (material) => {
     setDownloadingId(material._id);
@@ -80,8 +83,10 @@ export const CourseMaterialsPage = () => {
     }
   };
 
-  const currentResult = result?.courseId === courseId && result?.attempt === attempt ? result : null;
-  const { course, materials = [], error } = currentResult ?? {};
+  const currentResult = inCourse
+    ? sharedActivities.results.materials
+    : result?.courseId === courseId && result?.attempt === attempt ? result : null;
+  const { course, items: materials = [], error } = currentResult ?? {};
   const byWeek = view && view.courseId === courseId
     ? view.byWeek
     : materials.some((material) => getMaterialWeek(material.title) !== null);
@@ -105,25 +110,24 @@ export const CourseMaterialsPage = () => {
 
   return (
     <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/student/dashboard" },
+      {!inCourse && (
+        <Breadcrumb items={[
           { label: "My Courses", to: "/student/courses" },
           { label: course?.courseCode || "Course", to: `/student/courses/${courseId}` },
           { label: "Learning Materials" },
-        ]}
-      />
+        ]} />
+      )}
 
       <div className="lms-page-header">
         <div className="lms-page-header-left">
           <div className="lms-page-title-row">
-            {course && (
+            {course && !inCourse && (
               <span className="lms-course-code">
                 <SubjectIcon size={13} aria-hidden="true" />
                 {course.courseCode}
               </span>
             )}
-            <h1>Learning Materials</h1>
+            {inCourse ? <h2>Learning Materials</h2> : <h1>Learning Materials</h1>}
           </div>
         </div>
 
@@ -141,8 +145,8 @@ export const CourseMaterialsPage = () => {
         </div>
       </div>
 
-      {downloadError && (
-        <ErrorBanner message={downloadError} onRetry={() => setDownloadError("")} />
+      {downloadError && !previewMaterial && (
+        <ErrorBanner message={downloadError} />
       )}
 
       <div className="lms-toolbar">
@@ -177,7 +181,7 @@ export const CourseMaterialsPage = () => {
       ) : error ? (
         <ErrorBanner
           message={error.message || "Failed to load learning materials."}
-          onRetry={() => setAttempt((current) => current + 1)}
+          onRetry={inCourse ? sharedActivities.retryActivities : () => setAttempt((current) => current + 1)}
         />
       ) : filteredMaterials.length === 0 ? (
         <EmptyState
@@ -285,53 +289,13 @@ export const CourseMaterialsPage = () => {
       )}
 
       {previewMaterial && (
-        <Modal
-          isOpen={Boolean(previewMaterial)}
+        <StudentMaterialDialog
+          material={previewMaterial}
           onClose={() => setPreviewMaterial(null)}
-          title={previewMaterial.title}
-          maxWidth="600px"
-          footer={
-            <>
-              <Button variant="secondary" size="sm" onClick={() => setPreviewMaterial(null)}>
-                Close
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                icon={Download}
-                loading={downloadingId === previewMaterial._id}
-                onClick={() => handleDownload(previewMaterial)}
-              >
-                Download Material
-              </Button>
-            </>
-          }
-        >
-          <div className="lms-form-stack">
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-              <Badge variant={previewMaterial.type} size="sm" />
-              <span className="tabular-nums" style={{ fontSize: "13px" }}>
-                Uploaded on{" "}
-                {new Date(previewMaterial.uploadedAt).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </span>
-            </div>
-
-            {previewMaterial.description && (
-              <div className="lms-info-box">
-                <h4 style={{ fontSize: "13px", fontWeight: 600, marginBottom: "6px" }}>
-                  Summary &amp; Learning Content
-                </h4>
-                <p style={{ fontSize: "14px", lineHeight: 1.6, whiteSpace: "pre-wrap", margin: 0 }}>
-                  {previewMaterial.description}
-                </p>
-              </div>
-            )}
-          </div>
-        </Modal>
+          onDownload={() => handleDownload(previewMaterial)}
+          downloading={downloadingId === previewMaterial._id}
+          downloadError={downloadError}
+        />
       )}
     </div>
   );

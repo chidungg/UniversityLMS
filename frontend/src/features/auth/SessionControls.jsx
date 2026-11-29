@@ -22,16 +22,17 @@ export function SessionStatus() {
   )
 }
 
-export function ProtectedRoute({ roles, allowPasswordChange = false }) {
+export function ProtectedRoute({ roles, allowPasswordChange = false, revalidateOnSamePath = true }) {
   const { user, loading, sessionError, refresh } = useAuth()
   const location = useLocation()
+  const sessionCheckKey = revalidateOnSamePath ? location.key : location.pathname
   const [checkedKey, setCheckedKey] = useState(null)
   useEffect(() => {
     let active = true
-    refresh().then(() => { if (active) setCheckedKey(location.key) })
+    refresh().then(() => { if (active) setCheckedKey(sessionCheckKey) })
     return () => { active = false }
-  }, [location.key, refresh])
-  if (loading || sessionError || checkedKey !== location.key) return <SessionStatus />
+  }, [sessionCheckKey, refresh])
+  if (loading || sessionError || checkedKey !== sessionCheckKey) return <SessionStatus />
   if (!user) return <Navigate to="/login" replace />
   if (roles && !roles.includes(user.role)) return <Navigate to="/403" replace />
   if (user.mustChangePassword && !allowPasswordChange) return <Navigate to="/change-password" replace />
