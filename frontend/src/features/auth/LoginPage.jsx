@@ -39,14 +39,19 @@ function LoginForm({ authenticate = login, onForgotPassword, onAuthenticated, ro
   function update(field, value) {
     setValues((previous) => ({ ...previous, [field]: value }))
     if (status === 'error') { setStatus('idle'); setMessage('') }
-    if (errors[field] && !validateLogin({ ...values, [field]: value })[field]) {
-      setErrors((previous) => { const next = { ...previous }; delete next[field]; return next })
+    if (errors[field] && validateLogin({ ...values, [field]: value })[field] !== errors[field]) {
+      setErrors((previous) => {
+        const next = { ...previous }
+        delete next[field]
+        return next
+      })
     }
   }
 
-  function validateField(field) {
-    const error = validateLogin(values)[field]
-    setErrors((previous) => { const next = { ...previous }; if (error) next[field] = error; else delete next[field]; return next })
+  function validateEmailOnBlur() {
+    if (!values.email.trim()) return
+    const error = validateLogin(values).email
+    if (error) setErrors((previous) => ({ ...previous, email: error }))
   }
 
   async function submit(event) {
@@ -133,7 +138,7 @@ function LoginForm({ authenticate = login, onForgotPassword, onAuthenticated, ro
             placeholder="Enter your email"
             value={values.email}
             onChange={(event) => update('email', event.target.value)}
-            onBlur={() => validateField('email')}
+            onBlur={validateEmailOnBlur}
             disabled={busy}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'email-error' : undefined}
@@ -155,7 +160,7 @@ function LoginForm({ authenticate = login, onForgotPassword, onAuthenticated, ro
             placeholder="Enter your password"
             value={values.password}
             onChange={(event) => update('password', event.target.value)}
-            onBlur={() => { validateField('password'); setCapsLock(false) }}
+            onBlur={() => setCapsLock(false)}
             onKeyUp={(event) => setCapsLock(event.getModifierState('CapsLock'))}
             onKeyDown={(event) => setCapsLock(event.getModifierState('CapsLock'))}
             disabled={busy}
@@ -206,7 +211,7 @@ function LoginForm({ authenticate = login, onForgotPassword, onAuthenticated, ro
           ? <><span className="spinner" />Signing in…</>
           : status === 'success'
             ? <><Icon name="check" />Signed in successfully</>
-            : <>Sign in<Icon name="arrow" size={18} /></>}
+            : <>Sign in</>}
       </button>
     </form>
   </>
@@ -228,13 +233,13 @@ function SupportContent({ unavailable, onForgotPassword }) {
             <p>If you do not have an account or your account has been disabled, contact your university administrator.</p>
           </div>
           <button type="button" className="text-button support-text-link" onClick={onForgotPassword}>
-            I forgot my password<Icon name="arrow" size={18} />
+            I forgot my password
           </button>
         </>
       )}
     </div>
     <LocalLink to="/login" className="primary-button">
-      <Icon name="back" size={18} />
+     
       Back to sign in
     </LocalLink>
   </>

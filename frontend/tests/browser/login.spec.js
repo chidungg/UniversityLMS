@@ -22,12 +22,17 @@ for (const [width, height] of [[1440, 900], [1024, 768], [1920, 1080]]) {
   })
 }
 
-test('empty submit focuses a linked summary and keeps inline errors', async ({ page }) => {
+test('required fields show errors only after an empty submit and focus a linked summary', async ({ page }) => {
   await page.goto('/login')
+  await page.locator('#email').focus()
+  await page.locator('#password').focus()
+  await page.getByRole('button', { name: 'Show password', exact: true }).focus()
+  await expect(page.locator('#email-error, #password-error, .error-summary')).toHaveCount(0)
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
   await expect(page.getByRole('alert')).toBeFocused()
   await expect(page.locator('#email')).toHaveAttribute('aria-invalid', 'true')
   await expect(page.locator('#password')).toHaveAttribute('aria-describedby', 'password-error')
+  await expect(page.getByRole('link', { name: 'Please enter your password.' })).toBeVisible()
   await page.getByRole('link', { name: 'Please enter your email.' }).click()
   await expect(page.locator('#email')).toBeFocused()
   await page.locator('#email').fill('incorrect')
@@ -35,14 +40,20 @@ test('empty submit focuses a linked summary and keeps inline errors', async ({ p
   await expect(page.locator('#email-error')).toContainText('valid email address')
   await enterCredentials(page)
   await expect(page.getByRole('alert')).toHaveCount(0)
+  await page.locator('#email').fill('  ')
+  await page.locator('#password').clear()
+  await page.locator('#password').blur()
+  await expect(page.locator('#email-error, #password-error, .error-summary')).toHaveCount(0)
 })
 
 test('password visibility and keyboard navigation', async ({ page }) => {
   await page.goto('/login')
+  const showPassword = page.getByRole('button', { name: 'Show password', exact: true })
+  await expect(showPassword).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused()
-  await enterCredentials(page)
-  await page.getByRole('button', { name: 'Show password', exact: true }).click()
+  await page.locator('#password').pressSequentially('a-real-password')
+  await showPassword.click()
   await expect(page.locator('#password')).toHaveAttribute('type', 'text')
   await expect(page.getByRole('button', { name: 'Hide password', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.keyboard.press('Enter')

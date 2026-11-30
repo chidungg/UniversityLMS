@@ -24,9 +24,10 @@ test('prefills email, traps focus, and restores the untouched login form on Esca
   const trigger = page.getByRole('button', { name: 'Forgot password?', exact: true })
   await trigger.click()
   await expect(page.getByLabel('Account email')).toHaveValue('student@example.edu.vn')
+  await expect(page.getByRole('dialog').locator('.dialog-close')).toHaveCount(0)
   await page.getByRole('button', { name: 'Send request' }).focus()
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('button', { name: 'Close password recovery' })).toBeFocused()
+  await expect(page.getByLabel('Account email')).toBeFocused()
   await page.keyboard.press('Shift+Tab')
   await expect(page.getByRole('button', { name: 'Send request' })).toBeFocused()
   await page.keyboard.press('Escape')
@@ -93,14 +94,18 @@ test('offline error keeps input and permits retry', async ({ page, context }) =>
 })
 
 test('cancel during loading prevents a stale confirmation after reopening', async ({ page }) => {
+  const endpoint = '**/api/auth/recovery-requests'
+  await page.route(endpoint, () => {})
   await openRecovery(page)
-  await page.clock.install()
   await page.getByLabel('Account email').fill('student@example.edu.vn')
+  const started = page.waitForRequest(endpoint)
+  const cancelled = page.waitForEvent('requestfailed', { predicate: (request) => request.url().endsWith('/api/auth/recovery-requests') })
   await page.getByRole('button', { name: 'Send request' }).click()
-  await expect(page.getByRole('button', { name: 'Preparing…' })).toBeDisabled()
-  await page.getByRole('button', { name: 'Close password recovery' }).click()
+  await started
+  await expect(page.getByRole('button', { name: 'Sending…' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+  await cancelled
   await page.getByRole('button', { name: 'Forgot password?', exact: true }).click()
-  await page.clock.fastForward(1500)
   await expect(page.getByRole('heading', { name: 'Forgot your password?' })).toBeVisible()
   await expect(page.getByLabel('Account email')).toHaveValue('')
 })

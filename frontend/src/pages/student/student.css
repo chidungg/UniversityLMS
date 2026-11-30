@@ -1,24 +1,5 @@
 .lms-workspace.student-workspace {
-  --student-navy: #123e60;
-  --student-blue: #165584;
-  --student-muted: #4f5d6e;
-  --student-hover: #f1f5f9;
-  --student-surface-soft: #f7f9fc;
   --student-panel-padding: 24px;
-  --accent-strong: var(--student-muted);
-  --accent-soft: #edf2f6;
-  --accent-soft-hover: #e4ebf2;
-  --accent-border: #d1dbe4;
-  --color-page: #eaf0f6;
-  --color-surface: #fff;
-  --color-border: #d8e0e8;
-  --color-border-subtle: #e8edf2;
-  --color-input-border: #8a98a5;
-  --color-focus: var(--student-muted);
-  --color-text: #283645;
-  --color-text-strong: #203247;
-  --color-text-secondary: var(--student-muted);
-  --color-text-muted: var(--student-muted);
   --content-max-width: 1240px;
   min-height: 100dvh;
 }

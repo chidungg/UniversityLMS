@@ -1,7 +1,3 @@
-/* Modern Flat Educational Login — Synchronized with Workspace UI
- * Rules: 100% Black Ink (#111111/#000000), 0% Gradient, 0px–4px Corners, No Card Shadows
- */
-
 .auth-page {
   min-height: 100dvh;
   display: flex;
@@ -25,7 +21,7 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: var(--sidebar-bg);
+  background: var(--student-surface-soft);
 }
 
 .campus-image {
@@ -42,8 +38,8 @@
   justify-content: center;
   align-items: center;
   padding: 32px 36px;
-  background: var(--sidebar-bg);
-  border-left: 1px solid var(--sidebar-border);
+  background: var(--color-page);
+  border-left: 1px solid var(--color-border);
 }
 
 .form-column {
@@ -67,12 +63,7 @@
 }
 
 .auth-page .card-heading h1 {
-  font-size: 24px;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text-strong);
+  font-size: clamp(23px, 2.5vw, 28px);
   margin: 0;
 }
 
@@ -97,44 +88,43 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 42px;
+  min-height: 44px;
   border: 1px solid var(--color-input-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  transition: border-color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .input-wrap > svg {
   position: absolute;
   left: 12px;
-  color: var(--color-text);
+  color: var(--color-text-muted);
   pointer-events: none;
   width: 16px;
   height: 16px;
 }
 
 .input-wrap:focus-within {
-  border-color: var(--accent-strong);
-  box-shadow: 0 0 0 1px var(--accent-strong);
+  border-color: var(--color-focus);
+  background-color: var(--student-surface-soft);
+  box-shadow: 0 0 0 1px var(--color-focus);
 }
 
 .input-wrap input {
   width: 100%;
   min-width: 0;
-  height: 40px;
+  height: 42px;
   padding: 0 12px 0 38px;
   border: 0;
   border-radius: var(--radius-control);
   color: var(--color-text);
   background: transparent;
-  font-family: inherit;
   font-size: 14px;
   outline: none;
 }
 
 .input-wrap input::placeholder {
-  color: #52525B;
-  opacity: 1;
+  color: var(--color-text-muted);
 }
 
 .input-wrap input:disabled {
@@ -149,6 +139,10 @@
   padding-right: 44px;
 }
 
+.password-field input[type="password"]::-ms-reveal {
+  display: none;
+}
+
 .password-toggle {
   display: grid;
   place-items: center;
@@ -159,13 +153,14 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-text-muted);
   cursor: pointer;
   transition: background-color 120ms ease;
 }
 
 .password-toggle:hover:not(:disabled) {
-  background: var(--color-surface-hover);
+  background: var(--student-hover);
+  color: var(--color-text-strong);
 }
 
 .password-toggle:disabled {
@@ -181,47 +176,43 @@
   margin: 4px 0 16px;
 }
 
-.forgot-row .text-button,
-.forgot-row .login-help-link {
+.auth-page .forgot-row :is(.text-button, .login-help-link) {
   display: inline-flex;
   min-height: 36px;
   align-items: center;
   font-size: 13px;
   font-weight: 500;
-  color: var(--color-text);
+  color: var(--student-blue);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: #71717A;
 }
 
-.forgot-row .text-button:hover:not(:disabled),
-.forgot-row .login-help-link:hover {
-  color: var(--color-text-strong);
-  text-decoration-color: #000000;
+.auth-page .forgot-row :is(.text-button, .login-help-link):hover:not(:disabled) {
+  color: var(--student-navy);
 }
 
 .auth-page .primary-button {
   display: flex;
   width: 100%;
-  min-height: 42px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 1.5px solid var(--accent-strong);
+  border: 1px solid var(--color-input-border);
   border-radius: var(--radius-control);
   background: var(--accent-soft);
   color: var(--color-text-strong);
   text-decoration: none;
-  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .auth-page .primary-button:hover:not(:disabled) {
   background: var(--accent-soft-hover);
+  border-color: var(--color-focus);
   color: var(--color-text-strong);
   text-decoration: none;
 }
@@ -243,11 +234,11 @@
 
 .field-hint {
   margin-top: 6px;
-  color: var(--color-text);
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
-.has-error {
+.input-wrap.has-error {
   border-color: var(--color-danger-accent);
 }
 
@@ -395,7 +386,7 @@
   }
   .form-panel {
     border-left: 0;
-    border-top: 1px solid var(--sidebar-border);
+    border-top: 1px solid var(--color-border);
     padding: 24px 20px;
   }
   .form-column {

@@ -81,9 +81,6 @@ export default function ForgotPasswordDialog({ initialEmail = '', onClose, sendR
     >
       <header className="dialog-header">
         <h2 id="recovery-title">{complete ? 'Request submitted' : 'Forgot your password?'}</h2>
-        <button type="button" className="dialog-close" onClick={close} aria-label="Close password recovery">
-          <Icon name="close" />
-        </button>
       </header>
 
       {complete ? (
@@ -103,7 +100,7 @@ export default function ForgotPasswordDialog({ initialEmail = '', onClose, sendR
           </div>
           <footer className="dialog-actions">
             <button type="button" className="primary-button" onClick={close}>
-              Back to sign in<Icon name="arrow" size={18} />
+              Back to sign in
             </button>
           </footer>
         </>
@@ -168,7 +165,7 @@ export default function ForgotPasswordDialog({ initialEmail = '', onClose, sendR
           <footer className="dialog-actions">
             <button className="secondary-button" type="button" onClick={close}>Cancel</button>
             <button className="primary-button" type="submit" disabled={busy}>
-              {busy ? <><span className="spinner" />Sending…</> : <>Send request<Icon name="arrow" size={18} /></>}
+              {busy ? <><span className="spinner" />Sending…</> : <>Send request</>}
             </button>
           </footer>
         </form>
