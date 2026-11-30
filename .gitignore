@@ -69,5 +69,6 @@ screen*.jpg
 screen*.jpeg
 
 docs
+/design-system/university-lms/
 frontend/test-results/
 report-screenshots/
