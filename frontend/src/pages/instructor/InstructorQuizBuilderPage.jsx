@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from "react";
-import { useParams, useSearchParams, useNavigate, Link } from "react-router-dom";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { useParams, useOutletContext, useNavigate, Link } from "react-router-dom";
 import {
   Plus,
   Trash2,
@@ -11,13 +11,12 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { api } from "../../services/api";
+import { instructorCoursePath, requireInstructorResourceCourse } from "./instructorCoursePath";
 import { TeachingWeekField } from "../../components/materials/TeachingWeekField";
 import { titleWithWeek, weekTitleError } from "../../utils/materialWeeks";
-import { Breadcrumb } from "../../components/ui/Breadcrumb";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
 import { Textarea } from "../../components/ui/Textarea";
-import { Select } from "../../components/ui/Select";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { toLocalDateTimeInput } from "./components/formatters";
@@ -39,16 +38,16 @@ const createEmptyQuestion = () => ({
 
 export function InstructorQuizBuilderPage() {
   const { quizId } = useParams();
-  const [searchParams] = useSearchParams();
-  const presetCourseId = searchParams.get("courseId") || "";
-  return <QuizEditor key={quizId ?? `new:${presetCourseId}`} quizId={quizId} presetCourseId={presetCourseId} />;
+  const { course, refreshCourse } = useOutletContext();
+  return <QuizEditor key={quizId ?? "new"} quizId={quizId} course={course} refreshCourse={refreshCourse} />;
 }
 
-function QuizEditor({ quizId, presetCourseId }) {
+function QuizEditor({ quizId, course, refreshCourse }) {
+  const courseId = course._id;
+  const quizList = instructorCoursePath(courseId, "quizzes");
   const navigate = useNavigate();
   const isEditing = Boolean(quizId);
 
-  const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [submitError, setSubmitError] = useState("");
@@ -56,7 +55,7 @@ function QuizEditor({ quizId, presetCourseId }) {
   const [hasAttempts, setHasAttempts] = useState(false);
   const [refreshRequired, setRefreshRequired] = useState(false);
 
-  const [courseId, setCourseId] = useState(presetCourseId);
+  const [quizCourseActive, setQuizCourseActive] = useState(true);
   const [title, setTitle] = useState("");
   const [selectedWeek, setSelectedWeek] = useState(null);
   const savedTitle = titleWithWeek(title, selectedWeek);
@@ -66,6 +65,7 @@ function QuizEditor({ quizId, presetCourseId }) {
   const [timeLimit, setTimeLimit] = useState("30");
   const [questions, setQuestions] = useState(() => [createEmptyQuestion()]);
   const [fieldErrors, setFieldErrors] = useState({});
+  const saveAttempt = useRef(0);
 
   const initForm = useCallback(async (signal) => {
     setLoading(true);
@@ -76,8 +76,8 @@ function QuizEditor({ quizId, presetCourseId }) {
       if (isEditing) {
         const { data: quiz } = await api.getInstructorQuizDetails(quizId, { signal });
         if (signal?.aborted) return;
-        setCourses([quiz.courseId]);
-        setCourseId(quiz.courseId._id);
+        requireInstructorResourceCourse(quiz, courseId, "quiz");
+        setQuizCourseActive(quiz.courseId?.isActive !== false);
         setHasAttempts(quiz.hasAttempts);
         setTitle(quiz.title);
         setDescription(quiz.description ?? "");
@@ -93,15 +93,7 @@ function QuizEditor({ quizId, presetCourseId }) {
             : [createEmptyQuestion()]
         );
       } else {
-        const { data } = await api.getInstructorCourses({ status: "active" }, { signal });
-        if (signal?.aborted) return;
-        const activeCourses = data.filter((course) => course.isActive !== false);
-        setCourses(activeCourses);
-        setCourseId(
-          presetCourseId
-            ? activeCourses.find((course) => course._id === presetCourseId)?._id || ""
-            : activeCourses[0]?._id || ""
-        );
+        setQuizCourseActive(true);
         setHasAttempts(false);
         const now = new Date();
         const nextWeek = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
@@ -116,7 +108,7 @@ function QuizEditor({ quizId, presetCourseId }) {
     } finally {
       if (!signal?.aborted) setLoading(false);
     }
-  }, [isEditing, quizId, presetCourseId]);
+  }, [isEditing, quizId, courseId]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -124,7 +116,9 @@ function QuizEditor({ quizId, presetCourseId }) {
     return () => controller.abort();
   }, [initForm]);
 
-  const writableCourse = courses.some((course) => course._id === courseId && course.isActive !== false);
+  useEffect(() => () => { saveAttempt.current += 1; }, []);
+
+  const writableCourse = course.isActive !== false && quizCourseActive;
   const configLocked = hasAttempts || !writableCourse;
   const totalMaxScore = questions.reduce((sum, q) => sum + (Number(q.points) || 0), 0);
 
@@ -182,7 +176,6 @@ function QuizEditor({ quizId, presetCourseId }) {
 
   const validate = () => {
     const errors = {};
-    if (!writableCourse) errors.courseId = "Select an active assigned course.";
     if (!title.trim()) errors.title = "Quiz title is required.";
     const titleError = weekTitleError(savedTitle, selectedWeek);
     if (titleError) errors.title = titleError;
@@ -222,13 +215,14 @@ function QuizEditor({ quizId, presetCourseId }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (saving || refreshRequired) return;
+    if (saving || refreshRequired || !writableCourse) return;
     setSubmitError("");
     if (!validate()) {
       setSubmitError("Please resolve the highlighted errors before saving the quiz.");
       return;
     }
 
+    const attempt = ++saveAttempt.current;
     setSaving(true);
     try {
       const payload = { title: savedTitle, description: description.trim() };
@@ -251,7 +245,10 @@ function QuizEditor({ quizId, presetCourseId }) {
       const response = isEditing
         ? await api.updateQuiz(quizId, payload)
         : await api.createQuiz({ ...payload, courseId });
-      navigate(`/instructor/quizzes?courseId=${encodeURIComponent(courseId)}`, {
+      if (attempt !== saveAttempt.current) return;
+      refreshCourse();
+      navigate(quizList, {
+        replace: true,
         state: { quizMessage: response.message },
       });
     } catch (error) {
@@ -269,13 +266,7 @@ function QuizEditor({ quizId, presetCourseId }) {
   if (loadError) {
     return (
       <div className="lms-page">
-        <Breadcrumb
-          items={[
-            { label: "Dashboard", to: "/instructor/dashboard" },
-            { label: "Quizzes & Assessments", to: "/instructor/quizzes" },
-            { label: isEditing ? "Edit Quiz" : "Create Quiz" },
-          ]}
-        />
+        <div><Link to={quizList} className="lms-link">Back to Quizzes</Link></div>
         <ErrorBanner message={loadError} onRetry={() => initForm()} />
       </div>
     );
@@ -283,24 +274,14 @@ function QuizEditor({ quizId, presetCourseId }) {
 
   return (
     <form onSubmit={handleSubmit} className="lms-page" style={{ paddingBottom: "28px" }}>
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/instructor/dashboard" },
-          { label: "Quizzes & Assessments", to: "/instructor/quizzes" },
-          { label: isEditing ? `Edit: ${title || "Quiz"}` : "Create Quiz" },
-        ]}
-      />
-
       <div className="lms-page-header">
         <div className="lms-page-header-left">
-          <h1>{isEditing ? "Edit Quiz & Questions" : "Create New Quiz"}</h1>
+          <h2>{isEditing ? "Edit Quiz & Questions" : "Create New Quiz"}</h2>
         </div>
 
         <div className="lms-page-actions">
-          <Link to="/instructor/quizzes">
-            <Button variant="secondary" size="md" icon={ArrowLeft}>
-              Back to Quizzes
-            </Button>
+          <Link to={quizList} className="lms-button lms-button--secondary lms-button--md">
+            <ArrowLeft size={15} aria-hidden="true" /> Back to Quizzes
           </Link>
           <Button
             type="submit"
@@ -320,7 +301,7 @@ function QuizEditor({ quizId, presetCourseId }) {
       )}
       {!writableCourse && (
         <div className="lms-notice-banner">
-          {isEditing ? "This course is inactive." : "Select an active assigned course to publish a quiz."}
+          This course is inactive.
         </div>
       )}
       {hasAttempts && writableCourse && (
@@ -344,24 +325,6 @@ function QuizEditor({ quizId, presetCourseId }) {
         </div>
 
         <div className="lms-grid-form-2">
-          <Select
-            label="Course *"
-            value={courseId}
-            disabled={isEditing || saving}
-            onChange={(e) => {
-              setCourseId(e.target.value);
-              if (fieldErrors.courseId) setFieldErrors((p) => ({ ...p, courseId: "" }));
-            }}
-            error={fieldErrors.courseId}
-          >
-            <option value="">Select course...</option>
-            {courses.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.courseCode} — {c.courseName}
-              </option>
-            ))}
-          </Select>
-
           <Input
             label="Quiz Title *"
             value={title}
@@ -502,14 +465,7 @@ function QuizEditor({ quizId, presetCourseId }) {
                 </div>
               </div>
 
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "minmax(0, 1fr) 130px",
-                  gap: "12px",
-                  alignItems: "start",
-                }}
-              >
+              <div className="instructor-question-fields">
                 <Textarea
                   label="Question Prompt *"
                   rows={2}
@@ -630,12 +586,8 @@ function QuizEditor({ quizId, presetCourseId }) {
         </Button>
       </fieldset>
 
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
-        <Link to="/instructor/quizzes">
-          <Button variant="secondary" size="md">
-            Cancel
-          </Button>
-        </Link>
+      <div className="lms-page-actions" style={{ justifyContent: "flex-end" }}>
+        <Link to={quizList} className="lms-button lms-button--secondary lms-button--md">Cancel</Link>
         <Button
           type="submit"
           variant="primary"

@@ -80,7 +80,7 @@ for (const [status, body, message] of [
   })
 }
 
-for (const [role, destination] of [['student', '/student/courses'], ['instructor', '/instructor/classes'], ['admin', '/admin/users']]) {
+for (const [role, destination] of [['student', '/student/courses'], ['instructor', '/instructor/dashboard'], ['admin', '/admin/users']]) {
   test(`loading, single submission, success, and ${role} redirect`, async ({ page }) => {
     let release
     let requests = 0

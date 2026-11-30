@@ -24,15 +24,15 @@ import { NotFoundPage } from "../pages/NotFoundPage";
 
 // Instructor Workspace Pages (I01 - I05)
 import { InstructorDashboardPage } from "../pages/instructor/InstructorDashboardPage";
-import { InstructorCoursesPage } from "../pages/instructor/InstructorCoursesPage";
-import { InstructorCourseDetailsPage } from "../pages/instructor/InstructorCourseDetailsPage";
+import { InstructorCourseDetailsPage, InstructorCourseIndex, InstructorCourseOverview } from "../pages/instructor/InstructorCourseDetailsPage";
+import { InstructorCatalogRedirect, InstructorResourceRedirect, InstructorSectionRedirect } from "../pages/instructor/InstructorLegacyRoutes";
 import { InstructorMaterialsPage } from "../pages/instructor/InstructorMaterialsPage";
 import { InstructorAssignmentsPage } from "../pages/instructor/InstructorAssignmentsPage";
 import { InstructorAssignmentDetailsPage } from "../pages/instructor/InstructorAssignmentDetailsPage";
 import { InstructorQuizzesPage } from "../pages/instructor/InstructorQuizzesPage";
 import { InstructorQuizBuilderPage } from "../pages/instructor/InstructorQuizBuilderPage";
 import { InstructorQuizResultsPage } from "../pages/instructor/InstructorQuizResultsPage";
-import { InstructorMonitoringPage } from "../pages/instructor/InstructorMonitoringPage";
+import { InstructorStudentsPage } from "../pages/instructor/InstructorStudentsPage";
 import { InstructorAnnouncementsPage } from "../pages/instructor/communication/InstructorAnnouncementsPage";
 import { InstructorCreateAnnouncementPage } from "../pages/instructor/communication/InstructorCreateAnnouncementPage";
 import { InstructorAnnouncementDetailsPage } from "../pages/instructor/communication/InstructorAnnouncementDetailsPage";
@@ -96,33 +96,44 @@ export const AppRouter = () => {
           </Route>
         </Route>
 
-        {/* Instructor Workspace Routes (I01 - I05) */}
-        <Route element={<ProtectedRoute roles={["Instructor"]} />}>
+        {/* Instructor Workspace Routes */}
+        <Route element={<ProtectedRoute roles={["Instructor"]} revalidateInBackground />}>
           <Route path="/instructor" element={<InstructorShell />}>
-            <Route index element={<Navigate to="/instructor/dashboard" replace />} />
+            <Route index element={<InstructorCatalogRedirect />} />
             <Route path="dashboard" element={<InstructorDashboardPage />} />
-            <Route path="courses" element={<InstructorCoursesPage />} />
-            <Route path="classes" element={<InstructorCoursesPage />} />
-            <Route path="courses/:courseId" element={<InstructorCourseDetailsPage />} />
-            <Route path="classes/:courseId" element={<InstructorCourseDetailsPage />} />
-            <Route path="courses/:courseId/materials" element={<InstructorMaterialsPage />} />
-            <Route path="materials" element={<InstructorMaterialsPage />} />
-            <Route path="assignments" element={<InstructorAssignmentsPage />} />
-            <Route path="assignments/:assignmentId" element={<InstructorAssignmentDetailsPage />} />
-            <Route path="quizzes" element={<InstructorQuizzesPage />} />
-            <Route path="quizzes/new" element={<InstructorQuizBuilderPage />} />
-            <Route path="quizzes/:quizId/edit" element={<InstructorQuizBuilderPage />} />
-            <Route path="quizzes/:quizId/results" element={<InstructorQuizResultsPage />} />
-            <Route path="monitoring" element={<InstructorMonitoringPage />} />
-            <Route path="courses/:courseId/students" element={<InstructorMonitoringPage />} />
-            <Route path="classes/:courseId/students" element={<InstructorMonitoringPage />} />
-
-            {/* I06: Instructor Communication Routes */}
-            <Route path="announcements" element={<InstructorAnnouncementsPage />} />
-            <Route path="announcements/new" element={<InstructorCreateAnnouncementPage />} />
-            <Route path="announcements/:announcementId" element={<InstructorAnnouncementDetailsPage />} />
+            <Route path="courses" element={<InstructorCatalogRedirect />} />
+            <Route path="courses/:courseId" element={<InstructorCourseDetailsPage />}>
+              <Route index element={<InstructorCourseIndex />} />
+              <Route path="overview" element={<InstructorCourseOverview />} />
+              <Route path="materials" element={<InstructorMaterialsPage />} />
+              <Route path="assignments" element={<InstructorAssignmentsPage />} />
+              <Route path="assignments/:assignmentId" element={<InstructorAssignmentDetailsPage />} />
+              <Route path="quizzes" element={<InstructorQuizzesPage />} />
+              <Route path="quizzes/new" element={<InstructorQuizBuilderPage />} />
+              <Route path="quizzes/:quizId/edit" element={<InstructorQuizBuilderPage />} />
+              <Route path="quizzes/:quizId/results" element={<InstructorQuizResultsPage />} />
+              <Route path="students" element={<InstructorStudentsPage />} />
+              <Route path="announcements" element={<InstructorAnnouncementsPage />} />
+              <Route path="announcements/new" element={<InstructorCreateAnnouncementPage />} />
+              <Route path="announcements/:announcementId" element={<InstructorAnnouncementDetailsPage />} />
+            </Route>
             <Route path="messages" element={<InstructorMessagesPage />} />
             <Route path="messages/:userId" element={<InstructorMessagesPage />} />
+
+            <Route path="classes" element={<InstructorSectionRedirect />} />
+            <Route path="classes/:courseId" element={<InstructorSectionRedirect />} />
+            <Route path="classes/:courseId/students" element={<InstructorSectionRedirect section="students" defaultView="gradebook" />} />
+            <Route path="materials" element={<InstructorSectionRedirect section="materials" />} />
+            <Route path="assignments" element={<InstructorSectionRedirect section="assignments" />} />
+            <Route path="assignments/:assignmentId" element={<InstructorResourceRedirect type="assignment" />} />
+            <Route path="quizzes" element={<InstructorSectionRedirect section="quizzes" />} />
+            <Route path="quizzes/new" element={<InstructorSectionRedirect section="quizzes/new" />} />
+            <Route path="quizzes/:quizId/edit" element={<InstructorResourceRedirect type="quizEditor" />} />
+            <Route path="quizzes/:quizId/results" element={<InstructorResourceRedirect type="quizResults" />} />
+            <Route path="monitoring" element={<InstructorSectionRedirect section="students" defaultView="gradebook" />} />
+            <Route path="announcements" element={<InstructorSectionRedirect section="announcements" />} />
+            <Route path="announcements/new" element={<InstructorSectionRedirect section="announcements/new" />} />
+            <Route path="announcements/:announcementId" element={<InstructorResourceRedirect type="announcement" />} />
           </Route>
         </Route>
 

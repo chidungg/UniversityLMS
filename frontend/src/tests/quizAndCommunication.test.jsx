@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { MemoryRouter, Routes, Route } from "react-router-dom";
+import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import { MemoryRouter, Outlet, Routes, Route } from "react-router-dom";
 import { QuizListPage } from "../pages/student/quizzes/QuizListPage";
 import { QuizInstructionsPage } from "../pages/student/quizzes/QuizInstructionsPage";
 import { TakeQuizPage } from "../pages/student/quizzes/TakeQuizPage";
@@ -568,9 +568,11 @@ describe("I06: Instructor Communication Module", () => {
     });
 
     render(
-      <MemoryRouter initialEntries={["/instructor/announcements"]}>
+      <MemoryRouter initialEntries={["/instructor/courses/c_1/announcements"]}>
         <Routes>
-          <Route path="/instructor/announcements" element={<InstructorAnnouncementsPage />} />
+          <Route path="/instructor/courses/:courseId" element={<Outlet context={{ course: { _id: "c_1", courseCode: "CS201", courseName: "Algorithms", isActive: true } }} />}>
+            <Route path="announcements" element={<InstructorAnnouncementsPage />} />
+          </Route>
         </Routes>
       </MemoryRouter>
     );
@@ -601,9 +603,12 @@ describe("I06: Instructor Communication Module", () => {
     });
 
     render(
-      <MemoryRouter initialEntries={["/instructor/announcements/new"]}>
+      <MemoryRouter initialEntries={["/instructor/courses/c_1/announcements/new"]}>
         <Routes>
-          <Route path="/instructor/announcements/new" element={<InstructorCreateAnnouncementPage />} />
+          <Route path="/instructor/courses/:courseId" element={<Outlet context={{ course: { _id: "c_1", courseCode: "CS201", courseName: "Algorithms", isActive: true } }} />}>
+            <Route path="announcements/new" element={<InstructorCreateAnnouncementPage />} />
+            <Route path="announcements" element={<InstructorAnnouncementsPage />} />
+          </Route>
         </Routes>
       </MemoryRouter>
     );
@@ -642,9 +647,11 @@ describe("I06: Instructor Communication Module", () => {
     });
 
     render(
-      <MemoryRouter initialEntries={["/instructor/announcements/iann_1"]}>
+      <MemoryRouter initialEntries={["/instructor/courses/c_1/announcements/iann_1"]}>
         <Routes>
-          <Route path="/instructor/announcements/:announcementId" element={<InstructorAnnouncementDetailsPage />} />
+          <Route path="/instructor/courses/:courseId" element={<Outlet context={{ course: { _id: "c_1", courseCode: "CS201", courseName: "Algorithms", isActive: true } }} />}>
+            <Route path="announcements/:announcementId" element={<InstructorAnnouncementDetailsPage />} />
+          </Route>
         </Routes>
       </MemoryRouter>
     );
@@ -656,6 +663,46 @@ describe("I06: Instructor Communication Module", () => {
     expect(screen.getByText(/Dr\. Alan Turing/i)).toBeDefined();
   });
 
+  it("shows shared course codes in the Instructor inbox and course names in the selected thread", async () => {
+    const alice = { _id: "stud_1", fullName: "Alice Enrolled", email: "alice@univ.test" };
+    const bob = { _id: "stud_2", fullName: "Bob Enrolled", email: "bob@univ.test" };
+    const aliceCourses = ["CS201 — Algorithms", "DBI202 — Databases"];
+    api.getInstructorConversations.mockResolvedValue({
+      status: "success",
+      data: [{ user: alice }, { user: bob }],
+    });
+    api.getInstructorRecipients.mockResolvedValue({
+      status: "success",
+      data: [{ ...alice, courses: aliceCourses }, { ...bob, courses: ["NET101 — Networking"] }],
+    });
+    api.getInstructorMessagesWithUser.mockResolvedValue({
+      status: "success",
+      data: { recipient: { ...alice, courses: aliceCourses }, messages: [] },
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/instructor/messages"]}>
+        <Routes>
+          <Route path="/instructor/messages/:userId?" element={<InstructorMessagesPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const inbox = within(screen.getByRole("complementary", { name: "Conversations inbox" }));
+    const aliceRow = await inbox.findByRole("button", { name: /Alice Enrolled.*CS201.*DBI202/ });
+    expect(inbox.getByRole("button", { name: /Bob Enrolled.*NET101/ })).toBeDefined();
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).toBeNull();
+
+    fireEvent.change(inbox.getByRole("textbox", { name: "Search conversations" }), { target: { value: " databases " } });
+    expect(inbox.queryByText("Bob Enrolled")).toBeNull();
+    fireEvent.click(aliceRow);
+
+    const thread = within(screen.getByRole("region", { name: "Message conversation" }));
+    expect(await thread.findByText("CS201 — Algorithms")).toBeDefined();
+    expect(thread.getByText("DBI202 — Databases")).toBeDefined();
+    expect(thread.queryByText("NET101 — Networking")).toBeNull();
+  });
+
   it("renders InstructorMessagesPage, allows initiating a new message to an eligible student, and renders sender roles properly", async () => {
     api.getInstructorConversations.mockResolvedValue({
       status: "success",
@@ -664,6 +711,13 @@ describe("I06: Instructor Communication Module", () => {
     api.getInstructorRecipients.mockResolvedValue({
       status: "success",
       data: [
+        {
+          _id: "stud_2",
+          fullName: "Bob Enrolled",
+          email: "bob@univ.test",
+          role: "Student",
+          courses: ["NET101 — Networking"],
+        },
         {
           _id: "stud_1",
           fullName: "Alice Enrolled",
@@ -714,14 +768,33 @@ describe("I06: Instructor Communication Module", () => {
     const newMsgButtons = await screen.findAllByRole("button", { name: /New Message/i });
     fireEvent.click(newMsgButtons[0]);
 
+    const composeDialog = screen.getByRole("dialog", { name: "Compose New Message" });
+    expect(within(composeDialog).queryByRole("button", { name: "Close modal" })).toBeNull();
+    fireEvent.click(within(composeDialog).getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(newMsgButtons[0]);
+
     await waitFor(() => {
       expect(screen.getByLabelText("Select Student:")).toBeDefined();
     });
 
+    const search = screen.getByRole("searchbox", { name: "Search students" });
+    const send = screen.getByRole("button", { name: "Send Message" });
+    fireEvent.change(search, { target: { value: "no matching student" } });
+    expect(screen.getByText("No students match your search.")).toBeDefined();
+    expect(send.disabled).toBe(true);
+
+    fireEvent.change(search, { target: { value: " ALGORITHMS " } });
+    const recipient = screen.getByLabelText("Select Student:");
+    expect(within(recipient).queryByRole("option", { name: /Bob Enrolled/ })).toBeNull();
+    expect(recipient.value).toBe("");
+    expect(send.disabled).toBe(true);
+    fireEvent.change(recipient, { target: { value: "stud_1" } });
+
     fireEvent.change(screen.getByLabelText("Message Content"), {
       target: { value: "Please check your lab feedback." },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Send Message/i }));
+    fireEvent.click(send);
 
     await waitFor(() => {
       expect(api.sendInstructorMessage).toHaveBeenCalledWith({

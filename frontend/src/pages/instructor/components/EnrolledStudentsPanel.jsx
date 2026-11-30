@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Search, Users } from "lucide-react";
+import { MessageSquare, Search, Users } from "lucide-react";
 import { api } from "../../../services/api";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { ErrorBanner } from "../../../components/ui/ErrorBanner";
@@ -12,6 +12,7 @@ export function EnrolledStudentsPanel({ course }) {
   const [result, setResult] = useState(null);
   const [retry, setRetry] = useState(0);
   const [search, setSearch] = useState("");
+  const [messageRecipients, setMessageRecipients] = useState(() => new Set());
   const courseId = course._id;
 
   useEffect(() => {
@@ -27,23 +28,32 @@ export function EnrolledStudentsPanel({ course }) {
     return () => controller.abort();
   }, [courseId, retry]);
 
+  useEffect(() => {
+    if (course.isActive === false) return;
+    const controller = new AbortController();
+    api.getInstructorRecipients({ signal: controller.signal })
+      .then(({ data }) => {
+        if (!controller.signal.aborted) setMessageRecipients(new Set(data.map(({ _id }) => String(_id))));
+      })
+      .catch(() => {
+        // The roster remains usable while recipient eligibility is unavailable.
+      });
+    return () => controller.abort();
+  }, [course.isActive, courseId]);
+
   const loading = result?.retry !== retry;
   const { students = [], error } = loading ? {} : result;
   const term = search.trim().toLowerCase();
   const filteredStudents = students.filter(({ fullName, email }) =>
     fullName.toLowerCase().includes(term) || email.toLowerCase().includes(term)
   );
+  const hasMessageActions = course.isActive !== false && students.some(({ _id }) => messageRecipients.has(String(_id)));
 
   return (
-    <section
-      id="course-students"
-      role="tabpanel"
-      aria-labelledby="course-tab-students"
-      className="lms-section"
-    >
+    <section className="lms-section instructor-course-tools" aria-labelledby="enrolled-students-heading">
       <div className="lms-section-head">
         <div className="lms-page-title-row">
-          <h2>Enrolled Student Roster</h2>
+          <h2 id="enrolled-students-heading">Enrolled Student Roster</h2>
           {!loading && !error && (
             <span className="lms-count-tag">
               {course.courseCode} · {students.length} {students.length === 1 ? "student" : "students"}
@@ -52,13 +62,6 @@ export function EnrolledStudentsPanel({ course }) {
         </div>
 
         <div className="lms-toolbar-group">
-          <Link
-            to={`/instructor/courses/${course._id}/students`}
-            className="lms-button lms-button--outline lms-button--sm"
-          >
-            Monitor Grades &amp; Progress
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
           {students.length > 0 && (
             <div style={{ width: "min(260px, 100%)" }}>
               <Input
@@ -100,6 +103,7 @@ export function EnrolledStudentsPanel({ course }) {
                 <th scope="col">Student</th>
                 <th scope="col">Email</th>
                 <th scope="col">Enrolled Date</th>
+                {hasMessageActions && <th scope="col">Actions</th>}
               </tr>
             </thead>
             <tbody>
@@ -110,6 +114,19 @@ export function EnrolledStudentsPanel({ course }) {
                   <td className="tabular-nums" style={{ whiteSpace: "nowrap" }}>
                     {formatShortDate(student.enrolledAt)}
                   </td>
+                  {hasMessageActions && (
+                    <td>
+                      {messageRecipients.has(String(student._id)) && (
+                        <Link
+                          to={`/instructor/messages/${encodeURIComponent(student._id)}`}
+                          className="lms-button lms-button--outline lms-button--sm"
+                          aria-label={`Message ${student.fullName}`}
+                        >
+                          <MessageSquare size={14} aria-hidden="true" /> Message
+                        </Link>
+                      )}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

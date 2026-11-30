@@ -22,7 +22,7 @@ test('trims email, preserves the password, and sends credentials only in the req
   } })
 })
 
-for (const [role, destination] of Object.entries({ Administrator: '/admin/users', Instructor: '/instructor/classes', Student: '/student/courses' })) {
+for (const [role, destination] of Object.entries({ Administrator: '/admin/users', Instructor: '/instructor/dashboard', Student: '/student/courses' })) {
   test(`routes a server-confirmed ${role} to the correct area`, async () => {
     assert.equal((await login(credentials, options({ user: { _id: '1', role, isActive: true } }))).destination, destination)
   })

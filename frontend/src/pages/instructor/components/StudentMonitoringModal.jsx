@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { Modal } from "../../../components/ui/Modal";
+import { instructorCoursePath } from "../instructorCoursePath";
 import { formatDateTime, formatShortDate } from "./formatters";
 
 function assignmentStatusBadge(entry) {
@@ -20,6 +21,7 @@ export function StudentMonitoringModal({ record, course, onClose }) {
   return (
     <Modal
       isOpen={isOpen}
+      showCloseButton={false}
       onClose={onClose}
       title={student ? `Academic Record · ${student.fullName}` : "Student Academic Record"}
       maxWidth="780px"
@@ -92,7 +94,7 @@ export function StudentMonitoringModal({ record, course, onClose }) {
                         <td>{item.submittedAt ? formatDateTime(item.submittedAt) : "—"}</td>
                         <td>
                           <Link
-                            to={`/instructor/assignments/${item.assignmentId}`}
+                            to={instructorCoursePath(course._id, `assignments/${encodeURIComponent(item.assignmentId)}`)}
                             className="lms-link"
                             onClick={onClose}
                           >
@@ -151,7 +153,7 @@ export function StudentMonitoringModal({ record, course, onClose }) {
                         <td>{item.submittedAt ? formatDateTime(item.submittedAt) : "—"}</td>
                         <td>
                           <Link
-                            to={`/instructor/quizzes/${item.quizId}/results`}
+                            to={instructorCoursePath(course._id, `quizzes/${encodeURIComponent(item.quizId)}/results`)}
                             className="lms-link"
                             onClick={onClose}
                           >

@@ -63,7 +63,23 @@ const [courseA, courseB, inactiveCourse] = await Course.create([
 
 await Enrollment.create([
   { courseId: courseA._id, studentId: studentEnrolled._id },
+  { courseId: courseB._id, studentId: studentEnrolled._id },
   { courseId: courseB._id, studentId: studentOther._id },
+  { courseId: inactiveCourse._id, studentId: studentEnrolled._id },
+]);
+
+await Announcement.create([
+  {
+    courseId: courseB._id,
+    title: "Compiler Design reading list",
+    content: "Review the parsing notes before the next class.",
+    createdAt: new Date(Date.now() - 60_000),
+  },
+  {
+    courseId: inactiveCourse._id,
+    title: "Archived course notice",
+    content: "This announcement belongs to an inactive course.",
+  },
 ]);
 
 const server = app.listen(5102, "127.0.0.1", () =>

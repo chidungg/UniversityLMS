@@ -3,8 +3,9 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, MessagesSquare, Search, UserRound } from "lucide-react";
 import { useAuth } from "../../app/AuthContext";
 import { ChangePasswordDialog } from "../../features/auth/AuthenticationPage";
+import { StudentNotifications } from "../../pages/student/communication/StudentNotifications";
 
-export const Topbar = () => {
+export const PortalTopbar = ({ home, navigationLabel, accountLabel, tools, children }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -13,7 +14,7 @@ export const Topbar = () => {
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
-  const displayName = user?.fullName?.trim() || "Student Account";
+  const displayName = user?.fullName?.trim() || accountLabel;
 
   useEffect(() => {
     account.current.open = false;
@@ -50,27 +51,21 @@ export const Topbar = () => {
 
   return (
     <>
-      <header className="student-header">
-        <div className="student-header-inner">
-          <Link to="/student/courses" className="student-brand">
-            <img className="student-brand-logo" src="/logoUTE.webp" alt="HCM-UTE" width="82" height="82" />
+      <header className="portal-header">
+        <div className="portal-header-inner">
+          <Link to={home} className="portal-brand">
+            <img className="portal-brand-logo" src="/logoUTE.webp" alt="HCM-UTE" width="82" height="82" />
             <span>University LMS</span>
           </Link>
 
-          <nav className="student-primary-nav" aria-label="Student navigation">
-            <NavLink to="/student/courses">My Courses</NavLink>
-            <NavLink to="/student/dashboard">Dashboard</NavLink>
+          <nav className="portal-primary-nav" aria-label={navigationLabel}>
+            {children}
           </nav>
 
-          <div className="student-header-tools">
-            <NavLink className="student-header-tool" to="/student/messages" aria-label="Messages" title="Messages">
-              <MessagesSquare size={19} aria-hidden="true" />
-            </NavLink>
-            <Link className="student-header-tool" to="/student/search" aria-label="Search coursework" title="Search coursework">
-              <Search size={19} aria-hidden="true" />
-            </Link>
+          <div className="portal-header-tools">
+            {tools}
             <details
-              className="student-account"
+              className="portal-account"
               ref={account}
               onKeyDown={(event) => {
                 if (event.key === "Escape" && event.currentTarget.open) {
@@ -84,7 +79,7 @@ export const Topbar = () => {
                 <span>{displayName}</span>
                 <ChevronDown size={15} aria-hidden="true" />
               </summary>
-              <div className="student-account-panel">
+              <div className="portal-account-panel">
                 {user?.email && <span>{user.email}</span>}
                 <button type="button" aria-haspopup="dialog" onClick={openPasswordDialog}>Change password</button>
                 <button type="button" disabled={loggingOut} onClick={signOut}>
@@ -94,9 +89,31 @@ export const Topbar = () => {
             </details>
           </div>
         </div>
-        {logoutError && <p role="alert" className="student-logout-error">{logoutError}</p>}
+        {logoutError && <p role="alert" className="portal-logout-error">{logoutError}</p>}
       </header>
       {passwordDialogOpen && <ChangePasswordDialog onDismiss={() => setPasswordDialogOpen(false)} />}
     </>
   );
 };
+
+export const Topbar = () => (
+  <PortalTopbar
+    home="/student/courses"
+    navigationLabel="Student navigation"
+    accountLabel="Student Account"
+    tools={(
+      <>
+        <StudentNotifications />
+        <NavLink className="portal-header-tool" to="/student/messages" aria-label="Messages" title="Messages">
+          <MessagesSquare size={19} aria-hidden="true" />
+        </NavLink>
+        <Link className="portal-header-tool" to="/student/search" aria-label="Search coursework" title="Search coursework">
+          <Search size={19} aria-hidden="true" />
+        </Link>
+      </>
+    )}
+  >
+    <NavLink to="/student/courses">My Courses</NavLink>
+    <NavLink to="/student/dashboard">Dashboard</NavLink>
+  </PortalTopbar>
+);

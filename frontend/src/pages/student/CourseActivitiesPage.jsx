@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { Download, ExternalLink, FileType, FileUp, FileVideoCamera, FolderClosed, Link2, ListTodo, Search } from "lucide-react";
+import { Download, ExternalLink, Search } from "lucide-react";
 import { api } from "../../services/api";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
@@ -9,11 +9,12 @@ import { Select } from "../../components/ui/Select";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
-import { WeekList } from "../../components/materials/MaterialList";
+import { CourseActivityList, CourseActivityRow } from "../../components/materials/CourseActivityList";
 import { externalMaterialUrl, openMaterialResource } from "../../utils/materialDownloads";
 import { getMaterialTitle } from "../../utils/materialWeeks";
 import { StudentMaterialDialog } from "./StudentMaterialDialog";
-import { CourseActivitiesContext, courseActivityId, courseWeekId, jumpToCourseContent } from "./courseActivities";
+import { CourseActivitiesContext } from "./courseActivities";
+import { courseActivityId, jumpToCourseActivity } from "../../utils/courseActivityAnchors";
 
 const views = {
   content: { sources: ["materials", "assignments", "quizzes"], label: "course content", singular: "activity", plural: "activities" },
@@ -27,30 +28,9 @@ const views = {
   },
 };
 
-const activityTypes = {
-  materials: { label: "Material" },
-  assignments: { icon: FileUp, label: "Assignment" },
-  quizzes: { icon: ListTodo, label: "Quiz" },
-};
-
-const materialIcons = {
-  folder: FolderClosed,
-  file: FileType,
-  video: FileVideoCamera,
-  link: Link2,
-};
-
 const dateTime = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
 
-function materialIconKind(material, external) {
-  if (material.type === "Video") return "video";
-  if (external) return "link";
-  if (material.type === "Attachment" || /\.pdf(?:[?#]|$)/i.test(material.fileName || material.fileUrl || "")) return "file";
-  return "folder";
-}
-
 function ActivityRow({ item, courseId, preview, download, downloading }) {
-  const { icon: Icon, label } = activityTypes[item.activityType];
   const title = getMaterialTitle(item.title);
   const isMaterial = item.activityType === "materials";
   const isAssignment = item.activityType === "assignments";
@@ -59,49 +39,40 @@ function ActivityRow({ item, courseId, preview, download, downloading }) {
     ? `/student/quiz-attempts/${item.attemptId}/result`
     : null;
   const detailsPath = `/student/${item.activityType}/${item._id}`;
-  const ActivityIcon = isMaterial ? materialIcons[materialIconKind(item, external)] : Icon;
 
   return (
-    <li className="student-activity-row" id={courseActivityId(item)}>
-      <div className="student-activity-icon" data-activity-type={item.activityType}>
-        <ActivityIcon size={25} strokeWidth={1.8} aria-hidden="true" />
-      </div>
-      <div className="student-activity-name">
-        <span>{label}</span>
-        {isMaterial ? (
-          <button className="student-activity-title" type="button" onClick={() => preview(item)}>{title}</button>
-        ) : (
-          <Link className="student-activity-title" to={detailsPath} state={{ courseId }}>{title}</Link>
-        )}
-      </div>
-      <div className="student-activity-meta">
-        {isAssignment && item.dueDate && <time dateTime={item.dueDate}>Due {dateTime.format(new Date(item.dueDate))}</time>}
-        {isAssignment && item.status === "GRADED" && item.submission?.grade != null && (
-          <span>{item.submission.grade} / {item.maxScore} pts</span>
-        )}
-        {item.activityType === "quizzes" && item.status === "UPCOMING" && item.startTime && (
-          <time dateTime={item.startTime}>Opens {dateTime.format(new Date(item.startTime))}</time>
-        )}
-        {item.activityType === "quizzes" && ["AVAILABLE", "IN_PROGRESS"].includes(item.status) && item.endTime && (
-          <time dateTime={item.endTime}>Closes {dateTime.format(new Date(item.endTime))}</time>
-        )}
-        {!isMaterial && item.status && <Badge variant={item.status} size="sm" showDot={false} />}
-        {isMaterial && (
-          <Button
-            variant="outline"
-            size="sm"
-            icon={external ? ExternalLink : Download}
-            disabled={Boolean(downloading) && downloading !== item._id}
-            loading={downloading === item._id}
-            aria-label={`${external ? "Open" : "Download"} ${title}`}
-            onClick={() => download(item)}
-          >
-            {external ? "Open" : "Download"}
-          </Button>
-        )}
-        {resultPath && <Link to={resultPath} state={{ courseId }} className="student-result-link">View result</Link>}
-      </div>
-    </li>
+    <CourseActivityRow
+      item={item}
+      to={isMaterial ? undefined : detailsPath}
+      linkState={{ courseId }}
+      onOpen={isMaterial ? () => preview(item) : undefined}
+    >
+      {isAssignment && item.dueDate && <time dateTime={item.dueDate}>Due {dateTime.format(new Date(item.dueDate))}</time>}
+      {isAssignment && item.status === "GRADED" && item.submission?.grade != null && (
+        <span>{item.submission.grade} / {item.maxScore} pts</span>
+      )}
+      {item.activityType === "quizzes" && item.status === "UPCOMING" && item.startTime && (
+        <time dateTime={item.startTime}>Opens {dateTime.format(new Date(item.startTime))}</time>
+      )}
+      {item.activityType === "quizzes" && ["AVAILABLE", "IN_PROGRESS"].includes(item.status) && item.endTime && (
+        <time dateTime={item.endTime}>Closes {dateTime.format(new Date(item.endTime))}</time>
+      )}
+      {!isMaterial && item.status && <Badge variant={item.status} size="sm" showDot={false} />}
+      {isMaterial && (
+        <Button
+          variant="outline"
+          size="sm"
+          icon={external ? ExternalLink : Download}
+          disabled={Boolean(downloading) && downloading !== item._id}
+          loading={downloading === item._id}
+          aria-label={`${external ? "Open" : "Download"} ${title}`}
+          onClick={() => download(item)}
+        >
+          {external ? "Open" : "Download"}
+        </Button>
+      )}
+      {resultPath && <Link to={resultPath} state={{ courseId }} className="course-activity-result-link">View result</Link>}
+    </CourseActivityRow>
   );
 }
 
@@ -129,7 +100,7 @@ export function CourseActivitiesPage({ view }) {
 
   useEffect(() => {
     if (view === "content" && loaded && hash.startsWith("#course-")) {
-      jumpToCourseContent(hash.slice(1));
+      jumpToCourseActivity(hash.slice(1));
     }
   }, [view, loaded, hash]);
 
@@ -154,7 +125,7 @@ export function CourseActivitiesPage({ view }) {
   }
 
   return (
-    <section className="student-course-activities" aria-label={config.label}>
+    <section className="course-activities" aria-label={config.label}>
       <div className="student-course-toolbar">
         <Input
           type="search"
@@ -187,32 +158,25 @@ export function CourseActivitiesPage({ view }) {
         />
       )}
       {items.length > 0 && (
-        <WeekList
+        <CourseActivityList
           key={JSON.stringify([search, status])}
           items={items}
-          byWeek
-          expandAll={hasFilters}
-          openFirstWeek
-          getGroupId={view === "content" ? courseWeekId : undefined}
+          expanded={hasFilters}
+          weekAnchors={view === "content"}
           singular={config.singular}
           plural={config.plural}
-          unassignedLabel="General"
         >
-          {(weekItems) => (
-            <ul className="student-activity-list">
-              {weekItems.map((item) => (
-                <ActivityRow
-                  key={`${item.activityType}-${item._id}`}
-                  item={item}
-                  courseId={courseId}
-                  preview={(item) => { setDownloadError(null); setMaterial(item); }}
-                  download={download}
-                  downloading={downloading}
-                />
-              ))}
-            </ul>
+          {(item) => (
+            <ActivityRow
+              key={courseActivityId(item)}
+              item={item}
+              courseId={courseId}
+              preview={(item) => { setDownloadError(null); setMaterial(item); }}
+              download={download}
+              downloading={downloading}
+            />
           )}
-        </WeekList>
+        </CourseActivityList>
       )}
 
       {material && (

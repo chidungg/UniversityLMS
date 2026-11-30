@@ -9,6 +9,7 @@ import { getCourseTheme } from "../../utils/courseThemes";
 
 export const AnnouncementDetailView = ({
   announcement,
+  titleAs: Title = "h1",
   loading,
   error,
   onRetry,
@@ -70,7 +71,7 @@ export const AnnouncementDetailView = ({
               </span>
               {announcement.courseId?.isActive === false && <Badge variant="INACTIVE" size="sm" />}
             </div>
-            <h1 style={{ margin: 0, wordBreak: "break-word" }}>{announcement.title}</h1>
+            <Title style={{ margin: 0, wordBreak: "break-word" }}>{announcement.title}</Title>
           </div>
 
           {backTo && (

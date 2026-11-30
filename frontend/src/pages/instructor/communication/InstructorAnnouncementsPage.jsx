@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useOutletContext } from "react-router-dom";
 import {
   Search,
   Plus,
@@ -9,15 +9,13 @@ import {
   Megaphone,
 } from "lucide-react";
 import { api } from "../../../services/api";
-import { Breadcrumb } from "../../../components/ui/Breadcrumb";
-import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
-import { Select } from "../../../components/ui/Select";
 import { LoadingSpinner } from "../../../components/ui/LoadingSpinner";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { ErrorBanner } from "../../../components/ui/ErrorBanner";
-import { getCourseTheme } from "../../../utils/courseThemes";
+import { SuccessBanner } from "../components/SuccessBanner";
+import { instructorCoursePath } from "../instructorCoursePath";
 
 const formatPublishedAt = (value) => {
   const date = new Date(value);
@@ -32,36 +30,24 @@ const formatPublishedAt = (value) => {
 };
 
 export const InstructorAnnouncementsPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialCourseId = searchParams.get("courseId") || "";
+  const { course } = useOutletContext();
+  const courseId = course._id;
+  const { state } = useLocation();
 
   const [announcements, setAnnouncements] = useState([]);
-  const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [selectedCourse, setSelectedCourse] = useState(initialCourseId);
   const [searchQuery, setSearchQuery] = useState("");
+  const [published, setPublished] = useState(state?.publishedAnnouncement || null);
   const requestSeq = useRef(0);
-
-  const fetchAssignedCourses = useCallback(async () => {
-    try {
-      const res = await api.getInstructorCourses();
-      if (res.status === "success") {
-        setCourses(res.data || []);
-      }
-    } catch {
-      // Non-fatal if course filter list fails; main announcement error banner handles visibility
-    }
-  }, []);
 
   const fetchAnnouncements = useCallback(async () => {
     const seq = ++requestSeq.current;
     setLoading(true);
     setError("");
     try {
-      const params = {};
-      if (selectedCourse) params.courseId = selectedCourse;
+      const params = { courseId };
       if (searchQuery.trim()) params.q = searchQuery.trim();
 
       const res = await api.getInstructorAnnouncements(params);
@@ -77,47 +63,45 @@ export const InstructorAnnouncementsPage = () => {
         setLoading(false);
       }
     }
-  }, [selectedCourse, searchQuery]);
-
-  useEffect(() => {
-    fetchAssignedCourses();
-  }, [fetchAssignedCourses]);
+  }, [courseId, searchQuery]);
 
   useEffect(() => {
     fetchAnnouncements();
+    return () => { requestSeq.current += 1; };
   }, [fetchAnnouncements]);
 
-  const hasActiveCourses = courses.some((c) => c.isActive !== false);
-  const createHref = selectedCourse
-    ? `/instructor/announcements/new?courseId=${encodeURIComponent(selectedCourse)}`
-    : "/instructor/announcements/new";
+  const canPublish = course.isActive !== false;
+  const hasSearch = Boolean(searchQuery.trim());
+  const announcementPath = instructorCoursePath(courseId, "announcements");
 
   return (
     <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/instructor/dashboard" },
-          { label: "Announcements" },
-        ]}
-      />
-
       <div className="lms-page-header">
         <div className="lms-page-header-left">
           <div className="lms-page-title-row">
-            <h1>Course Announcements</h1>
+            <h2>Course Announcements</h2>
             {!loading && !error && <span className="lms-count-tag">{announcements.length}</span>}
           </div>
         </div>
 
-        <Link to={createHref}>
-          <Button variant="primary" size="md" icon={Plus}>
-            Create Announcement
-          </Button>
-        </Link>
+        {canPublish ? (
+          <Link to={`${announcementPath}/new`} className="lms-button lms-button--primary lms-button--md">
+            <Plus size={15} aria-hidden="true" /> Create Announcement
+          </Link>
+        ) : (
+          <Button variant="primary" size="md" icon={Plus} disabled>Create Announcement</Button>
+        )}
       </div>
 
+      {published && (
+        <div className="lms-section">
+          <SuccessBanner message={`Announcement "${published.title}" published successfully to ${course.courseCode}.`} onDismiss={() => setPublished(null)} />
+          <div><Link className="lms-link" to={`${announcementPath}/${encodeURIComponent(published._id)}`}>View Published Announcement</Link></div>
+        </div>
+      )}
+
       <div className="lms-toolbar">
-        <div style={{ flex: 1, minWidth: "240px", maxWidth: "460px" }}>
+        <div className="instructor-toolbar-search">
           <Input
             icon={Search}
             aria-label="Search announcements"
@@ -127,42 +111,9 @@ export const InstructorAnnouncementsPage = () => {
           />
         </div>
 
-        <div className="lms-toolbar-controls">
-          <div style={{ width: "240px", maxWidth: "100%" }}>
-            <Select
-              aria-label="Filter by assigned course"
-              value={selectedCourse}
-              onChange={(e) => {
-                const value = e.target.value;
-                setSelectedCourse(value);
-                setSearchParams(value ? { courseId: value } : {});
-              }}
-            >
-              <option value="">All Assigned Courses</option>
-              {courses.map((c) => (
-                <option key={c._id} value={c._id}>
-                  {c.courseCode} — {c.courseName}
-                  {c.isActive === false ? " (Inactive)" : ""}
-                </option>
-              ))}
-            </Select>
-          </div>
-
-          {(searchQuery || selectedCourse) && (
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={RotateCcw}
-              onClick={() => {
-                setSearchQuery("");
-                setSelectedCourse("");
-                setSearchParams({});
-              }}
-            >
-              Reset
-            </Button>
-          )}
-        </div>
+        {hasSearch && (
+          <Button variant="secondary" size="sm" icon={RotateCcw} onClick={() => setSearchQuery("")}>Reset</Button>
+        )}
       </div>
 
       {loading ? (
@@ -173,68 +124,37 @@ export const InstructorAnnouncementsPage = () => {
         <EmptyState
           icon={Megaphone}
           title="No announcements found"
-          description={
-            searchQuery || selectedCourse
-              ? "No announcements matched your current filters."
-              : hasActiveCourses
-                ? "You have not published any announcements yet."
-                : "No announcements are available for your assigned courses."
-          }
-          actionLabel={searchQuery || selectedCourse ? "Clear Filters" : undefined}
-          onAction={
-            searchQuery || selectedCourse
-              ? () => {
-                  setSearchQuery("");
-                  setSelectedCourse("");
-                  setSearchParams({});
-                }
-              : undefined
-          }
+          description={hasSearch ? "No announcements matched your search." : "No announcements have been published for this course."}
+          actionLabel={hasSearch ? "Clear Search" : undefined}
+          onAction={hasSearch ? () => setSearchQuery("") : undefined}
         />
       ) : (
         <div className="lms-section" style={{ gap: "12px" }}>
-          {announcements.map((ann) => {
-            const courseCode = ann.courseId?.courseCode || "Course";
-            const theme = getCourseTheme(courseCode);
-            const SubjectIcon = theme.icon;
+          {announcements.map((ann) => (
+            <article key={ann._id} className="lms-announcement-card">
+              <div className="lms-card-head">
+                <span
+                  className="tabular-nums"
+                  style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "5px" }}
+                >
+                  <Calendar size={13} aria-hidden="true" />
+                  {formatPublishedAt(ann.createdAt)}
+                </span>
+              </div>
 
-            return (
-              <article key={ann._id} className="lms-announcement-card">
-                <div className="lms-card-head">
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                    <span className="lms-course-code">
-                      <SubjectIcon size={13} aria-hidden="true" />
-                      {courseCode}
-                      {ann.courseId?.courseName ? ` — ${ann.courseId.courseName}` : ""}
-                    </span>
-                    {ann.courseId?.isActive === false && <Badge variant="INACTIVE" size="sm" />}
-                  </div>
+              <h3 className="lms-card-title" style={{ margin: 0 }}>
+                <Link to={`${announcementPath}/${encodeURIComponent(ann._id)}`}>{ann.title}</Link>
+              </h3>
 
-                  <span
-                    className="tabular-nums"
-                    style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "5px" }}
-                  >
-                    <Calendar size={13} aria-hidden="true" />
-                    {formatPublishedAt(ann.createdAt)}
-                  </span>
-                </div>
+              <p className="lms-clamp-2">{ann.content}</p>
 
-                <h2 className="lms-card-title" style={{ margin: 0 }}>
-                  <Link to={`/instructor/announcements/${ann._id}`}>{ann.title}</Link>
-                </h2>
-
-                <p className="lms-clamp-2">{ann.content}</p>
-
-                <div className="lms-card-footer" style={{ justifyContent: "flex-end" }}>
-                  <Link to={`/instructor/announcements/${ann._id}`}>
-                    <Button variant="outline" size="sm" icon={ArrowRight}>
-                      View Announcement
-                    </Button>
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+              <div className="lms-card-footer" style={{ justifyContent: "flex-end" }}>
+                <Link to={`${announcementPath}/${encodeURIComponent(ann._id)}`} className="lms-button lms-button--outline lms-button--sm">
+                  <ArrowRight size={15} aria-hidden="true" /> View Announcement
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       )}
     </div>

@@ -17,11 +17,11 @@ const MATERIAL_TYPES = [
 ];
 const ACCEPTED_FILES = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.md,.mp4,.webm,.mov,.png,.jpg,.jpeg,.gif,.webp,.zip,.rar,.7z";
 
-export function MaterialFormModal({ onClose, material, courses, defaultCourseId = "", defaultWeek = null, lockCourse, onSave }) {
+export function MaterialFormModal({ onClose, material, course, onSave }) {
   const isEditing = Boolean(material);
-  const [courseId, setCourseId] = useState(material?.courseId?._id || defaultCourseId || courses[0]?._id || "");
+  const courseId = course._id;
   const [title, setTitle] = useState(material?.title ?? "");
-  const [selectedWeek, setSelectedWeek] = useState(defaultWeek);
+  const [selectedWeek, setSelectedWeek] = useState(null);
   const savedTitle = titleWithWeek(title, selectedWeek);
   const [type, setType] = useState(material?.type ?? "LectureNote");
   const [description, setDescription] = useState(material?.description ?? "");
@@ -54,8 +54,9 @@ export function MaterialFormModal({ onClose, material, courses, defaultCourseId 
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!courseId || !title.trim()) {
-      setError("Select a course and enter a material title.");
+    if (saving || course.isActive === false) return;
+    if (!title.trim()) {
+      setError("Enter a material title.");
       return;
     }
     const link = fileUrl.trim();
@@ -87,13 +88,14 @@ export function MaterialFormModal({ onClose, material, courses, defaultCourseId 
   return (
     <Modal
       isOpen
+      showCloseButton={false}
       onClose={() => { if (!saving) onClose(); }}
       title={isEditing ? "Edit Learning Material" : "Upload Learning Material"}
       maxWidth="580px"
       footer={
         <>
           <Button variant="secondary" size="sm" onClick={onClose} disabled={saving}>Cancel</Button>
-          <Button type="submit" form="material-form" size="sm" loading={saving}>
+          <Button type="submit" form="material-form" size="sm" loading={saving} disabled={course.isActive === false}>
             {isEditing ? "Save Changes" : "Upload Material"}
           </Button>
         </>
@@ -103,19 +105,7 @@ export function MaterialFormModal({ onClose, material, courses, defaultCourseId 
         {error && <ErrorBanner message={error} />}
 
         <div className="lms-grid-form-2">
-          <Select
-            label="Course *"
-            value={courseId}
-            disabled={saving || lockCourse || isEditing}
-            onChange={(event) => setCourseId(event.target.value)}
-          >
-            <option value="">Select course...</option>
-            {courses.map((course) => (
-              <option key={course._id} value={course._id}>
-                {course.courseCode} — {course.courseName}
-              </option>
-            ))}
-          </Select>
+          <p className="lms-field-helper">{course.courseCode} — {course.courseName}</p>
 
           <Select
             label="Category *"

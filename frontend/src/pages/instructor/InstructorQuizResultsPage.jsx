@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { Link, useOutletContext, useParams } from "react-router-dom";
 import {
   Clock,
   Award,
@@ -12,7 +12,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { api } from "../../services/api";
-import { Breadcrumb } from "../../components/ui/Breadcrumb";
+import { instructorCoursePath, requireInstructorResourceCourse } from "./instructorCoursePath";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
@@ -35,10 +35,13 @@ const RESULT_FILTERS = [
 
 export function InstructorQuizResultsPage() {
   const { quizId } = useParams();
-  return <QuizResults key={quizId} quizId={quizId} />;
+  const { course } = useOutletContext();
+  return <QuizResults key={quizId} quizId={quizId} course={course} />;
 }
 
-function QuizResults({ quizId }) {
+function QuizResults({ quizId, course }) {
+  const courseId = course._id;
+  const listPath = instructorCoursePath(courseId, "quizzes");
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -51,13 +54,15 @@ function QuizResults({ quizId }) {
     setError("");
     try {
       const result = await api.getInstructorQuizResults(quizId, { signal });
-      if (!signal?.aborted) setData(result.data);
+      if (signal?.aborted) return null;
+      requireInstructorResourceCourse(result.data?.quiz, courseId, "quiz");
+      setData(result.data);
     } catch (requestError) {
       if (!signal?.aborted) setError(requestError.message || "Failed to load quiz results.");
     } finally {
       if (!signal?.aborted) setLoading(false);
     }
-  }, [quizId]);
+  }, [quizId, courseId]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -91,13 +96,7 @@ function QuizResults({ quizId }) {
   if (error || !data?.quiz) {
     return (
       <div className="lms-page">
-        <Breadcrumb
-          items={[
-            { label: "Dashboard", to: "/instructor/dashboard" },
-            { label: "Quizzes & Assessments", to: "/instructor/quizzes" },
-            { label: "Results" },
-          ]}
-        />
+        <div><Link to={listPath} className="lms-link">Back to Quizzes</Link></div>
         <ErrorBanner message={error || "Quiz not found."} onRetry={() => fetchResults()} />
       </div>
     );
@@ -110,14 +109,7 @@ function QuizResults({ quizId }) {
 
   return (
     <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/instructor/dashboard" },
-          { label: "Quizzes & Assessments", to: "/instructor/quizzes" },
-          { label: quiz.title },
-          { label: "Results" },
-        ]}
-      />
+      <div><Link to={listPath} className="lms-link">Back to Quizzes</Link></div>
 
       <section className="lms-card lms-card-accent" style={{ gap: "14px", padding: "20px 22px" }}>
         <div className="lms-card-head" style={{ alignItems: "flex-start" }}>
@@ -130,13 +122,11 @@ function QuizResults({ quizId }) {
               <Badge variant={quiz.computedStatus} size="sm" />
             </div>
 
-            <h1 style={{ margin: 0 }}>{quiz.title} — Results</h1>
+            <h2 style={{ margin: 0 }}>{quiz.title} — Results</h2>
           </div>
 
-          <Link to={`/instructor/quizzes/${quiz._id}/edit`}>
-            <Button variant="secondary" size="sm" icon={Edit3}>
-              Edit Quiz &amp; Questions
-            </Button>
+          <Link to={instructorCoursePath(courseId, `quizzes/${encodeURIComponent(quiz._id)}/edit`)} className="lms-button lms-button--secondary lms-button--sm">
+            <Edit3 size={15} aria-hidden="true" /> {course.isActive === false ? "View Questions" : "Edit Quiz & Questions"}
           </Link>
         </div>
 
@@ -317,6 +307,7 @@ function QuizResults({ quizId }) {
 
       <Modal
         isOpen={Boolean(inspectRow)}
+        showCloseButton={false}
         onClose={() => setInspectRow(null)}
         title={inspectRow ? `Attempt Details — ${inspectRow.student.fullName}` : "Attempt Details"}
         maxWidth="700px"

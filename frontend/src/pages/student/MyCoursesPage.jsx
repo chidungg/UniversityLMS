@@ -1,19 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
 import { api } from "../../services/api";
-import { Badge } from "../../components/ui/Badge";
+import { CourseCard } from "../../components/ui/CourseCard";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
-import { Select } from "../../components/ui/Select";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
-
-const courseStatuses = [
-  { value: "all", label: "All statuses" },
-  { value: "active", label: "Active" },
-  { value: "inactive", label: "Inactive" },
-];
 
 export const MyCoursesPage = () => {
   const [params, setParams] = useSearchParams();
@@ -32,35 +25,33 @@ export const MyCoursesPage = () => {
 
   const query = queryDraft ?? params.get("q") ?? "";
   const search = query.trim();
-  const status = courseStatuses.find(({ value }) => value === params.get("status"))?.value ?? "all";
-  const hasFilters = Boolean(query) || status !== "all";
+  const hasQuery = Boolean(query);
 
   useEffect(() => {
     let current = true;
     const timer = setTimeout(() => {
-      api.getCourses({ q: search, status })
+      api.getCourses({ q: search })
         .then(({ data }) => {
-          if (current) setResult({ search, status, retry, courses: data });
+          if (current) setResult({ search, retry, courses: data });
         })
         .catch((error) => {
-          if (current) setResult({ search, status, retry, error });
+          if (current) setResult({ search, retry, error });
         });
     }, search ? 180 : 0);
     return () => {
       current = false;
       clearTimeout(timer);
     };
-  }, [search, status, retry]);
+  }, [search, retry]);
 
-  const loaded = result?.search === search && result?.status === status && result?.retry === retry;
+  const loaded = result?.search === search && result?.retry === retry;
   const courses = loaded ? result.courses : [];
 
-  function setFilters(nextQuery, nextStatus) {
+  function updateSearch(nextQuery) {
     const next = new URLSearchParams(params);
     if (nextQuery) next.set("q", nextQuery);
     else next.delete("q");
-    if (nextStatus !== "all") next.set("status", nextStatus);
-    else next.delete("status");
+    next.delete("status");
     setParams(next, { replace: true });
   }
 
@@ -82,25 +73,19 @@ export const MyCoursesPage = () => {
             onChange={(event) => {
               const value = event.target.value;
               setQueryDraft(value);
-              setFilters(value, status);
+              updateSearch(value);
             }}
           />
-          <Select
-            aria-label="Course status"
-            options={courseStatuses}
-            value={status}
-            onChange={(event) => setFilters(query, event.target.value)}
-          />
-          {hasFilters && (
+          {hasQuery && (
             <Button
               variant="outline"
               onClick={() => {
                 setQueryDraft("");
-                setFilters("", "all");
+                updateSearch("");
                 searchInput.current?.focus();
               }}
             >
-              Clear filters
+              Clear search
             </Button>
           )}
         </div>
@@ -111,30 +96,17 @@ export const MyCoursesPage = () => {
           <ErrorBanner message={result.error.message || "Unable to load courses."} onRetry={() => setRetry(retry + 1)} />
         ) : courses.length === 0 ? (
           <p className="student-course-empty" role="status">
-            {hasFilters ? "No matching courses" : "No enrolled courses"}
+            {hasQuery ? "No matching courses" : "No enrolled courses"}
           </p>
         ) : (
-          <ul className="student-course-grid">
+          <ul className="portal-course-grid">
             {courses.map((course) => (
               <li key={course._id}>
-                <Link className="student-course-card" to={`/student/courses/${course._id}`}>
-                  <img
-                    className="student-course-card-banner"
-                    src="/banner_lms.png"
-                    alt=""
-                    width="2336"
-                    height="744"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="student-course-card-body">
-                    <h2>{course.courseName}</h2>
-                    <div className="student-course-card-meta">
-                      <span>{course.courseCode}</span>
-                      {course.isActive === false && <Badge variant="INACTIVE" size="sm" showDot={false} />}
-                    </div>
-                  </div>
-                </Link>
+                <CourseCard
+                  to={`/student/courses/${course._id}`}
+                  title={course.courseName}
+                  code={course.courseCode}
+                />
               </li>
             ))}
           </ul>

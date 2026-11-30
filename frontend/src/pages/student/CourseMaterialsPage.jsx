@@ -2,9 +2,6 @@ import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import {
   FolderOpen,
-  FileText,
-  Video,
-  Paperclip,
   Download,
   Eye,
   Search,
@@ -19,6 +16,7 @@ import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { WeekList, WeekViewToggle } from "../../components/materials/MaterialList";
+import { MaterialIcon } from "../../components/materials/MaterialIcon";
 import { getCourseTheme } from "../../utils/courseThemes";
 import { openMaterialResource } from "../../utils/materialDownloads";
 import { getMaterialWeek } from "../../utils/materialWeeks";
@@ -31,19 +29,6 @@ const MATERIAL_TABS = [
   { label: "Videos", value: "Video" },
   { label: "Attachments", value: "Attachment" },
 ];
-
-const getMaterialIcon = (type) => {
-  switch (type) {
-    case "LectureNote":
-      return <FileText size={16} aria-hidden="true" />;
-    case "Video":
-      return <Video size={16} aria-hidden="true" />;
-    case "Attachment":
-      return <Paperclip size={16} aria-hidden="true" />;
-    default:
-      return <FolderOpen size={16} aria-hidden="true" />;
-  }
-};
 
 export const CourseMaterialsPage = ({ inCourse = false }) => {
   const { courseId } = useParams();
@@ -219,7 +204,7 @@ export const CourseMaterialsPage = ({ inCourse = false }) => {
                       <td style={{ maxWidth: "440px" }}>
                         <div style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
                           <span style={{ marginTop: "2px", flexShrink: 0 }}>
-                            {getMaterialIcon(material.type)}
+                            <MaterialIcon material={material} />
                           </span>
                           <div style={{ minWidth: 0 }}>
                             <button

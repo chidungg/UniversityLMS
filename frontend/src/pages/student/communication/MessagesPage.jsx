@@ -14,7 +14,7 @@ export const MessagesPage = () => {
   );
 
   return (
-    <div className="student-messages-page">
+    <div className="portal-messages-page">
       <MessagesWorkspace
         basePath="/student/messages"
         title="Messages"

@@ -1,4 +1,5 @@
-import { Download, FileCheck } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
+import { MaterialIcon } from "../../../components/materials/MaterialIcon";
 import { Modal } from "../../../components/ui/Modal";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
@@ -13,6 +14,7 @@ export const MaterialPreviewModal = ({ material, onClose, onDownload, downloadin
   return (
     <Modal
       isOpen={Boolean(material)}
+      showCloseButton={false}
       onClose={onClose}
       title={material.title}
       maxWidth="600px"
@@ -25,7 +27,7 @@ export const MaterialPreviewModal = ({ material, onClose, onDownload, downloadin
             <Button
               variant="primary"
               size="sm"
-              icon={Download}
+              icon={link ? ExternalLink : Download}
               loading={downloading}
               onClick={() => onDownload(material)}
             >
@@ -63,7 +65,7 @@ export const MaterialPreviewModal = ({ material, onClose, onDownload, downloadin
           className="lms-info-box"
           style={{ display: "flex", alignItems: "center", gap: "10px" }}
         >
-          <FileCheck size={17} aria-hidden="true" style={{ flexShrink: 0 }} />
+          <MaterialIcon material={material} size={17} />
           <span style={{ overflowWrap: "anywhere" }}>
             {material.fileName
               ? `Attached file: ${material.fileName}${material.fileSize ? ` (${formatFileSize(material.fileSize)})` : ""}`

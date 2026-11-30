@@ -14,20 +14,20 @@ export const InstructorMessagesPage = () => {
   );
 
   return (
-    <MessagesWorkspace
-      basePath="/instructor/messages"
-      breadcrumbs={[
-        { label: "Dashboard", to: "/instructor/dashboard" },
-        { label: "Messages" },
-      ]}
-      title="Instructor Messages"
-      subtitle="Direct messaging channel with students enrolled in your active courses."
-      emptySelectionDescription="Choose an existing student thread on the left or compose a new message to reach an enrolled student."
-      recipientLabel="Select Student:"
-      recipientPlaceholder="-- Choose a Student --"
-      emptyRecipientsMessage="No eligible students available yet. Students appear here once they are enrolled in your active assigned courses."
-      helperText="Messages will be delivered directly to the student's LMS inbox."
-      apiMethods={apiMethods}
-    />
+    <div className="portal-messages-page">
+      <MessagesWorkspace
+        basePath="/instructor/messages"
+        title="Instructor Messages"
+        emptySelectionDescription="Choose an existing student thread on the left or compose a new message to reach an enrolled student."
+        showRecipientCourses
+        showRecipientSearch
+        showComposeCloseButton={false}
+        recipientLabel="Select Student:"
+        recipientPlaceholder="-- Choose a Student --"
+        emptyRecipientsMessage="No eligible students available yet. Students appear here once they are enrolled in your active assigned courses."
+        helperText="Messages will be delivered directly to the student's LMS inbox."
+        apiMethods={apiMethods}
+      />
+    </div>
   );
 };

@@ -44,8 +44,7 @@ export function LearningProgressPanel({ data, onInspectStudent }) {
   return (
     <section
       id="monitoring-panel-progress"
-      role="tabpanel"
-      aria-labelledby="monitoring-tab-progress"
+      aria-label="Learning progress detail"
       style={{ display: "grid", gap: "16px" }}
     >
       <div className="mon-summary-strip" aria-label="Learning progress summary metrics">

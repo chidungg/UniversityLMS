@@ -1,6 +1,7 @@
 import { Search, User } from "lucide-react";
 import { Input } from "../../components/ui/Input";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
+import { ConversationCourses } from "./ConversationCourses";
 
 const formatShortDate = (value) => {
   if (!value) return "";
@@ -14,6 +15,8 @@ const formatShortDate = (value) => {
 
 export const MessagesInbox = ({
   conversations,
+  coursesByRecipient,
+  showRecipientCourses,
   loading,
   searchQuery,
   onSearchChange,
@@ -30,7 +33,7 @@ export const MessagesInbox = ({
         <Input
           icon={Search}
           aria-label="Search conversations"
-          placeholder="Search conversations..."
+          placeholder={showRecipientCourses ? "Search by name or course" : "Search conversations..."}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
         />
@@ -51,6 +54,7 @@ export const MessagesInbox = ({
           conversations.map((conv) => {
             const isSelected = String(selectedUserId) === String(conv.user?._id);
             const dateLabel = formatShortDate(conv.lastMessage?.sentAt);
+            const courses = coursesByRecipient.get(String(conv.user?._id));
 
             return (
               <button
@@ -74,16 +78,21 @@ export const MessagesInbox = ({
                       gap: "6px",
                     }}
                   >
-                    <span
-                      style={{
-                        fontSize: "13px",
-                        fontWeight: conv.unreadCount > 0 ? 700 : 600,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {conv.user?.fullName || "User"}
+                    <span className="lms-chat-recipient-line">
+                      <span
+                        className="lms-chat-recipient-name"
+                        style={{
+                          fontSize: "13px",
+                          fontWeight: conv.unreadCount > 0 ? 700 : 600,
+                          maxWidth: "100%",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {conv.user?.fullName || "User"}
+                      </span>
+                      <ConversationCourses courses={courses} />
                     </span>
                     {dateLabel && (
                       <span className="tabular-nums" style={{ fontSize: "11px", flexShrink: 0 }}>

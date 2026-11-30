@@ -1,12 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { InstructorMonitoringPage } from "../pages/instructor/InstructorMonitoringPage";
+import { MemoryRouter, Outlet, Route, Routes } from "react-router-dom";
+import { InstructorStudentsPage } from "../pages/instructor/InstructorStudentsPage";
 import { api } from "../services/api";
 
 vi.mock("../services/api", () => ({
   api: {
-    getInstructorCourses: vi.fn(),
     getInstructorCourseGradebook: vi.fn(),
     getInstructorCourseProgress: vi.fn(),
   },
@@ -229,13 +228,13 @@ const progressPayload = {
   ],
 };
 
-function renderMonitoring(initialEntry = "/instructor/monitoring") {
+function renderMonitoring(initialEntry = "/instructor/courses/c1/students?view=gradebook") {
   return render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <Routes>
-        <Route path="/instructor/monitoring" element={<InstructorMonitoringPage />} />
-        <Route path="/instructor/courses/:courseId/students" element={<InstructorMonitoringPage />} />
-        <Route path="/instructor/courses/:courseId" element={<div>Course Workspace</div>} />
+        <Route path="/instructor/courses/:courseId" element={<Outlet context={{ course: sampleCourse }} />}>
+          <Route path="students" element={<InstructorStudentsPage />} />
+        </Route>
       </Routes>
     </MemoryRouter>
   );
@@ -244,7 +243,6 @@ function renderMonitoring(initialEntry = "/instructor/monitoring") {
 describe("I06: Instructor Monitor Students", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    api.getInstructorCourses.mockResolvedValue({ status: "success", data: [sampleCourse] });
     api.getInstructorCourseGradebook.mockResolvedValue({ status: "success", data: gradebookPayload });
     api.getInstructorCourseProgress.mockResolvedValue({ status: "success", data: progressPayload });
   });
@@ -272,7 +270,7 @@ describe("I06: Instructor Monitor Students", () => {
     renderMonitoring();
 
     await screen.findByRole("table", { name: "Course gradebook" });
-    fireEvent.click(screen.getByRole("tab", { name: /Track Learning Progress/i }));
+    fireEvent.click(screen.getByRole("link", { name: "Learning Progress" }));
 
     expect(await screen.findByRole("table", { name: "Student learning progress" })).toBeDefined();
     expect(api.getInstructorCourseProgress).toHaveBeenCalledWith("c1", {}, { signal: expect.any(AbortSignal) });
@@ -288,6 +286,11 @@ describe("I06: Instructor Monitor Students", () => {
     expect(await screen.findByText(/Academic Record · Alice Nguyen/)).toBeDefined();
     expect(screen.getByText(/Well structured solution\./)).toBeDefined();
     expect(screen.queryByRole("button", { name: /Save/i })).toBeNull();
+    const recordDialog = screen.getByRole("dialog", { name: "Academic Record · Alice Nguyen" });
+    expect(within(recordDialog).queryByRole("button", { name: "Close modal" })).toBeNull();
+    expect(within(recordDialog).getByRole("button", { name: "Close", exact: true })).toBeDefined();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("handles Exception 3.1 (No Students Enrolled) and 6.1 (No Academic Data Available)", async () => {

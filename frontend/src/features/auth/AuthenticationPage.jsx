@@ -144,7 +144,7 @@ function ChangePassword({ inDialog = false, onDismiss, message, showLogout }) {
   if (inDialog) {
     return (
       <Dialog
-        className="dialog student-password-dialog"
+        className="dialog portal-password-dialog"
         aria-labelledby={titleId}
         onDismiss={dismiss}
         initialFocusRef={currentPasswordRef}
@@ -196,12 +196,13 @@ export default function AuthenticationPage() {
 
   if (loading || sessionError) return <SessionStatus />
 
-  if (user?.role === 'Student') {
+  if (user?.role === 'Student' || user?.role === 'Instructor') {
+    const portal = user.role.toLowerCase()
     return (
-      <main className="lms-workspace lms-portal-student student-workspace">
+      <main className={`lms-workspace lms-portal-${portal} ${portal}-workspace password-route`}>
         <ChangePasswordDialog
           message={state?.message}
-          onDismiss={user.mustChangePassword ? undefined : () => navigate(roleRoutes.Student, { replace: true })}
+          onDismiss={user.mustChangePassword ? undefined : () => navigate(roleRoutes[user.role], { replace: true })}
           showLogout
         />
       </main>

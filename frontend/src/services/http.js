@@ -25,7 +25,7 @@ export async function request(endpoint, { body, responseType, signal, timeoutMs 
   }
   return data
 }
-export const roleRoutes = { Administrator: '/admin/users', Instructor: '/instructor/classes', Student: '/student/courses' }
+export const roleRoutes = { Administrator: '/admin/users', Instructor: '/instructor/dashboard', Student: '/student/courses' }
 export function validUser(user) {
   return Boolean(user && typeof user._id === 'string' && user._id && Object.hasOwn(roleRoutes, user.role) && user.isActive === true)
 }

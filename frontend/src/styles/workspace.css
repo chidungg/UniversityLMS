@@ -1318,6 +1318,11 @@
   white-space: nowrap;
 }
 
+.lms-material-icon {
+  color: #0e7490;
+  flex-shrink: 0;
+}
+
 .lms-card-head {
   display: flex;
   justify-content: space-between;
@@ -1695,6 +1700,45 @@
 
 .lms-chat-inbox-item.is-selected {
   background-color: var(--accent-soft);
+}
+
+.lms-chat-recipient-line,
+.lms-chat-courses {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lms-chat-inbox-item .lms-chat-recipient-line {
+  flex: 1;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.lms-chat-inbox-item :is(.lms-chat-recipient-name, .lms-chat-courses) {
+  flex-shrink: 0;
+}
+
+.lms-chat-inbox-item .lms-chat-courses {
+  flex-wrap: nowrap;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.lms-chat-course {
+  max-width: 100%;
+  padding: 1px 6px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-badge);
+  background: var(--accent-soft);
+  color: var(--color-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .lms-chat-avatar {

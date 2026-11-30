@@ -17,6 +17,7 @@ export const ConfirmDeleteModal = ({
   return (
     <Modal
       isOpen={isOpen}
+      showCloseButton={false}
       onClose={() => { if (!loading) onClose(); }}
       title={title}
       maxWidth="460px"

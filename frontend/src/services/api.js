@@ -91,9 +91,9 @@ export const api = {
     return await request(`/student/quiz-attempts/${attemptId}/result`);
   },
   // S04: Student Communication — Announcements
-  getAnnouncements: async (params = {}) => {
+  getAnnouncements: async (params = {}, { signal } = {}) => {
     const query = new URLSearchParams(params).toString();
-    return await request(`/student/announcements${query ? `?${query}` : ""}`);
+    return await request(`/student/announcements${query ? `?${query}` : ""}`, { signal });
   },
   getAnnouncementDetails: async (announcementId) => {
     return await request(`/student/announcements/${announcementId}`);

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Send } from "lucide-react";
+import { Search, Send } from "lucide-react";
 import { Modal } from "../../components/ui/Modal";
+import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { Textarea } from "../../components/ui/Textarea";
 import { Button } from "../../components/ui/Button";
@@ -10,6 +11,8 @@ import { MAX_MESSAGE_LENGTH } from "./MessageComposer";
 
 export const NewMessageModal = ({
   isOpen,
+  showCloseButton,
+  showRecipientSearch,
   onClose,
   fetchRecipients,
   onSendMessage,
@@ -21,6 +24,7 @@ export const NewMessageModal = ({
   const [recipients, setRecipients] = useState([]);
   const [loadingRecipients, setLoadingRecipients] = useState(false);
   const [recipientId, setRecipientId] = useState("");
+  const [recipientQuery, setRecipientQuery] = useState("");
   const [content, setContent] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
@@ -30,6 +34,7 @@ export const NewMessageModal = ({
     let cancelled = false;
     setError("");
     setLoadingRecipients(true);
+    setRecipientQuery("");
 
     fetchRecipients()
       .then((res) => {
@@ -56,6 +61,18 @@ export const NewMessageModal = ({
     };
   }, [isOpen, fetchRecipients]);
 
+  const searchTerm = recipientQuery.trim().toLowerCase();
+  const visibleRecipients = searchTerm
+    ? recipients.filter(({ fullName, email, courses }) => (
+        fullName?.toLowerCase().includes(searchTerm) ||
+        email?.toLowerCase().includes(searchTerm) ||
+        courses?.some((course) => course.toLowerCase().includes(searchTerm))
+      ))
+    : recipients;
+  const selectedRecipientId = visibleRecipients.some(({ _id }) => String(_id) === String(recipientId))
+    ? recipientId
+    : "";
+
   const handleClose = () => {
     if (sending) return;
     setError("");
@@ -65,10 +82,10 @@ export const NewMessageModal = ({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (sending) return;
+    if (sending || loadingRecipients) return;
     setError("");
 
-    if (!recipientId) {
+    if (!selectedRecipientId) {
       setError("Please select a recipient.");
       return;
     }
@@ -86,7 +103,7 @@ export const NewMessageModal = ({
 
     setSending(true);
     try {
-      await onSendMessage({ recipientId, content: trimmed });
+      await onSendMessage({ recipientId: selectedRecipientId, content: trimmed });
       setContent("");
       setError("");
     } catch (err) {
@@ -99,6 +116,7 @@ export const NewMessageModal = ({
   return (
     <Modal
       isOpen={isOpen}
+      showCloseButton={showCloseButton}
       onClose={handleClose}
       title="Compose New Message"
       footer={
@@ -111,7 +129,7 @@ export const NewMessageModal = ({
             size="sm"
             icon={Send}
             loading={sending}
-            disabled={sending || loadingRecipients || recipients.length === 0}
+            disabled={sending || loadingRecipients || visibleRecipients.length === 0 || (showRecipientSearch && !selectedRecipientId)}
             onClick={handleSubmit}
           >
             Send Message
@@ -128,19 +146,39 @@ export const NewMessageModal = ({
           <div className="lms-info-box">{emptyRecipientsMessage}</div>
         ) : (
           <>
-            <Select
-              id="new-message-recipient"
-              label={recipientLabel}
-              value={recipientId}
-              onChange={(e) => setRecipientId(e.target.value)}
-            >
-              <option value="">{recipientPlaceholder}</option>
-              {recipients.map((r) => (
-                <option key={r._id} value={r._id}>
-                  {r.fullName} ({r.courses && r.courses.length > 0 ? r.courses.join(", ") : r.email})
-                </option>
-              ))}
-            </Select>
+            {showRecipientSearch && (
+              <Input
+                id="new-message-recipient-search"
+                type="search"
+                label="Search students"
+                placeholder="Name, email, or course"
+                icon={Search}
+                autoFocus
+                value={recipientQuery}
+                onChange={(e) => setRecipientQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") e.preventDefault();
+                }}
+              />
+            )}
+
+            {visibleRecipients.length === 0 ? (
+              <p className="lms-field-helper" role="status">No students match your search.</p>
+            ) : (
+              <Select
+                id="new-message-recipient"
+                label={recipientLabel}
+                value={selectedRecipientId}
+                onChange={(e) => setRecipientId(e.target.value)}
+              >
+                <option value="">{recipientPlaceholder}</option>
+                {visibleRecipients.map((r) => (
+                  <option key={r._id} value={r._id}>
+                    {r.fullName} ({r.courses && r.courses.length > 0 ? r.courses.join(", ") : r.email})
+                  </option>
+                ))}
+              </Select>
+            )}
 
             <Textarea
               id="new-message-content"

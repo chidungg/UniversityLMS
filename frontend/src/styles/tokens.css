@@ -137,23 +137,6 @@
   --color-page: #F6F8FC;
 }
 
-/* Instructor Portal — Calm Scholarly Teal */
-.lms-workspace.lms-portal-instructor {
-  --accent-strong: #0D9488;
-  --accent-soft: #CCFBF1;
-  --accent-soft-hover: #99F6E4;
-  --accent-border: #5EEAD4;
-  --sidebar-bg: #ECF5F4;
-  --sidebar-border: #C4DDD9;
-  --sidebar-hover: #DEEEEC;
-  --table-head-bg: #EFF7F6;
-  --color-page: #F5F9F9;
-  --color-surface-soft: #F2F7F6;
-  --color-surface-hover: #E9F3F2;
-  --color-border: #CFE0DD;
-  --color-border-subtle: #E2ECEA;
-}
-
 /* Admin Portal — Modern Academic Indigo */
 .lms-workspace.lms-portal-admin {
   --accent-strong: #4F46E5;
@@ -171,8 +154,9 @@
   --color-border-subtle: #E5E8F4;
 }
 
-/* Student palette shared by the portal and sign-in screens. */
+/* Academic palette shared by the Student, Instructor, and sign-in screens. */
 .lms-workspace.student-workspace,
+.lms-workspace.instructor-workspace,
 .lms-workspace.auth-page {
   --student-navy: #123e60;
   --student-blue: #165584;

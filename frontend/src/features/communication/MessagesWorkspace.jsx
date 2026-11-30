@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { useAuth } from "../../app/AuthContext";
-import { Breadcrumb } from "../../components/ui/Breadcrumb";
 import { Button } from "../../components/ui/Button";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { MessagesInbox } from "./MessagesInbox";
@@ -12,10 +11,12 @@ import { MAX_MESSAGE_LENGTH } from "./MessageComposer";
 
 export const MessagesWorkspace = ({
   basePath,
-  breadcrumbs,
   title,
   emptySelectionDescription,
   showEmptyThreadAction = true,
+  showRecipientCourses = false,
+  showRecipientSearch = false,
+  showComposeCloseButton,
   recipientLabel,
   recipientPlaceholder,
   emptyRecipientsMessage,
@@ -29,6 +30,7 @@ export const MessagesWorkspace = ({
   const selectedUserId = userId || "";
 
   const [conversations, setConversations] = useState([]);
+  const [coursesByRecipient, setCoursesByRecipient] = useState(() => new Map());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
@@ -117,6 +119,22 @@ export const MessagesWorkspace = ({
   }, [fetchConversations]);
 
   useEffect(() => {
+    if (!showRecipientCourses) return;
+    const controller = new AbortController();
+
+    apiMethods.getRecipients({ signal: controller.signal })
+      .then(({ data = [] }) => {
+        if (controller.signal.aborted) return;
+        setCoursesByRecipient(new Map(data.map(({ _id, courses }) => [String(_id), courses])));
+      })
+      .catch(() => {
+        // Inbox and thread requests provide their own loading and error states.
+      });
+
+    return () => controller.abort();
+  }, [apiMethods, showRecipientCourses]);
+
+  useEffect(() => {
     setMessageText("");
     setSending(false);
     setSendError("");
@@ -192,20 +210,18 @@ export const MessagesWorkspace = ({
     }
   };
 
-  const filteredConversations = conversations.filter((c) => {
-    if (!searchQuery.trim()) return true;
-    const term = searchQuery.toLowerCase();
-    return (
-      c.user?.fullName?.toLowerCase().includes(term) ||
-      c.user?.email?.toLowerCase().includes(term) ||
-      (c.lastMessage && c.lastMessage.content?.toLowerCase().includes(term))
-    );
-  });
+  const searchTerm = searchQuery.trim().toLowerCase();
+  const filteredConversations = searchTerm
+    ? conversations.filter(({ user, lastMessage }) => (
+        user?.fullName?.toLowerCase().includes(searchTerm) ||
+        user?.email?.toLowerCase().includes(searchTerm) ||
+        lastMessage?.content?.toLowerCase().includes(searchTerm) ||
+        coursesByRecipient.get(String(user?._id))?.some((course) => course.toLowerCase().includes(searchTerm))
+      ))
+    : conversations;
 
   return (
     <div className="lms-page">
-      <Breadcrumb items={breadcrumbs} />
-
       <div className="lms-page-header">
         <div className="lms-page-header-left">
           <h1>{title}</h1>
@@ -226,6 +242,8 @@ export const MessagesWorkspace = ({
       <div className="lms-chat-shell">
         <MessagesInbox
           conversations={filteredConversations}
+          coursesByRecipient={coursesByRecipient}
+          showRecipientCourses={showRecipientCourses}
           loading={loading}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -237,6 +255,7 @@ export const MessagesWorkspace = ({
         <MessageThread
           selectedUserId={selectedUserId}
           activeThread={activeThread}
+          recipientCourses={showRecipientCourses ? activeThread?.recipient?.courses : undefined}
           currentUserId={user?._id}
           threadLoading={threadLoading}
           threadError={threadError}
@@ -258,6 +277,8 @@ export const MessagesWorkspace = ({
 
       <NewMessageModal
         isOpen={showNewModal}
+        showCloseButton={showComposeCloseButton}
+        showRecipientSearch={showRecipientSearch}
         onClose={() => setShowNewModal(false)}
         fetchRecipients={apiMethods.getRecipients}
         onSendMessage={handleCreateNewConversation}

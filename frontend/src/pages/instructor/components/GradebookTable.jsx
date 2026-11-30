@@ -92,8 +92,7 @@ export function GradebookTable({ data, onInspectStudent }) {
   return (
     <section
       id="monitoring-panel-gradebook"
-      role="tabpanel"
-      aria-labelledby="monitoring-tab-gradebook"
+      aria-label="Gradebook detail"
       style={{ display: "grid", gap: "16px" }}
     >
       <div className="mon-summary-strip" aria-label="Gradebook summary metrics">

@@ -329,7 +329,7 @@ describe("Student Pages Integration", () => {
     expect(material.closest("details").open).toBe(true);
   });
 
-  it("keeps course search focused while typing, and clears search and status together", async () => {
+  it("searches active courses even with an old status parameter, and keeps the search focused", async () => {
     const course = { _id: "c1", courseCode: "DEMO-DB201", courseName: "Database Systems", isActive: true };
     api.getCourses.mockImplementation(async ({ q, status }) => ({
       status: "success",
@@ -337,7 +337,7 @@ describe("Student Pages Integration", () => {
     }));
 
     render(
-      <MemoryRouter initialEntries={["/student/courses"]}>
+      <MemoryRouter initialEntries={["/student/courses?status=inactive"]}>
         <Routes>
           <Route element={<ProtectedRoute roles={["Student"]} revalidateOnSamePath={false} />}>
             <Route path="/student/courses" element={<MyCoursesPage />} />
@@ -347,6 +347,8 @@ describe("Student Pages Integration", () => {
     );
 
     expect(await screen.findByText(course.courseName)).toBeDefined();
+    expect(api.getCourses).toHaveBeenLastCalledWith({ q: "" });
+    expect(screen.queryByRole("combobox", { name: "Course status" })).toBeNull();
     const search = screen.getByRole("searchbox", { name: "Search courses" });
     search.focus();
     const query = "Computer Networks";
@@ -355,17 +357,13 @@ describe("Student Pages Integration", () => {
       expect(document.activeElement).toBe(search);
     }
     expect(search.value).toBe(query);
-    const status = screen.getByRole("combobox", { name: "Course status" });
-    fireEvent.change(status, { target: { value: "inactive" } });
-
     const empty = await screen.findByText("No matching courses");
     expect(empty.closest(".student-course-empty")?.childElementCount).toBe(0);
-    expect(api.getCourses).toHaveBeenLastCalledWith({ q: query, status: "inactive" });
-    const clear = screen.getByRole("button", { name: "Clear filters" });
+    expect(api.getCourses).toHaveBeenLastCalledWith({ q: query });
+    const clear = screen.getByRole("button", { name: "Clear search" });
     expect(clear.closest(".student-course-toolbar")).toBeDefined();
     fireEvent.click(clear);
     expect(search.value).toBe("");
-    expect(status.value).toBe("all");
     expect(document.activeElement).toBe(search);
     expect(await screen.findByText(course.courseName)).toBeDefined();
   });

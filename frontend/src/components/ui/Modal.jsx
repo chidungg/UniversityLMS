@@ -7,6 +7,7 @@ export const Modal = ({
   title,
   children,
   footer,
+  showCloseButton = true,
   maxWidth = "560px",
 }) => {
   const titleId = useId();
@@ -42,14 +43,16 @@ export const Modal = ({
       <div className="lms-modal-panel" style={{ maxWidth }}>
         <div className="lms-modal-header">
           <h2 id={titleId}>{title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close modal"
-            className="lms-modal-close"
-          >
-            <X size={17} aria-hidden="true" />
-          </button>
+          {showCloseButton && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close modal"
+              className="lms-modal-close"
+            >
+              <X size={17} aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <div className="lms-modal-body">{children}</div>

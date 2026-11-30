@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useOutletContext, useParams } from "react-router-dom";
 import {
   Clock,
   Award,
@@ -13,7 +13,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { api } from "../../services/api";
-import { Breadcrumb } from "../../components/ui/Breadcrumb";
+import { instructorCoursePath, requireInstructorResourceCourse } from "./instructorCoursePath";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
@@ -38,10 +38,13 @@ const SUBMISSION_FILTERS = [
 
 export function InstructorAssignmentDetailsPage() {
   const { assignmentId } = useParams();
-  return <AssignmentDetails key={assignmentId} assignmentId={assignmentId} />;
+  const { course } = useOutletContext();
+  return <AssignmentDetails key={assignmentId} assignmentId={assignmentId} course={course} />;
 }
 
-function AssignmentDetails({ assignmentId }) {
+function AssignmentDetails({ assignmentId, course }) {
+  const courseId = course._id;
+  const listPath = instructorCoursePath(courseId, "assignments");
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -67,7 +70,9 @@ function AssignmentDetails({ assignmentId }) {
     setError("");
     try {
       const result = await api.getInstructorAssignmentDetails(assignmentId, { signal });
-      if (!signal?.aborted) setData(result.data);
+      if (signal?.aborted) return null;
+      requireInstructorResourceCourse(result.data?.assignment, courseId, "assignment");
+      setData(result.data);
       return result.data;
     } catch (requestError) {
       if (!signal?.aborted) setError(requestError.message || "Failed to load assignment submissions.");
@@ -75,7 +80,7 @@ function AssignmentDetails({ assignmentId }) {
     } finally {
       if (!signal?.aborted) setLoading(false);
     }
-  }, [assignmentId]);
+  }, [assignmentId, courseId]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -113,8 +118,7 @@ function AssignmentDetails({ assignmentId }) {
   const roster = useMemo(() => data?.rosterSubmissions || [], [data]);
   const assignment = data?.assignment;
   const assignedCourse = assignment?.courseId;
-  const courses = useMemo(() => assignedCourse ? [assignedCourse] : [], [assignedCourse]);
-  const canGrade = assignedCourse?.isActive !== false;
+  const canGrade = course.isActive !== false && assignedCourse?.isActive !== false;
 
   const filteredRoster = useMemo(() => {
     return roster.filter((row) => {
@@ -211,13 +215,7 @@ function AssignmentDetails({ assignmentId }) {
   if (error || !assignment) {
     return (
       <div className="lms-page">
-        <Breadcrumb
-          items={[
-            { label: "Dashboard", to: "/instructor/dashboard" },
-            { label: "Assignments", to: "/instructor/assignments" },
-            { label: "Submissions" },
-          ]}
-        />
+        <div><Link to={listPath} className="lms-link">Back to Assignments</Link></div>
         <ErrorBanner message={error || "Assignment not found."} onRetry={() => fetchDetails()} />
       </div>
     );
@@ -233,13 +231,7 @@ function AssignmentDetails({ assignmentId }) {
 
   return (
     <div className="lms-page">
-      <Breadcrumb
-        items={[
-          { label: "Dashboard", to: "/instructor/dashboard" },
-          { label: "Assignments & Grading", to: "/instructor/assignments" },
-          { label: assignment.title },
-        ]}
-      />
+      <div><Link to={listPath} className="lms-link">Back to Assignments</Link></div>
 
       <SuccessBanner message={feedbackBanner} onDismiss={() => setFeedbackBanner("")} />
 
@@ -258,7 +250,7 @@ function AssignmentDetails({ assignmentId }) {
               />
             </div>
 
-            <h1 style={{ margin: 0 }}>{assignment.title}</h1>
+            <h2 style={{ margin: 0 }}>{assignment.title}</h2>
           </div>
 
           <Button
@@ -473,6 +465,7 @@ function AssignmentDetails({ assignmentId }) {
 
       <Modal
         isOpen={Boolean(gradingRow)}
+        showCloseButton={false}
         onClose={() => { if (!savingGrade && !downloading) setGradingRow(null); }}
         title={gradingRow ? `${canGrade ? "Grade Submission" : "View Submission"} — ${gradingRow.student.fullName}` : "Submission"}
         maxWidth="660px"
@@ -616,7 +609,7 @@ function AssignmentDetails({ assignmentId }) {
         isOpen={editModalOpen}
         onClose={() => setEditModalOpen(false)}
         assignment={assignment}
-        courses={courses}
+        course={course}
         onSave={handleSaveAssignment}
       />
     </div>

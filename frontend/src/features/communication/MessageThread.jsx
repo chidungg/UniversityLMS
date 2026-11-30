@@ -4,6 +4,7 @@ import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
+import { ConversationCourses } from "./ConversationCourses";
 import { MessageComposer } from "./MessageComposer";
 
 const formatMessageTimestamp = (value) => {
@@ -21,6 +22,7 @@ const formatMessageTimestamp = (value) => {
 export const MessageThread = ({
   selectedUserId,
   activeThread,
+  recipientCourses,
   currentUserId,
   threadLoading,
   threadError,
@@ -101,17 +103,21 @@ export const MessageThread = ({
               </div>
 
               <div style={{ minWidth: 0 }}>
-                <h2
-                  style={{
-                    fontSize: "15px",
-                    margin: 0,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {activeThread.recipient?.fullName}
-                </h2>
+                <div className="lms-chat-recipient-line">
+                  <h2
+                    style={{
+                      fontSize: "15px",
+                      margin: 0,
+                      maxWidth: "100%",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {activeThread.recipient?.fullName}
+                  </h2>
+                  <ConversationCourses courses={recipientCourses} showNames />
+                </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "2px", flexWrap: "wrap" }}>
                   <span style={{ fontSize: "12px" }}>{activeThread.recipient?.email}</span>
                   {activeThread.recipient?.role && (
