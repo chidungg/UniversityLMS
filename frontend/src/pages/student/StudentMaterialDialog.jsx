@@ -1,5 +1,5 @@
 import { useId, useRef } from "react";
-import { Download, ExternalLink, X } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import Dialog from "../../components/ui/Dialog";
@@ -15,9 +15,6 @@ export function StudentMaterialDialog({ material, title = material.title, onClos
     <Dialog aria-labelledby={titleId} onDismiss={onClose} initialFocusRef={closeButton} className="dialog student-material-dialog">
       <header className="dialog-header">
         <h2 id={titleId}>{title}</h2>
-        <button ref={closeButton} type="button" className="dialog-close" aria-label="Close preview" onClick={onClose}>
-          <X size={18} aria-hidden="true" />
-        </button>
       </header>
       <div className="dialog-body lms-form-stack student-material-preview">
         <div className="student-course-heading-meta">
@@ -32,7 +29,7 @@ export function StudentMaterialDialog({ material, title = material.title, onClos
         {downloadError && <ErrorBanner message={downloadError} />}
       </div>
       <footer className="dialog-actions">
-        <Button variant="secondary" size="sm" onClick={onClose}>Close</Button>
+        <Button ref={closeButton} variant="secondary" size="sm" onClick={onClose}>Close</Button>
         <Button
           variant="primary"
           size="sm"

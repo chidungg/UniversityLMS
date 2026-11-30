@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { ClipboardList, Download, ExternalLink, FileText, ListChecks, Search, Video } from "lucide-react";
+import { Download, ExternalLink, FileType, FileUp, FileVideoCamera, FolderClosed, Link2, ListTodo, Search } from "lucide-react";
 import { api } from "../../services/api";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
@@ -28,12 +28,26 @@ const views = {
 };
 
 const activityTypes = {
-  materials: { icon: FileText, label: "Material" },
-  assignments: { icon: ClipboardList, label: "Assignment" },
-  quizzes: { icon: ListChecks, label: "Quiz" },
+  materials: { label: "Material" },
+  assignments: { icon: FileUp, label: "Assignment" },
+  quizzes: { icon: ListTodo, label: "Quiz" },
+};
+
+const materialIcons = {
+  folder: FolderClosed,
+  file: FileType,
+  video: FileVideoCamera,
+  link: Link2,
 };
 
 const dateTime = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
+function materialIconKind(material, external) {
+  if (material.type === "Video") return "video";
+  if (external) return "link";
+  if (material.type === "Attachment" || /\.pdf(?:[?#]|$)/i.test(material.fileName || material.fileUrl || "")) return "file";
+  return "folder";
+}
 
 function ActivityRow({ item, courseId, preview, download, downloading }) {
   const { icon: Icon, label } = activityTypes[item.activityType];
@@ -45,12 +59,12 @@ function ActivityRow({ item, courseId, preview, download, downloading }) {
     ? `/student/quiz-attempts/${item.attemptId}/result`
     : null;
   const detailsPath = `/student/${item.activityType}/${item._id}`;
-  const ActivityIcon = isMaterial && item.type === "Video" ? Video : Icon;
+  const ActivityIcon = isMaterial ? materialIcons[materialIconKind(item, external)] : Icon;
 
   return (
     <li className="student-activity-row" id={courseActivityId(item)}>
-      <div className="student-activity-icon">
-        <ActivityIcon size={19} aria-hidden="true" />
+      <div className="student-activity-icon" data-activity-type={item.activityType}>
+        <ActivityIcon size={25} strokeWidth={1.8} aria-hidden="true" />
       </div>
       <div className="student-activity-name">
         <span>{label}</span>
