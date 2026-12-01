@@ -72,7 +72,7 @@ test('edit role, deactivate confirmation, cancel and reactivate', async ({ page 
   await page.getByRole('button', { name: 'Edit An Le', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Role', { exact: true }).selectOption('Administrator')
-  await expect(dialog).toContainText('Changing from Student to Administrator')
+  await expect(dialog.getByLabel('Role', { exact: true })).toHaveValue('Administrator')
   await dialog.getByRole('button', { name: 'Save changes' }).click()
   await expect(dialog).toHaveCount(0)
   const row = page.locator('tbody tr').filter({ has: page.getByRole('cell', { name: 'an@example.edu', exact: true }) })

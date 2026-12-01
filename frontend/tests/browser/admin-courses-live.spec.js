@@ -17,8 +17,10 @@ test('live API: course catalog, details, add, update, and activate/deactivate (d
   await signIn(page)
   await expect(page).toHaveURL(/\/admin\/users$/)
 
-  await page.getByRole('navigation', { name: 'Administration', exact: true }).getByRole('link', { name: 'Courses', exact: true }).click()
+  const coursesLink = page.getByRole('navigation', { name: 'Quick access', exact: true }).getByRole('link', { name: 'Courses', exact: true })
+  await coursesLink.click()
   await expect(page).toHaveURL(/\/admin\/courses$/)
+  await expect(coursesLink).toHaveAttribute('aria-current', 'page')
   await expect(page.getByRole('table')).toBeVisible()
   await expect(page.locator('.user-preview-notice')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /^Delete / })).toHaveCount(0)

@@ -13,14 +13,14 @@ test('live API: course enrollment, unenrollment, instructor assignment, and stud
   await signIn(page)
   await expect(page).toHaveURL(/\/admin\/users$/)
 
-  await page.getByRole('navigation', { name: 'Administration', exact: true }).getByRole('link', { name: 'Enrollment & assignment', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Quick access', exact: true }).getByRole('link', { name: 'Enrollment & assignment', exact: true }).click()
   await expect(page).toHaveURL(/\/admin\/enrollments$/)
   await expect(page.getByLabel('Select course')).toBeVisible()
   await expect(page.locator('.user-preview-notice')).toHaveCount(0)
 
   // Verify inactive course disables enrollment and instructor assignment
   await page.getByLabel('Select course').selectOption({ label: 'NET301 — Computer Networks (Inactive)' })
-  await expect(page.locator('.enroll-inactive-notice')).toContainText('NET301 is inactive')
+  await expect(page.locator('.enroll-inactive-notice')).toContainText('Activate NET301 to assign instructors or enroll students.')
   await expect(page.getByRole('button', { name: 'Enroll student', exact: true })).toBeDisabled()
   await expect(page.getByRole('button', { name: 'Assign instructor', exact: true })).toBeDisabled()
 
@@ -45,12 +45,13 @@ test('live API: course enrollment, unenrollment, instructor assignment, and stud
   await expect(enrollDialog.locator('#enroll-student-error')).toContainText('User not found')
 
   await enrollDialog.getByLabel('Find user').fill('instructor@browser.test')
-  await expect(enrollDialog).toContainText('Invalid enrollment')
+  await expect(enrollDialog).toContainText('Requires the Student role.')
   await enrollDialog.getByRole('button', { name: 'Enroll student', exact: true }).click()
   await expect(enrollDialog.locator('#enroll-student-error')).toContainText('Only active student accounts')
 
   await enrollDialog.getByLabel('Find user').fill('inactive.student@browser.test')
-  await expect(enrollDialog).toContainText('Inactive account')
+  await expect(enrollDialog.getByText('Inactive', { exact: true })).toBeVisible()
+  await expect(enrollDialog).toContainText('Activate in User management.')
 
   await enrollDialog.getByLabel('Find user').fill('student@browser.test')
   const studentRadio = enrollDialog.getByRole('radio', { name: /Test Student/ })
@@ -72,7 +73,6 @@ test('live API: course enrollment, unenrollment, instructor assignment, and stud
   await page.getByRole('button', { name: 'Enroll student', exact: true }).click()
   await enrollDialog.getByLabel('Find user').fill('student@browser.test')
   await expect(enrollDialog).toContainText('Already enrolled')
-  await expect(enrollDialog).toContainText('already enrolled in SE104')
   await enrollDialog.getByRole('button', { name: 'Cancel', exact: true }).click()
   await expect(enrollDialog).toHaveCount(0)
 
@@ -81,7 +81,7 @@ test('live API: course enrollment, unenrollment, instructor assignment, and stud
   const studentPage = await studentContext.newPage()
   await signIn(studentPage, 'student@browser.test')
   await expect(studentPage).toHaveURL(/\/student\/courses$/)
-  await expect(studentPage.getByRole('heading', { name: 'My Enrolled Courses' })).toBeVisible()
+  await expect(studentPage.getByRole('heading', { name: 'My Courses', exact: true })).toBeVisible()
   await expect(studentPage.locator('main')).toContainText('SE104')
 
   // 2. Unenroll Student (5.2): Escape cancels, Confirm removes and revokes student course visibility
@@ -105,7 +105,7 @@ test('live API: course enrollment, unenrollment, instructor assignment, and stud
 
   // Student no longer sees SE104 after unenrollment
   await studentPage.reload()
-  await expect(studentPage.getByRole('heading', { name: 'My Enrolled Courses' })).toBeVisible()
+  await expect(studentPage.getByText('No enrolled courses', { exact: true })).toBeVisible()
   await expect(studentPage.locator('main')).not.toContainText('SE104')
   await studentContext.close()
 
@@ -115,7 +115,7 @@ test('live API: course enrollment, unenrollment, instructor assignment, and stud
   await expect(assignDialog.getByLabel('Find instructor')).toBeFocused()
 
   await assignDialog.getByLabel('Find instructor').fill('student@browser.test')
-  await expect(assignDialog).toContainText('Invalid assignment')
+  await expect(assignDialog).toContainText('Requires the Instructor role.')
   await assignDialog.getByRole('button', { name: 'Assign instructor', exact: true }).click()
   await expect(assignDialog.locator('.user-error-summary')).toBeFocused()
 

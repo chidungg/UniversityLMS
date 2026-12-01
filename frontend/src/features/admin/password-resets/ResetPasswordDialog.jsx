@@ -73,7 +73,7 @@ export default function ResetPasswordDialog({ item, authenticated = false, curre
       setValues(initialValues)
       onSaved(
         result,
-        `Password reset completed for ${targetName} (${request.id}). Active sessions were revoked and a password change is required at next sign-in.`,
+        `Password reset completed for ${targetName} (${request.id}).`,
       )
     } catch (error) {
       if (controller.signal.aborted) return
@@ -98,11 +98,7 @@ export default function ResetPasswordDialog({ item, authenticated = false, curre
   >
     <div className="reset-dialog-scope">
       <header className="dialog-header">
-        <div>
-          <p className="dialog-eyebrow">ACCOUNT PASSWORD RESET</p>
-          <h2 id="reset-password-title">{blocked ? 'Reset cannot be completed' : 'Reset account password'}</h2>
-        </div>
-        <button type="button" className="dialog-close" aria-label="Close password reset dialog" onClick={close}><Icon name="close" /></button>
+        <h2 id="reset-password-title">{blocked ? 'Reset cannot be completed' : 'Reset account password'}</h2>
       </header>
       {blocked ? <>
         <div className="dialog-body user-form">
@@ -114,7 +110,7 @@ export default function ResetPasswordDialog({ item, authenticated = false, curre
             <Icon name="alert" size={20} />
             <p id="reset-password-description">{blockedDescription}</p>
           </div>
-          {request.note && (
+          {request.note?.trim() && (
             <div className="reset-student-quote">
               <strong>Requester note</strong>
               {request.note}
@@ -132,13 +128,12 @@ export default function ResetPasswordDialog({ item, authenticated = false, curre
               <strong>{account.user.name}</strong>
               <span>{request.email} · {account.user.role} · {request.id}</span>
             </div>
-            {request.note && (
+            {request.note?.trim() && (
               <div className="reset-student-quote">
                 <strong>Requester note</strong>
                 {request.note}
               </div>
             )}
-            <p id="reset-password-description">Verify the user’s identity, then set a temporary password. Fields marked * are required.</p>
             {Object.values(errors).some(Boolean) && (
               <div className="user-error-summary" ref={summaryRef} tabIndex={-1} role="alert">
                 <strong>Please check the following fields:</strong>
@@ -181,7 +176,6 @@ export default function ResetPasswordDialog({ item, authenticated = false, curre
                     disabled={busy}
                     required
                     maxLength={resetLimits.maxPasswordBytes}
-                    placeholder="At least 8 characters"
                     aria-invalid={Boolean(errors.password)}
                     aria-describedby={`reset-password-help${errors.password ? ' reset-password-error' : ''}`}
                     onChange={(event) => update('password', event.target.value)}
@@ -198,7 +192,7 @@ export default function ResetPasswordDialog({ item, authenticated = false, curre
                     <Icon name={showPassword ? 'eyeOff' : 'eye'} size={17} />
                   </button>
                 </div>
-                <p id="reset-password-help" className="user-field-help">{resetLimits.minPassword}–{resetLimits.maxPasswordBytes} characters.</p>
+                <p id="reset-password-help" className="user-field-help">At least {resetLimits.minPassword} characters.</p>
                 {errors.password && <p id="reset-password-error" className="user-field-error" aria-live="polite">{errors.password}</p>}
               </div>
 
@@ -213,7 +207,6 @@ export default function ResetPasswordDialog({ item, authenticated = false, curre
                     disabled={busy}
                     required
                     maxLength={resetLimits.maxPasswordBytes}
-                    placeholder="Re-enter password"
                     aria-invalid={Boolean(errors.confirmPassword)}
                     aria-describedby={errors.confirmPassword ? 'reset-confirm-error' : undefined}
                     onChange={(event) => update('confirmPassword', event.target.value)}
@@ -242,28 +235,25 @@ export default function ResetPasswordDialog({ item, authenticated = false, curre
                 maxLength={resetLimits.resolutionNote}
                 value={values.resolutionNote}
                 disabled={busy}
-                placeholder="e.g. Verified student ID at Academic Affairs desk. Do not enter any password here."
                 aria-invalid={Boolean(errors.resolutionNote)}
                 aria-describedby={`reset-note-count${errors.resolutionNote ? ' reset-note-error' : ''}`}
                 onChange={(event) => update('resolutionNote', event.target.value)}
                 onBlur={(event) => blur('resolutionNote', event)}
               />
               <div id="reset-note-count" className="reset-count-row">
-                <span>Recorded in the request history without credentials.</span>
+                <span>Keep passwords out of this note.</span>
                 <span>{values.resolutionNote.length}/{resetLimits.resolutionNote} characters</span>
               </div>
               {errors.resolutionNote && <p id="reset-note-error" className="user-field-error" aria-live="polite">{errors.resolutionNote}</p>}
             </div>
 
-            <div className="user-info">
-              <Icon name="shield" size={20} />
-              <p>Completing a reset revokes all active sessions for this account and requires a password change at next sign-in. Temporary passwords are never stored in request history or sent by email.</p>
-            </div>
+            <p id="reset-password-description" className="user-field-help">
+              The user will be signed out on all devices and must change their password at next sign-in.
+            </p>
             {message && <p className="user-error-summary" role="alert">{message}</p>}
             {discarding && (
               <div className="user-discard" role="alert">
                 <strong>Discard your changes?</strong>
-                <p>Your entered password reset details will be cleared.</p>
                 <div>
                   <button id="reset-keep-editing" type="button" className="admin-button" onClick={() => { setDiscarding(false); firstField.current?.focus() }}>Keep editing</button>
                   <button type="button" className="admin-button user-danger" onClick={onClose}>Discard changes</button>

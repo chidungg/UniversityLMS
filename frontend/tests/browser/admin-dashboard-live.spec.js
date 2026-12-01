@@ -25,32 +25,34 @@ test('live API: Admin Dashboard, removed Class UI, search/filter, details dialog
   await signIn(page)
   await expect(page).toHaveURL(/\/admin\/users$/)
 
-  // Sidebar displays Dashboard (renamed from Overview) and omits Classes
-  const sidebarNav = page.getByRole('navigation', { name: 'Administration', exact: true })
-  await expect(sidebarNav.getByRole('link', { name: 'Dashboard', exact: true })).toBeVisible()
-  await expect(sidebarNav.getByRole('link', { name: 'Overview', exact: true })).toHaveCount(0)
-  await expect(sidebarNav.getByRole('link', { name: 'Classes', exact: true })).toHaveCount(0)
+  const adminNav = page.getByRole('navigation', { name: 'Administration', exact: true })
+  const dashboardLink = adminNav.getByRole('link', { name: 'Dashboard', exact: true })
+  await expect(adminNav.getByRole('link')).toHaveCount(1)
+  await expect(dashboardLink).toBeVisible()
 
   // /admin/classes route is removed and falls through to 404 page
   await page.goto('/admin/classes')
   await expect(page.getByRole('heading', { name: 'Page Not Found (404)', exact: true })).toBeVisible()
 
-  // Navigate to Dashboard via sidebar from /admin/users and capture live API response
+  // Navigate to Dashboard from /admin/users and capture live API response
   await page.goto('/admin/users')
   const dashboardResponsePromise = page.waitForResponse(
     (res) => res.url().includes('/api/admin/dashboard') && res.request().method() === 'GET',
   )
-  await sidebarNav.getByRole('link', { name: 'Dashboard', exact: true }).click()
+  await dashboardLink.click()
   await expect(page).toHaveURL(/\/admin$/)
+  await expect(dashboardLink).toHaveAttribute('aria-current', 'page')
 
   const dashboardResponse = await dashboardResponsePromise
   expect(dashboardResponse.status()).toBe(200)
   const payload = await dashboardResponse.json()
 
-  // Confirm live values, updated heading/title/breadcrumb, and zero sample data notice
+  // Confirm live values and the inline Quick access toggle.
   await expect(page).toHaveTitle('Dashboard | University LMS')
-  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible()
-  await expect(page.getByRole('navigation', { name: 'Breadcrumb', exact: true })).toContainText('Dashboard')
+  const heading = page.locator('.admin-heading-main')
+  await expect(heading.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible()
+  await expect(heading.getByRole('button', { name: 'Hide quick access', exact: true })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb', exact: true })).toHaveCount(0)
   await expect(page.locator('.admin-preview-notice')).toHaveCount(0)
   await expect(page.getByText('Sample data', { exact: true })).toHaveCount(0)
 
@@ -70,6 +72,7 @@ test('live API: Admin Dashboard, removed Class UI, search/filter, details dialog
   await expect(page.locator('.admin-metric').filter({ hasText: 'Enrollments' }).locator('strong')).toHaveText(
     String(payload.summary.enrollments.total),
   )
+  await expect(page.getByRole('region', { name: 'Workspace summary', exact: true }).locator('svg, img')).toHaveCount(0)
 
   await expect(courseRow(page, 'DBI202')).toContainText('Database Systems')
   await expect(courseRow(page, 'DBI202')).toContainText('Test Instructor')
@@ -77,7 +80,7 @@ test('live API: Admin Dashboard, removed Class UI, search/filter, details dialog
   await expect(courseRow(page, 'SE104')).toContainText('Not assigned')
   await expect(courseRow(page, 'NET301')).toContainText('Inactive')
 
-  const quickAccess = page.getByRole('complementary', { name: 'Quick access', exact: true })
+  const quickAccess = page.getByRole('navigation', { name: 'Quick access', exact: true })
   await expect(quickAccess.getByRole('link', { name: 'User management' })).toBeVisible()
   await expect(quickAccess.getByRole('link', { name: 'Courses' })).toBeVisible()
   await expect(quickAccess.getByRole('link', { name: 'Enrollment & assignment' })).toBeVisible()
@@ -85,14 +88,41 @@ test('live API: Admin Dashboard, removed Class UI, search/filter, details dialog
   await expect(quickAccess.getByRole('link', { name: 'Statistics & reports' })).toBeVisible()
   await expect(quickAccess.getByRole('link', { name: 'Classes' })).toHaveCount(0)
 
-  // Accessibility & overflow checks at desktop 1440px and compact desktop 1024px
-  await page.evaluate(() => document.fonts.ready)
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  const quickAccessPanel = page.getByRole('complementary', { name: 'Quick access panel', exact: true })
+  const attentionPanel = page.getByRole('region', { name: /^Needs attention/ })
+  const snapshotPanel = page.getByRole('region', { name: 'Academic snapshot', exact: true })
+  const overviewPanel = page.getByRole('region', { name: 'Course overview', exact: true })
 
-  await page.setViewportSize({ width: 1024, height: 900 })
+  // The three sidebar cards share both edges and have equal gaps.
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [1440, 1024]) {
+    await page.setViewportSize({ width, height: 900 })
+    const menu = await quickAccessPanel.boundingBox()
+    const attention = await attentionPanel.boundingBox()
+    const snapshot = await snapshotPanel.boundingBox()
+    const overview = await overviewPanel.boundingBox()
+    expect([attention.x, attention.width]).toEqual([menu.x, menu.width])
+    expect([snapshot.x, snapshot.width]).toEqual([menu.x, menu.width])
+    const gapAfterMenu = attention.y - menu.y - menu.height
+    expect(gapAfterMenu).toBeGreaterThan(0)
+    expect(snapshot.y - attention.y - attention.height).toBe(gapAfterMenu)
+    expect(overview.x).toBeGreaterThan(menu.x + menu.width)
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.reload()
+  const showQuickAccess = page.getByRole('button', { name: 'Show quick access', exact: true })
+  await expect(quickAccess).toBeHidden()
+  await showQuickAccess.click()
+  await expect(quickAccess).toBeInViewport({ ratio: 1 })
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await page.getByRole('button', { name: 'Hide quick access', exact: true }).click()
+  await expect(showQuickAccess).toBeFocused()
+  await expect(attentionPanel).toBeVisible()
+  await expect(snapshotPanel).toBeVisible()
   await page.setViewportSize({ width: 1440, height: 900 })
 
   // Course search & status filter
@@ -133,7 +163,7 @@ test('live API: Admin Dashboard, removed Class UI, search/filter, details dialog
   await expect(page.getByLabel('Select course')).toContainText('DBI202 — Database Systems')
 
   // Return to Dashboard, test Refresh and 500 error recovery
-  await sidebarNav.getByRole('link', { name: 'Dashboard', exact: true }).click()
+  await dashboardLink.click()
   await expect(page).toHaveURL(/\/admin$/)
   await page.getByRole('button', { name: 'Refresh', exact: true }).click()
   await expect(page.locator('.admin-feedback')).toContainText('Dashboard updated.')
@@ -171,6 +201,8 @@ test('live API: Admin Dashboard, removed Class UI, search/filter, details dialog
   )
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Unable to load dashboard', exact: true })).toBeVisible()
+  await expect(quickAccess.getByRole('link')).toHaveCount(5)
+  await expect(quickAccess.getByRole('link', { name: 'User management', exact: true })).toBeVisible()
   await page.unroute('**/api/admin/dashboard')
   await page.getByRole('button', { name: 'Try again', exact: true }).click()
   await expect(courseRow(page, 'DBI202')).toBeVisible()

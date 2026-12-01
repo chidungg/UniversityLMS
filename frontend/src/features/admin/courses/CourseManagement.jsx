@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../../app/AuthContext'
+import { AdminWorkspaceLayout } from '../../../components/layout/AdminShell'
 import Dialog from '../../../components/ui/Dialog'
 import Icon from '../../../components/ui/Icon'
 import CourseFormDialog from './CourseFormDialog'
@@ -48,9 +49,6 @@ function CourseDetails({ course, authenticated, preview, onClose }) {
     <Dialog onDismiss={onClose} aria-labelledby="course-details-title">
       <header className="dialog-header">
         <h2 id="course-details-title">{detail.code}</h2>
-        <button type="button" className="dialog-close" aria-label="Close course details" onClick={onClose}>
-          <Icon name="close" />
-        </button>
       </header>
       <div className="dialog-body user-form course-details">
         {loading ? (
@@ -196,13 +194,11 @@ export default function CourseManagement() {
   const hasFilters = query !== '' || status !== 'All statuses'
 
   return (
-    <div className="user-page course-page">
-      <div className="admin-page-heading">
-        <div className="lms-page-title-row">
-          <h1>Courses</h1>
-          <span className="admin-count">{loading || error ? '—' : courses.length}</span>
-        </div>
-        <div className="admin-heading-actions">
+    <AdminWorkspaceLayout
+      contentClassName="user-page course-page"
+      titleDetail={<span className="admin-count">{loading || error ? '—' : courses.length}</span>}
+      actions={(
+        <>
           <button type="button" className="admin-button" onClick={refresh} disabled={loading}>
             <Icon name="refresh" size={15} className={loading ? 'admin-spinning' : ''} />
             {loading ? 'Loading…' : 'Refresh'}
@@ -217,9 +213,9 @@ export default function CourseManagement() {
             <span className="user-plus" aria-hidden="true">+</span>
             Add course
           </button>
-        </div>
-      </div>
-
+        </>
+      )}
+    >
       {preview && (
         <div className="user-preview-notice">
           <span className="admin-sample-label">Sample data</span>
@@ -240,7 +236,7 @@ export default function CourseManagement() {
       </div>
 
       <section className="admin-panel user-directory" aria-label="Course catalog">
-        <div className="user-filters course-filters" style={{ paddingTop: '14px' }}>
+        <div className="user-filters course-filters">
           <div className="user-field">
             <label htmlFor="course-search">Search courses</label>
             <div className="user-search-control">
@@ -250,7 +246,7 @@ export default function CourseManagement() {
                 id="course-search"
                 type="search"
                 value={query}
-                placeholder="Search by code, name or description…"
+                placeholder="Code, name or description"
                 onChange={(event) => filter(setQuery, event.target.value)}
               />
             </div>
@@ -268,18 +264,18 @@ export default function CourseManagement() {
           </button>
         </div>
 
-        <div className="user-results-summary" role="status" aria-atomic="true">
+        <div className="sr-only" role="status" aria-atomic="true">
           {loading
             ? 'Loading courses…'
             : error
-              ? 'Catalog unavailable'
+              ? ''
               : `${filtered.length} ${filtered.length === 1 ? 'course' : 'courses'}${hasFilters ? ' matching filters' : ''}`}
         </div>
 
         {error ? (
           <div className="user-empty" role="alert">
             <Icon name="alert" size={26} />
-            <h3>Unable to load courses</h3>
+            <h2>Unable to load courses</h2>
             <p>{error}</p>
             <button type="button" className="admin-button" onClick={refresh}>Try again</button>
           </div>
@@ -290,7 +286,7 @@ export default function CourseManagement() {
         ) : (
           <>
             {rows.length ? (
-              <div className="admin-table-scroll">
+              <div className="admin-table-scroll" role="region" aria-label="Course catalog table" tabIndex={0}>
                 <table className="admin-table user-table course-table">
                   <caption className="sr-only">
                     {preview ? 'University course catalog, sample data' : 'University course catalog'}
@@ -387,8 +383,7 @@ export default function CourseManagement() {
             ) : (
               <div className="user-empty">
                 <span className="user-empty-icon"><Icon name={hasFilters ? 'search' : 'book'} size={24} /></span>
-                <h3>{hasFilters ? 'No courses found' : 'No courses yet'}</h3>
-                <p>{hasFilters ? 'Try another course code or name, or clear filters.' : 'Add your first course to the catalog.'}</p>
+                <h2>{hasFilters ? 'No courses found' : 'No courses yet'}</h2>
                 <button type="button" className="admin-button" onClick={hasFilters ? clear : () => setDialog({ type: 'form' })}>
                   {hasFilters ? 'Clear all filters' : 'Add your first course'}
                 </button>
@@ -456,6 +451,6 @@ export default function CourseManagement() {
           onSaved={saved}
         />
       )}
-    </div>
+    </AdminWorkspaceLayout>
   )
 }

@@ -3,12 +3,6 @@ import Dialog from '../../../components/ui/Dialog'
 import Icon from '../../../components/ui/Icon'
 import { createUser, getUserById, updateUser, USER_ROLES, userErrorMessage, userLimits, validateUser } from './userPreview'
 
-const roleDescriptions = {
-  Student: 'Access enrolled classes, learning materials and assessments.',
-  Instructor: 'Manage teaching activities for assigned classes.',
-  Administrator: 'Manage accounts, courses, classes and enrollment.',
-}
-
 function buildBaseline(record) {
   return {
     name: record?.name || '',
@@ -137,24 +131,13 @@ export default function UserFormDialog({ user, users, authenticated = false, pre
     onDismiss={close}
     initialFocusRef={isEdit ? closeButtonRef : firstField}
     aria-labelledby="user-form-title"
-    aria-describedby="user-form-description"
   >
     <header className="dialog-header">
-      <div>
-        <p className="dialog-eyebrow">ACCOUNT MANAGEMENT</p>
-        <h2 id="user-form-title">{isEdit ? 'Edit user' : 'Add user'}</h2>
-      </div>
-      <button type="button" className="dialog-close" aria-label="Close user form" onClick={close}>
-        <Icon name="close" />
-      </button>
+      <h2 id="user-form-title">{isEdit ? 'Edit user' : 'Add user'}</h2>
     </header>
 
     <form noValidate onSubmit={submit} aria-busy={busy || loadingRecord}>
       <div className="dialog-body user-form">
-        <p id="user-form-description">
-          {isEdit ? 'Update account details and the assigned role.' : 'Add an account to your university workspace.'} All required fields must be valid before saving.
-        </p>
-
         {loadingRecord ? (
           <div className="user-dialog-loading" role="status" aria-live="polite">
             <Icon name="refresh" size={18} className="admin-spinning" />
@@ -196,7 +179,6 @@ export default function UserFormDialog({ user, users, authenticated = false, pre
                 maxLength={userLimits.name}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'user-name-error' : undefined}
-                placeholder="e.g. Alex Nguyen"
               />
               {errors.name && <p id="user-name-error" className="user-field-error">{errors.name}</p>}
             </div>
@@ -217,7 +199,6 @@ export default function UserFormDialog({ user, users, authenticated = false, pre
                 maxLength={userLimits.email}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'user-email-error' : undefined}
-                placeholder="name@example.edu"
               />
               {errors.email && <p id="user-email-error" className="user-field-error">{errors.email}</p>}
             </div>
@@ -231,13 +212,11 @@ export default function UserFormDialog({ user, users, authenticated = false, pre
                 disabled={busy || isSelf}
                 required
                 aria-invalid={Boolean(errors.role)}
-                aria-describedby={`user-role-help${errors.role ? ' user-role-error' : ''}`}
+                aria-describedby={[isSelf && 'user-role-help', errors.role && 'user-role-error'].filter(Boolean).join(' ') || undefined}
               >
                 {USER_ROLES.map((role) => <option key={role}>{role}</option>)}
               </select>
-              <p id="user-role-help" className="user-field-help">
-                {isSelf ? 'Your own Administrator role cannot be changed here.' : roleDescriptions[values.role]}
-              </p>
+              {isSelf && <p id="user-role-help" className="user-field-help">Your own Administrator role cannot be changed here.</p>}
               {errors.role && <p id="user-role-error" className="user-field-error">{errors.role}</p>}
             </div>
 
@@ -259,7 +238,6 @@ export default function UserFormDialog({ user, users, authenticated = false, pre
                         maxLength={userLimits.maxPasswordBytes}
                         aria-invalid={Boolean(errors.password)}
                         aria-describedby={`user-password-help${errors.password ? ' user-password-error' : ''}`}
-                        placeholder="At least 8 characters"
                       />
                       <button
                         type="button"
@@ -273,7 +251,7 @@ export default function UserFormDialog({ user, users, authenticated = false, pre
                       </button>
                     </div>
                     <p id="user-password-help" className="user-field-help">
-                      {userLimits.minPassword}–{userLimits.maxPasswordBytes} characters.
+                      At least {userLimits.minPassword} characters.
                     </p>
                     {errors.password && <p id="user-password-error" className="user-field-error">{errors.password}</p>}
                   </div>
@@ -293,7 +271,6 @@ export default function UserFormDialog({ user, users, authenticated = false, pre
                         maxLength={userLimits.maxPasswordBytes}
                         aria-invalid={Boolean(errors.confirmPassword)}
                         aria-describedby={errors.confirmPassword ? 'user-confirm-error' : undefined}
-                        placeholder="Re-enter password"
                       />
                       <button
                         type="button"
@@ -325,19 +302,11 @@ export default function UserFormDialog({ user, users, authenticated = false, pre
               </>
             )}
 
-            {isEdit && values.role !== baseline.role && (
-              <div className="user-info">
-                <Icon name="shield" size={18} />
-                <p>Changing from {baseline.role} to {values.role} updates access permissions on next verification.</p>
-              </div>
-            )}
-
             {message && <p className="user-error-summary" role="alert">{message}</p>}
 
             {discarding && (
               <div className="user-discard" role="alert">
                 <strong>Discard your changes?</strong>
-                <p>Your unsaved details will be lost.</p>
                 <div>
                   <button id="user-keep-editing" className="admin-button" type="button" onClick={() => { setDiscarding(false); firstField.current?.focus() }}>
                     Keep editing

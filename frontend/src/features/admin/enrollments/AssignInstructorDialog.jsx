@@ -118,25 +118,16 @@ export default function AssignInstructorDialog({ selectedItem, currentInstructor
   }
 
   return (
-    <Dialog initialFocusRef={searchRef} onDismiss={close} aria-labelledby="assign-instructor-title" aria-describedby="assign-instructor-description">
+    <Dialog initialFocusRef={searchRef} onDismiss={close} aria-labelledby="assign-instructor-title" aria-describedby="assign-instructor-course">
       <header className="dialog-header">
-        <div>
-          <p className="dialog-eyebrow">INSTRUCTOR ASSIGNMENT</p>
-          <h2 id="assign-instructor-title">{isChange ? 'Change instructor' : 'Assign instructor'}</h2>
-        </div>
-        <button type="button" className="dialog-close" aria-label="Close instructor assignment dialog" onClick={close}>
-          <Icon name="close" />
-        </button>
+        <h2 id="assign-instructor-title">{isChange ? 'Change instructor' : 'Assign instructor'}</h2>
       </header>
       <form noValidate onSubmit={submit} aria-busy={busy || loadingCandidates}>
         <div className="dialog-body user-form">
-          <div className="user-confirm-identity">
+          <div id="assign-instructor-course" className="user-confirm-identity">
             <strong>{selectedItem.code}</strong>
             <span>{selectedItem.name}{currentInstructor ? ` · Current: ${currentInstructor.name}` : ''}</span>
           </div>
-          <p id="assign-instructor-description">
-            Choose an active instructor to lead this {unitSingular}. Only accounts with the Instructor role can be assigned.
-          </p>
           {fieldError && (
             <div className="user-error-summary" ref={summaryRef} tabIndex={-1} role="alert">
               <strong>Please review your selection:</strong>
@@ -160,27 +151,21 @@ export default function AssignInstructorDialog({ selectedItem, currentInstructor
                 autoComplete="off"
                 value={search}
                 disabled={busy}
-                placeholder="Search by instructor name or email…"
+                placeholder="Name or email"
                 aria-invalid={Boolean(fieldError)}
-                aria-describedby={fieldError ? 'assign-instructor-error' : 'assign-instructor-help'}
+                aria-describedby={fieldError ? 'assign-instructor-error' : undefined}
                 onChange={(event) => { setSearch(event.target.value); setFieldError(''); setMessage('') }}
               />
             </div>
-            <p id="assign-instructor-help" className="user-field-help">
-              Search by full name or email. Non-instructor or inactive accounts cannot be assigned.
-            </p>
             {fieldError && <p id="assign-instructor-error" className="user-field-error">{fieldError}</p>}
           </div>
 
           <fieldset className="enroll-picker-fieldset" disabled={busy}>
             <legend className="sr-only">Matching accounts for instructor assignment</legend>
-            <div className="enroll-picker-meta" role="status" aria-atomic="true">
-              <span>
-                {loadingCandidates
-                  ? 'Searching available instructors…'
-                  : candidates.length
-                    ? `${eligibleCount} eligible ${eligibleCount === 1 ? 'instructor' : 'instructors'} available`
-                    : 'No matching users'}
+            <div className="enroll-picker-meta">
+              <span role="status" aria-atomic="true">
+                {!loadingCandidates && !loadError && candidates.length > 0 &&
+                  `${eligibleCount} eligible ${eligibleCount === 1 ? 'instructor' : 'instructors'}`}
               </span>
               {trimmed && (
                 <button type="button" className="admin-row-link" onClick={() => { setSearch(''); setFieldError(''); searchRef.current?.focus() }}>
@@ -232,13 +217,11 @@ export default function AssignInstructorDialog({ selectedItem, currentInstructor
                               </span>
                             </div>
                             <span className="enroll-option-email">{user.email}</span>
-                            <span className="enroll-option-reason is-warning">
-                              {!isTargetRole
-                                ? 'Invalid assignment — only accounts with the Instructor role can be assigned.'
-                                : !isActive
-                                  ? 'Invalid assignment — activate this instructor in User management first.'
-                                  : `Already assigned to ${selectedItem.code}.`}
-                            </span>
+                            {(!isTargetRole || !isActive) && (
+                              <span className="enroll-option-reason is-warning">
+                                {!isTargetRole ? 'Requires the Instructor role.' : 'Activate in User management.'}
+                              </span>
+                            )}
                           </div>
                         </div>
                       )}
@@ -247,31 +230,19 @@ export default function AssignInstructorDialog({ selectedItem, currentInstructor
                 </ul>
                 {candidates.length > MAX_VISIBLE_OPTIONS && (
                   <p className="enroll-picker-overflow">
-                    Showing the first {MAX_VISIBLE_OPTIONS} of {candidates.length} matching accounts. Refine your search to find a specific instructor.
+                    Showing {MAX_VISIBLE_OPTIONS} of {candidates.length} matches.
                   </p>
                 )}
               </>
             ) : (
-              <div className="enroll-picker-empty">
+              <div className="enroll-picker-empty" role="status">
                 <Icon name="search" size={24} />
-                <strong>No user found</strong>
-                <p>
-                  {trimmed
-                    ? `No account matches “${search.trim()}”. Check the name or email, or add an instructor in User management.`
-                    : 'No instructor accounts are available in this workspace yet.'}
-                </p>
+                <strong>{trimmed ? 'No user found' : 'No instructor accounts'}</strong>
               </div>
             )}
           </fieldset>
 
-          <div className="user-info">
-            <Icon name="instructor" size={20} />
-            <p>
-              {preview
-                ? 'Changes are saved in this browser tab only. No live teaching assignments are modified.'
-                : 'Instructor assignment takes effect immediately for this course.'}
-            </p>
-          </div>
+          {preview && <p className="user-field-help">Sample data in this tab only.</p>}
           {message && <p className="user-error-summary" role="alert">{message}</p>}
           <span className="sr-only" role="status">{busy ? 'Saving instructor assignment.' : ''}</span>
         </div>

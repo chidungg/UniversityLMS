@@ -24,7 +24,7 @@ test('live API: system statistics, filtering criteria, empty data state, failure
   await signIn(page)
   await expect(page).toHaveURL(/\/admin\/users$/)
 
-  await page.getByRole('navigation', { name: 'Administration', exact: true })
+  await page.getByRole('navigation', { name: 'Quick access', exact: true })
     .getByRole('link', { name: 'Statistics & reports', exact: true })
     .click()
   await expect(page).toHaveURL(/\/admin\/statistics$/)
@@ -96,7 +96,7 @@ test('live API: system statistics, filtering criteria, empty data state, failure
   await page.getByLabel('Course', { exact: true }).selectOption('all')
   await page.getByLabel('Course status', { exact: true }).selectOption('Inactive')
   await page.getByLabel('Statistical focus', { exact: true }).selectOption('enrollments')
-  await expect(page.getByRole('heading', { name: 'No statistical data is currently available' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'No enrollments match these filters', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Enrollment by course' })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Assessment scores by course' })).toHaveCount(0)
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])

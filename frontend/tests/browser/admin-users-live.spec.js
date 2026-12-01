@@ -89,7 +89,7 @@ test('live API: user directory, add, update, guardrails, activate/deactivate and
   await expect(editDialog.getByLabel('Full name', { exact: true })).toHaveValue('New Learner')
   await editDialog.getByLabel('Full name', { exact: true }).fill('Updated Learner')
   await editDialog.getByLabel('Role', { exact: true }).selectOption('Instructor')
-  await expect(editDialog).toContainText('Changing from Student to Instructor')
+  await expect(editDialog.getByLabel('Role', { exact: true })).toHaveValue('Instructor')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   await editDialog.getByRole('button', { name: 'Save changes', exact: true }).click()
   await expect(editDialog).toHaveCount(0)
@@ -110,7 +110,7 @@ test('live API: user directory, add, update, guardrails, activate/deactivate and
   const instructorContext = await browser.newContext()
   const instructorPage = await instructorContext.newPage()
   await signIn(instructorPage, 'instructor@browser.test')
-  await expect(instructorPage).toHaveURL(/\/instructor\/classes$/)
+  await expect(instructorPage).toHaveURL(/\/instructor\/dashboard$/)
 
   const instructorRow = page.locator('tbody tr').filter({ hasText: 'instructor@browser.test' })
   await instructorRow.getByRole('button', { name: 'Deactivate Test Instructor', exact: true }).click()
@@ -122,7 +122,7 @@ test('live API: user directory, add, update, guardrails, activate/deactivate and
   await expect(instructorRow).toContainText('Inactive')
 
   // Target user's active session is revoked immediately and disabled login is rejected
-  await instructorPage.goto('http://127.0.0.1:4173/instructor/classes')
+  await instructorPage.goto('http://127.0.0.1:4173/instructor/dashboard')
   await expect(instructorPage).toHaveURL(/\/login$/)
   await signIn(instructorPage, 'instructor@browser.test')
   await expect(instructorPage.getByRole('alert')).toContainText('disabled')
@@ -135,6 +135,6 @@ test('live API: user directory, add, update, guardrails, activate/deactivate and
   await expect(instructorRow).toContainText('Active')
 
   await signIn(instructorPage, 'instructor@browser.test')
-  await expect(instructorPage).toHaveURL(/\/instructor\/classes$/)
+  await expect(instructorPage).toHaveURL(/\/instructor\/dashboard$/)
   await instructorContext.close()
 })

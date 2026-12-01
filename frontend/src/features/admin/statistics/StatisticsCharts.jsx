@@ -13,17 +13,11 @@ function EnrollmentComparisonChart({ rows, totalEnrollments }) {
     <section className="admin-panel stat-chart-panel" aria-labelledby="stat-enrollment-chart-title">
       <div className="stat-chart-header">
         <h3 id="stat-enrollment-chart-title">Enrollment by course</h3>
-        <div className="stat-legend" aria-label="Chart legend">
-          <span className="stat-legend-item">
-            <span className="stat-swatch is-enrollment" aria-hidden="true" />
-            Enrolled students
-          </span>
-        </div>
       </div>
 
       {maxEnrollments === 0 ? (
         <div className="stat-chart-empty" role="status">
-          <p>No enrollments recorded for the selected criteria.</p>
+          <p>No enrollments to compare.</p>
         </div>
       ) : (
         <>
@@ -56,7 +50,7 @@ function EnrollmentComparisonChart({ rows, totalEnrollments }) {
           </ul>
           {rows.length > MAX_CHART_COURSES && (
             <p className="stat-chart-footnote">
-              Showing top {MAX_CHART_COURSES} of {rows.length} matching courses. See the table above for the complete list.
+              Top {MAX_CHART_COURSES} of {rows.length} matching courses.
             </p>
           )}
         </>
@@ -131,7 +125,7 @@ function AssessmentComparisonChart({ rows, activityType }) {
 
       {scoredCourses.length === 0 ? (
         <div className="stat-chart-empty" role="status">
-          <p>No graded assignment submissions or completed quiz attempts yet for the selected criteria.</p>
+          <p>No scores to compare.</p>
         </div>
       ) : (
         <>
@@ -193,7 +187,7 @@ function AssessmentComparisonChart({ rows, activityType }) {
           </ul>
           {rows.length > MAX_CHART_COURSES && (
             <p className="stat-chart-footnote">
-              Showing up to {MAX_CHART_COURSES} courses with recorded scores.
+              Up to {MAX_CHART_COURSES} courses with scores.
             </p>
           )}
         </>

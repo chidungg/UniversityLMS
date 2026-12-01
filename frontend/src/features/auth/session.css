@@ -122,17 +122,6 @@
   border-color: #111111;
 }
 
-.session-page .session-primary {
-  background: var(--accent-soft);
-  color: #000000;
-  border: 1.5px solid var(--accent-strong);
-  font-weight: 600;
-}
-
-.session-page .session-primary:hover:not(:disabled) {
-  background: var(--accent-soft-hover);
-}
-
 .session-page button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -220,6 +209,16 @@
 .portal-password-dialog .dialog-actions .lms-button--md {
   min-height: 38px;
   font-size: 13px;
+}
+
+.portal-password-dialog .lms-button--primary {
+  border: 1px solid var(--color-input-border);
+  color: var(--color-text-strong);
+}
+
+.portal-password-dialog .lms-button--primary:hover:not(:disabled) {
+  border-color: var(--student-muted);
+  color: var(--color-text-strong);
 }
 
 .portal-password-dialog .dialog-body > p { margin: 0 0 14px; }

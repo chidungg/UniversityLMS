@@ -18,7 +18,7 @@ export const STATUS_OPTIONS = [
 ]
 
 export const ACTIVITY_OPTIONS = [
-  { value: 'all', label: 'All academic activity' },
+  { value: 'all', label: 'All activity' },
   { value: 'enrollments', label: 'Enrollments' },
   { value: 'assignments', label: 'Assignment submissions' },
   { value: 'quizzes', label: 'Quiz attempts' },

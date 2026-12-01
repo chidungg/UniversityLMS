@@ -59,6 +59,18 @@
   background: var(--student-surface-soft);
 }
 
+.course-outline-sidebar {
+  grid-area: outline;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.course-outline-sidebar > .course-outline-panel:not([hidden]) {
+  grid-area: auto;
+  position: static;
+}
+
 .course-outline-heading {
   padding: 14px 16px;
   border-bottom: 1px solid var(--color-border);

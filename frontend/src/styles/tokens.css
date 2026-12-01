@@ -137,26 +137,10 @@
   --color-page: #F6F8FC;
 }
 
-/* Admin Portal — Modern Academic Indigo */
-.lms-workspace.lms-portal-admin {
-  --accent-strong: #4F46E5;
-  --accent-soft: #E0E7FF;
-  --accent-soft-hover: #C7D2FE;
-  --accent-border: #A5B4FC;
-  --sidebar-bg: #EEF0FA;
-  --sidebar-border: #CDD3EC;
-  --sidebar-hover: #E2E6F7;
-  --table-head-bg: #F1F3FB;
-  --color-page: #F6F7FC;
-  --color-surface-soft: #F4F5FB;
-  --color-surface-hover: #ECEEF9;
-  --color-border: #D4D8EA;
-  --color-border-subtle: #E5E8F4;
-}
-
-/* Academic palette shared by the Student, Instructor, and sign-in screens. */
+/* Academic palette shared by the portals and sign-in screens. */
 .lms-workspace.student-workspace,
 .lms-workspace.instructor-workspace,
+.lms-workspace.admin-workspace,
 .lms-workspace.auth-page {
   --student-navy: #123e60;
   --student-blue: #165584;

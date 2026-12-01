@@ -59,7 +59,19 @@ test('real API: cookie session, RBAC, recovery, Admin reset, mandatory password 
   await admin.getByRole('button', { name: 'Sign in', exact: true }).click()
   await expect(admin).toHaveURL(/\/admin\/users$/)
 
-  await admin.goto('http://127.0.0.1:4173/admin/password-resets')
+  await admin.getByRole('navigation', { name: 'Administration', exact: true }).getByRole('link', { name: 'Dashboard', exact: true }).click()
+  const attention = admin.getByRole('region', { name: /^Needs attention/ })
+  const pendingLabel = attention.getByText('1 pending reset', { exact: true })
+  await expect(pendingLabel).toBeVisible()
+  await admin.evaluate(() => document.fonts.ready)
+  expect(await pendingLabel.evaluate((element) => {
+    const range = document.createRange()
+    range.selectNodeContents(element)
+    return range.getClientRects().length
+  })).toBe(1)
+  await expect(attention.getByText('student@browser.test')).toHaveCount(0)
+  await attention.getByRole('link', { name: 'Review pending password resets', exact: true }).click()
+  await expect(admin).toHaveURL(/\/admin\/password-resets$/)
   await expect(admin.getByRole('table')).toBeVisible()
   expect((await new AxeBuilder({ page: admin }).analyze()).violations).toEqual([])
   await admin.locator('tbody tr').filter({ hasText: 'student@browser.test' }).getByRole('button', { name: /^Reset password for / }).click()
@@ -73,7 +85,24 @@ test('real API: cookie session, RBAC, recovery, Admin reset, mandatory password 
   await expect(admin.locator('.user-feedback')).toContainText('Password reset completed')
   await admin.screenshot({ path: 'test-results/a01-admin-recovery.png', fullPage: true })
 
+  const adminAccount = admin.getByLabel(/Account options for/)
+  const adminPasswordDialog = admin.getByRole('dialog', { name: 'Change password' })
+  await adminAccount.click()
+  await admin.getByRole('button', { name: 'Change password', exact: true }).click()
+  await expect(adminPasswordDialog.getByLabel('Current password', { exact: true })).toBeFocused()
+  await expect(adminPasswordDialog.getByRole('button', { name: 'Save new password' })).toHaveCSS('height', '38px')
+  await expect(admin).toHaveURL(/\/admin\/password-resets$/)
+  await admin.keyboard.press('Escape')
+  await expect(adminPasswordDialog).toHaveCount(0)
+  await expect(adminAccount).toBeFocused()
+
+  await admin.goto('http://127.0.0.1:4173/change-password')
+  await expect(adminPasswordDialog.getByRole('button', { name: 'Log out', exact: true })).toBeVisible()
+  await adminPasswordDialog.getByRole('button', { name: 'Close change password' }).click()
+  await expect(admin).toHaveURL(/\/admin\/users$/)
+
   // Admin logout revokes session & blocks back navigation
+  await adminAccount.click()
   await admin.getByRole('button', { name: 'Log out', exact: true }).click()
   await expect(admin).toHaveURL(/\/login$/)
   await admin.goBack()
@@ -88,6 +117,12 @@ test('real API: cookie session, RBAC, recovery, Admin reset, mandatory password 
   await expect(page).toHaveURL(/\/change-password$/)
   await page.goto('/student/courses')
   await expect(page).toHaveURL(/\/change-password$/)
+
+  const requiredPasswordDialog = page.getByRole('dialog', { name: 'Change password' })
+  await expect(requiredPasswordDialog).toBeVisible()
+  await expect(requiredPasswordDialog.getByRole('button', { name: 'Close change password' })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(requiredPasswordDialog).toBeVisible()
 
   await page.getByLabel('Current password', { exact: true }).fill('Temporary-browser-2026')
   await page.getByLabel('New password', { exact: true }).fill('Private-browser-2026')

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import Dialog from '../../../components/ui/Dialog'
-import Icon from '../../../components/ui/Icon'
 import { changeCourseStatus, courseErrorMessage } from './coursePreview'
 
 export default function CourseActionDialog({ course, action, authenticated = false, preview = false, onClose, onSaved }) {
@@ -50,13 +49,7 @@ export default function CourseActionDialog({ course, action, authenticated = fal
       aria-describedby="course-action-description"
     >
       <header className="dialog-header">
-        <div>
-          <p className="dialog-eyebrow">COURSE MANAGEMENT</p>
-          <h2 id="course-action-title">{label} course?</h2>
-        </div>
-        <button className="dialog-close" aria-label="Close course confirmation" onClick={close}>
-          <Icon name="close" />
-        </button>
+        <h2 id="course-action-title">{label} course?</h2>
       </header>
 
       <div className="dialog-body user-form">
@@ -66,17 +59,11 @@ export default function CourseActionDialog({ course, action, authenticated = fal
         </div>
         <p id="course-action-description">
           {preview
-            ? deactivate
-              ? 'Mark this course as Inactive. The course, its classes and enrollment records will be kept. Existing class statuses will not change.'
-              : 'Mark this course as Active in the catalog. Existing class statuses will not change.'
+            ? 'Sample data in this tab only.'
             : deactivate
-              ? 'Mark this course as Inactive. Historical enrollments, materials and assessments will be kept, and the course will be hidden from active student course views until reactivated.'
-              : 'Mark this course as Active in the catalog. Enrolled students and instructors will see this course in active listings again.'}
+              ? 'The course will be hidden from students’ active course lists until reactivated.'
+              : 'Enrolled students and instructors will see this course in their active course lists.'}
         </p>
-        <div className="user-info">
-          <Icon name={preview ? 'alert' : 'shield'} size={20} />
-          <p>{preview ? 'This updates sample data in this browser tab only.' : 'Course status changes take effect immediately.'}</p>
-        </div>
         {message && <p className="user-error-summary" role="alert">{message}</p>}
         <span className="sr-only" role="status">{busy ? 'Updating the course catalog.' : ''}</span>
       </div>

@@ -1,4 +1,3 @@
-/* Enrollment & Instructor Assignment — Compact Side-by-Side Top Layout */
 .enroll-page .admin-status {
   display: inline-flex;
   align-items: center;
@@ -10,7 +9,7 @@
 .enroll-workspace {
   display: grid;
   gap: 16px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 /* Top 2-column control strip: Course selector (left) + Assigned Instructor (right) */
@@ -23,7 +22,7 @@
 
 .enroll-context-panel,
 .enroll-instructor-panel {
-  padding: 16px 18px;
+  padding: 16px var(--admin-panel-padding);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -59,7 +58,7 @@
 
 .enroll-meta-item dt {
   font-size: 12px;
-  color: #111111;
+  color: var(--color-text);
   font-weight: 500;
 }
 
@@ -67,7 +66,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #000000;
+  color: var(--color-text-strong);
   font-variant-numeric: tabular-nums;
 }
 
@@ -77,11 +76,11 @@
   gap: 12px;
   flex-wrap: wrap;
   padding: 11px 14px;
-  border: 1px solid #FCD34D;
-  border-left: 3px solid #D97706;
+  border: 1px solid var(--color-warning-border);
+  border-left: 3px solid var(--color-warning-accent);
   border-radius: var(--radius-control);
-  background: #FEF3C7;
-  color: #111111;
+  background: var(--color-warning-bg);
+  color: var(--color-text);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -108,9 +107,9 @@
 }
 
 .enroll-instructor-header h2 {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
-  color: #000000;
+  color: var(--color-text-strong);
 }
 
 .enroll-instructor-card {
@@ -153,7 +152,7 @@
 
 .enroll-instructor-details span {
   font-size: 12px;
-  color: #111111;
+  color: var(--color-text-muted);
   overflow-wrap: anywhere;
 }
 
@@ -163,10 +162,10 @@
   gap: 6px;
   margin-top: 4px;
   padding: 2px 7px;
-  background: #FEF3C7;
-  border: 1px solid #FCD34D;
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
   border-radius: 2px;
-  color: #111111;
+  color: var(--color-text);
   font-size: 12px;
   font-weight: 500;
 }
@@ -186,9 +185,9 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-sm);
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  color: #111111;
+  color: var(--color-text);
 }
 
 .enroll-directory {
@@ -213,44 +212,43 @@
 .enroll-student-note {
   display: inline-block;
   font-size: 11px;
-  background: #FEF3C7;
-  border: 1px solid #FCD34D;
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
   padding: 1px 6px;
   border-radius: 2px;
-  color: #111111;
+  color: var(--color-text);
   margin-top: 3px;
   font-weight: 500;
 }
 
 /* Dialog picker list */
 .enroll-picker-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.enroll-picker-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: #111111; margin-bottom: 8px; }
-.enroll-picker-loading { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 88px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface-soft); color: #111111; font-size: 13px; }
+.enroll-picker-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: var(--color-text); margin-bottom: 8px; }
+.enroll-picker-loading { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 88px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface-soft); color: var(--color-text); font-size: 13px; }
 .enroll-picker-list { list-style: none; margin: 0; padding: 4px; max-height: 260px; overflow-y: auto; display: grid; gap: 6px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface-soft); }
-.enroll-option { display: flex; align-items: flex-start; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: #FFFFFF; cursor: pointer; transition: border-color 120ms, background-color 120ms; }
+.enroll-option { display: flex; align-items: flex-start; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); cursor: pointer; transition: border-color 120ms, background-color 120ms; }
 .enroll-option:hover { border-color: var(--accent-strong); background: var(--color-surface-hover); }
 .enroll-option.is-selected { border: 1.5px solid var(--accent-strong); background: var(--accent-soft); }
-.enroll-option.is-selected .user-initials { background: #FFFFFF; }
+.enroll-option.is-selected .user-initials { background: var(--color-surface); }
 .enroll-option.is-unavailable { cursor: default; background: var(--color-surface-soft); opacity: 0.72; }
 .enroll-option.is-unavailable:hover { border-color: var(--color-border); background: var(--color-surface-soft); }
 .enroll-option input[type="radio"] { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--accent-strong); flex-shrink: 0; cursor: pointer; }
 .enroll-option-body { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
 .enroll-option-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.enroll-option-top strong { font-size: 13px; font-weight: 600; color: #000000; overflow-wrap: anywhere; }
-.enroll-option-email { font-size: 12px; color: #111111; overflow-wrap: anywhere; }
-.enroll-option-reason { font-size: 11px; color: #111111; margin-top: 2px; }
+.enroll-option-top strong { font-size: 13px; font-weight: 600; color: var(--color-text-strong); overflow-wrap: anywhere; }
+.enroll-option-email { font-size: 12px; color: var(--color-text); overflow-wrap: anywhere; }
+.enroll-option-reason { font-size: 11px; color: var(--color-text); margin-top: 2px; }
 .enroll-option-reason.is-warning { font-weight: 600; }
-.enroll-tag { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 2px; border: 1px solid var(--color-border); background: #F4F4F5; color: #111111; font-size: 11px; font-weight: 500; white-space: nowrap; }
-.enroll-tag.is-enrolled { border-color: #111111; background: #E4E4E7; color: #000000; }
-.enroll-picker-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 24px 16px; border: 1px dashed #71717A; border-radius: var(--radius-control); background: #FAFAFA; color: #111111; }
-.enroll-picker-empty strong { font-size: 13px; color: #000000; font-weight: 600; }
-.enroll-picker-empty p { font-size: 12px; max-width: 360px; line-height: 1.5; }
-.enroll-picker-overflow { font-size: 11px; color: #111111; margin-top: 6px; }
+.enroll-tag { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 2px; border: 1px solid var(--color-border); background: var(--color-surface-soft); color: var(--color-text); font-size: 11px; font-weight: 500; white-space: nowrap; }
+.enroll-tag.is-enrolled { border-color: var(--color-text); background: var(--color-border-subtle); color: var(--color-text-strong); }
+.enroll-picker-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 24px 16px; border: 1px dashed #71717A; border-radius: var(--radius-control); background: #FAFAFA; color: var(--color-text); }
+.enroll-picker-empty strong { font-size: 13px; color: var(--color-text-strong); font-weight: 600; }
+.enroll-picker-overflow { font-size: 11px; color: var(--color-text); margin-top: 6px; }
 
 .enroll-skeleton-panel { padding: 18px; display: grid; gap: 12px; }
-.enroll-skeleton-bar { height: 38px; border-radius: 4px; background: #E4E4E7; }
+.enroll-skeleton-bar { height: 38px; border-radius: 4px; background: var(--color-border-subtle); }
 
-@media (max-width: 1024px) {
+@container admin-content (max-width: 740px) {
   .enroll-top-grid {
     grid-template-columns: 1fr;
   }
@@ -258,4 +256,9 @@
     grid-template-columns: minmax(170px, 1fr) 150px auto;
     gap: 10px;
   }
+}
+
+@media (max-width: 480px) {
+  .enroll-context-top { grid-template-columns: minmax(0, 1fr); }
+  .enroll-context-top .admin-button { justify-self: start; }
 }

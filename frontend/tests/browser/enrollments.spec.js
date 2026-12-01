@@ -60,7 +60,6 @@ test('enroll student: duplicate, not found, invalid role/status, enroll, persist
   // Already enrolled student feedback
   await dialog.getByLabel('Find user').fill('Minh Nguyen')
   await expect(dialog).toContainText('Already enrolled')
-  await expect(dialog).toContainText('already enrolled in SE104-01')
   await dialog.getByRole('button', { name: 'Enroll student', exact: true }).click()
   await expect(dialog.locator('.user-error-summary')).toBeFocused()
   await expect(dialog.locator('#enroll-student-error')).toContainText('already enrolled in SE104-01')
@@ -73,13 +72,13 @@ test('enroll student: duplicate, not found, invalid role/status, enroll, persist
 
   // Invalid role (Instructor) feedback
   await dialog.getByLabel('Find user').fill('Dr. Lan Nguyen')
-  await expect(dialog).toContainText('Invalid enrollment')
+  await expect(dialog).toContainText('Requires the Student role.')
   await dialog.getByRole('button', { name: 'Enroll student', exact: true }).click()
   await expect(dialog.locator('#enroll-student-error')).toContainText('Only active student accounts')
 
   // Inactive student feedback
   await dialog.getByLabel('Find user').fill('Ha Do')
-  await expect(dialog).toContainText('Inactive account')
+  await expect(dialog.getByText('Inactive', { exact: true })).toBeVisible()
 
   // Eligible active student enrollment
   await dialog.getByLabel('Find user').fill('Khoa Vo')
@@ -139,7 +138,7 @@ test('instructor assignment: invalid assignment, not found, assign, change, unas
 
   // Invalid assignment (Student account)
   await dialog.getByLabel('Find instructor').fill('Minh Nguyen')
-  await expect(dialog).toContainText('Invalid assignment')
+  await expect(dialog).toContainText('Requires the Instructor role.')
   await dialog.getByRole('button', { name: 'Assign instructor', exact: true }).click()
   await expect(dialog.locator('.user-error-summary')).toBeFocused()
   await expect(dialog.locator('#assign-instructor-error')).toContainText('Invalid assignment')
@@ -189,7 +188,7 @@ test('instructor assignment: invalid assignment, not found, assign, change, unas
 
 test('inactive class disables new assignments and enrollments with clear notice', async ({ page }) => {
   await openEnrollments(page, '?classId=NET301-01')
-  await expect(page.locator('.enroll-inactive-notice')).toContainText('NET301-01 is inactive')
+  await expect(page.locator('.enroll-inactive-notice')).toContainText('Activate NET301-01 to assign instructors or enroll students.')
   await expect(page.getByRole('button', { name: 'Enroll student', exact: true })).toBeDisabled()
   await expect(page.getByRole('button', { name: 'Change instructor', exact: true })).toBeDisabled()
   await expect(page.locator('.enroll-instructor-panel')).toContainText('Dr. Huy Tran')

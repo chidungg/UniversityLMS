@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import Dialog from '../../../components/ui/Dialog'
-import Icon from '../../../components/ui/Icon'
 import { enrollmentErrorMessage, unassignInstructor, unenrollStudent } from './enrollmentPreview'
 
 export default function EnrollmentActionDialog({ action, selectedItem, person, personId, authenticated = false, preview = false, onClose, onSaved }) {
@@ -13,6 +12,9 @@ export default function EnrollmentActionDialog({ action, selectedItem, person, p
 
   const isUnenroll = action === 'unenroll'
   const personName = person?.name || (isUnenroll ? 'Unavailable student' : 'Unavailable instructor')
+  const description = preview
+    ? 'Sample data in this tab only.'
+    : isUnenroll ? 'The student will lose access to this course.' : ''
 
   function close() {
     request.current?.abort()
@@ -44,30 +46,21 @@ export default function EnrollmentActionDialog({ action, selectedItem, person, p
   }
 
   return (
-    <Dialog initialFocusRef={cancelRef} onDismiss={close} aria-labelledby="enroll-action-title" aria-describedby="enroll-action-description">
+    <Dialog
+      initialFocusRef={cancelRef}
+      onDismiss={close}
+      aria-labelledby="enroll-action-title"
+      aria-describedby={description ? 'enroll-action-account enroll-action-description' : 'enroll-action-account'}
+    >
       <header className="dialog-header">
-        <div>
-          <p className="dialog-eyebrow">{isUnenroll ? 'ENROLLMENT REMOVAL' : 'INSTRUCTOR ASSIGNMENT'}</p>
-          <h2 id="enroll-action-title">{isUnenroll ? 'Unenroll student?' : 'Unassign instructor?'}</h2>
-        </div>
-        <button type="button" className="dialog-close" aria-label="Close confirmation dialog" onClick={close}>
-          <Icon name="close" />
-        </button>
+        <h2 id="enroll-action-title">{isUnenroll ? 'Unenroll student?' : 'Unassign instructor?'}</h2>
       </header>
       <div className="dialog-body user-form">
-        <div className="user-confirm-identity">
+        <div id="enroll-action-account" className="user-confirm-identity">
           <strong>{personName}</strong>
           <span>{person?.email || personId} · {selectedItem.code} ({selectedItem.name})</span>
         </div>
-        <p id="enroll-action-description">
-          {isUnenroll
-            ? `Remove ${personName} from ${selectedItem.code}. They will no longer appear on this roster or access active ${preview ? 'class' : 'course'} content until enrolled again.`
-            : `Remove ${personName} as the instructor for ${selectedItem.code}. It will stay listed as Not assigned until another instructor is assigned.`}
-        </p>
-        <div className="user-info">
-          <Icon name={preview ? 'alert' : 'shield'} size={20} />
-          <p>{preview ? 'This updates sample data in this browser tab only.' : 'This change takes effect immediately.'}</p>
-        </div>
+        {description && <p id="enroll-action-description">{description}</p>}
         {message && <p className="user-error-summary" role="alert">{message}</p>}
         <span className="sr-only" role="status">{busy ? 'Updating enrollment records.' : ''}</span>
       </div>

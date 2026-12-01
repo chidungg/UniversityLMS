@@ -1,36 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Users,
-  GraduationCap,
-  BookOpen,
-  UserCheck,
-  KeyRound,
   BarChart3,
   ArrowRight,
   AlertCircle,
   RefreshCw,
   Search,
   X,
-  ChevronRight,
 } from 'lucide-react'
-import { adminNavigation } from '../../components/layout/adminNavigation'
+import { AdminWorkspaceLayout } from '../../components/layout/AdminShell'
 import Dialog from '../../components/ui/Dialog'
-import Icon from '../../components/ui/Icon'
 import {
   dashboardErrorMessage,
   fetchAdminDashboard,
   formatDashboardTimestamp,
 } from './dashboardApi'
 import './admin.css'
-
-const quickAccessIcons = {
-  users: Users,
-  book: BookOpen,
-  enroll: UserCheck,
-  lock: KeyRound,
-  chart: BarChart3,
-}
 
 const STATUS_FILTERS = [
   { value: 'all', label: 'All' },
@@ -56,35 +41,24 @@ function DashboardSkeleton() {
     <div className="admin-dashboard-skeleton" role="status" aria-live="polite">
       <span className="sr-only">Loading dashboard…</span>
       <div className="admin-metrics" aria-hidden="true">
-        {[0, 1, 2, 3].map((slot) => (
-          <div className="admin-metric" key={slot}>
-            <span className="admin-metric-icon admin-skeleton-box" />
-            <div className="admin-metric-body">
-              <div className="admin-skeleton-line admin-skeleton-value" />
+        <div className="lms-metric-strip">
+          {[0, 1, 2, 3].map((slot) => (
+            <div className="lms-metric-cell admin-metric" key={slot}>
               <div className="admin-skeleton-line admin-skeleton-label" />
+              <div className="admin-skeleton-line admin-skeleton-value" />
               <div className="admin-skeleton-line admin-skeleton-note" />
             </div>
-          </div>
-        ))}
-      </div>
-      <div className="admin-content-grid" aria-hidden="true">
-        <div className="admin-panel admin-skeleton-panel">
-          <div className="admin-panel-heading">
-            <div className="admin-skeleton-line admin-skeleton-label" />
-          </div>
-          <div className="admin-skeleton-rows">
-            {[0, 1, 2, 3].map((row) => (
-              <div className="admin-skeleton-row" key={row} />
-            ))}
-          </div>
+          ))}
         </div>
-        <div className="admin-side-stack">
-          <div className="admin-panel admin-skeleton-panel">
-            <div className="admin-skeleton-rows">
-              <div className="admin-skeleton-row" />
-              <div className="admin-skeleton-row" />
-            </div>
-          </div>
+      </div>
+      <div className="admin-panel admin-skeleton-panel" aria-hidden="true">
+        <div className="admin-panel-heading">
+          <div className="admin-skeleton-line admin-skeleton-label" />
+        </div>
+        <div className="admin-skeleton-rows">
+          {[0, 1, 2, 3].map((row) => (
+            <div className="admin-skeleton-row" key={row} />
+          ))}
         </div>
       </div>
     </div>
@@ -95,8 +69,8 @@ function CourseTable({ courses, totalCatalogCount, statusFilter, search, onSelec
   const hasFilters = Boolean(search.trim()) || statusFilter !== 'all'
 
   return (
-    <div className="admin-table-scroll">
-      <table className="admin-table">
+    <div className="admin-table-scroll" role="region" aria-label="Course overview table" tabIndex={0}>
+      <table className="admin-table admin-overview-table">
         <caption className="sr-only">Courses, instructors, and enrollment counts</caption>
         <thead>
           <tr>
@@ -155,7 +129,6 @@ function CourseTable({ courses, totalCatalogCount, statusFilter, search, onSelec
           {totalCatalogCount === 0 ? (
             <>
               <strong>No courses yet</strong>
-              <p>Create a course in the catalog to assign instructors and enroll students.</p>
               <Link className="admin-button admin-button-primary" to="/admin/courses">
                 Open Courses
               </Link>
@@ -163,7 +136,6 @@ function CourseTable({ courses, totalCatalogCount, statusFilter, search, onSelec
           ) : (
             <>
               <strong>No courses found</strong>
-              <p>Try another course code, name, instructor, or status filter.</p>
               {hasFilters && (
                 <button type="button" className="admin-button" onClick={onClearFilters}>
                   Clear filters
@@ -173,6 +145,93 @@ function CourseTable({ courses, totalCatalogCount, statusFilter, search, onSelec
           )}
         </div>
       )}
+    </div>
+  )
+}
+
+function DashboardSidePanels({ attention, summary, onSelect }) {
+  const visibleUnassigned = attention.unassignedCourses.slice(0, 5)
+
+  return (
+    <div className="admin-dashboard-side-panels">
+      <section className="admin-panel" aria-labelledby="admin-attention-title">
+        <div className="admin-panel-heading">
+          <h2 id="admin-attention-title">
+            Needs attention{' '}
+            <span className={attention.totalCount ? 'admin-count admin-attention-count' : 'admin-count'}>
+              {attention.totalCount}
+            </span>
+          </h2>
+          <AlertCircle size={17} aria-hidden="true" />
+        </div>
+
+        {attention.totalCount === 0 ? (
+          <p className="admin-attention-empty">
+            No items to review.
+          </p>
+        ) : (
+          <>
+            {summary.pendingPasswordResets > 0 && (
+              <div className="admin-attention-row">
+                <strong className="admin-attention-info">{pluralize(summary.pendingPasswordResets, 'pending reset')}</strong>
+                <Link
+                  className="admin-button"
+                  to="/admin/password-resets"
+                  aria-label="Review pending password resets"
+                >
+                  Review
+                </Link>
+              </div>
+            )}
+
+            {visibleUnassigned.map((item) => (
+              <div className="admin-attention-row" key={item.id}>
+                <div className="admin-attention-info">
+                  <strong>{item.code}</strong>
+                  <span className="admin-attention-sub">{item.name}</span>
+                  <p>No instructor assigned</p>
+                  <p>
+                    {item.enrolledCount === 0 ? '0 students' : `${pluralize(item.enrolledCount, 'student')} enrolled`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="admin-button"
+                  aria-label={`Review ${item.code}`}
+                  onClick={() => onSelect(item.id)}
+                >
+                  Review
+                </button>
+              </div>
+            ))}
+
+            {attention.unassignedCourses.length > visibleUnassigned.length && (
+              <div className="admin-attention-more">
+                <Link to="/admin/enrollments" className="lms-link">
+                  View all {attention.unassignedCourses.length} unassigned courses
+                </Link>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+
+      <section className="admin-panel" aria-labelledby="admin-snapshot-title">
+        <div className="admin-panel-heading">
+          <h2 id="admin-snapshot-title">Academic snapshot</h2>
+          <BarChart3 size={17} aria-hidden="true" />
+        </div>
+        <dl className="admin-enrollment-summary">
+          <div>
+            <dt>Active courses without students</dt>
+            <dd>{summary.courses.unenrolledActive}</dd>
+          </div>
+          <div>
+            <dt>Assignments / quizzes</dt>
+            <dd>{summary.assessments.assignments} / {summary.assessments.quizzes}</dd>
+          </div>
+        </dl>
+      </section>
     </div>
   )
 }
@@ -267,35 +326,26 @@ export default function AdminDashboard() {
     pendingPasswordResets: 0,
     assessments: { materials: 0, assignments: 0, quizzes: 0 },
   }
-  const attention = dashboard?.attention || { unassignedCourses: [], pendingResets: [], totalCount: 0 }
+  const attention = dashboard?.attention || { unassignedCourses: [], totalCount: 0 }
   const updatedText = dashboard?.generatedAt ? formatDashboardTimestamp(dashboard.generatedAt) : ''
-  const visibleUnassigned = attention.unassignedCourses.slice(0, 5)
-  const latestReset = attention.pendingResets[0]
-
   return (
-    <>
-      <div className="admin-page-heading">
-        <div className="admin-heading-title">
-          <h1>Dashboard</h1>
-          {updatedText && <span className="admin-updated">Updated {updatedText}</span>}
-        </div>
-        <div className="admin-heading-actions">
-          <button
-            type="button"
-            className="admin-button"
-            onClick={refresh}
-            disabled={loading || refreshing}
-          >
-            <RefreshCw size={15} className={refreshing ? 'admin-spinning' : ''} aria-hidden="true" />
-            {refreshing ? 'Refreshing…' : 'Refresh'}
-          </button>
-          <Link className="admin-button admin-button-primary" to="/admin/courses">
-            <BookOpen size={15} aria-hidden="true" />
-            Manage courses
-          </Link>
-        </div>
-      </div>
-
+    <AdminWorkspaceLayout
+      titleDetail={updatedText && <span className="admin-updated">Updated {updatedText}</span>}
+      actions={(
+        <button
+          type="button"
+          className="admin-button"
+          onClick={refresh}
+          disabled={loading || refreshing}
+        >
+          <RefreshCw size={15} className={refreshing ? 'admin-spinning' : ''} aria-hidden="true" />
+          {refreshing ? 'Refreshing…' : 'Refresh'}
+        </button>
+      )}
+      sidebarDetails={dashboard && (
+        <DashboardSidePanels attention={attention} summary={summary} onSelect={setSelectedCourseId} />
+      )}
+    >
       {error && dashboard && (
         <div className="admin-feedback has-failed" role="alert">
           <span>{error}</span>
@@ -335,234 +385,99 @@ export default function AdminDashboard() {
       ) : (
         <>
           <section className="admin-metrics" aria-label="Workspace summary" aria-busy={refreshing}>
-            {[
-              [
-                'Students',
-                summary.users.students,
-                `${summary.users.activeStudents} active`,
-                Users,
-              ],
-              [
-                'Instructors',
-                summary.users.instructors,
-                `${summary.users.activeInstructors} active`,
-                GraduationCap,
-              ],
-              [
-                'Active courses',
-                summary.courses.active,
-                `${summary.courses.total} in catalog`,
-                BookOpen,
-              ],
-              [
-                'Enrollments',
-                summary.enrollments.total,
-                `${pluralize(summary.enrollments.uniqueStudents, 'student')} enrolled`,
-                UserCheck,
-              ],
-            ].map(([label, value, note, MetricIcon]) => (
-              <div className="admin-metric" key={label}>
-                <span className="admin-metric-icon" aria-hidden="true">
-                  <MetricIcon size={18} />
-                </span>
-                <div className="admin-metric-body">
-                  <strong>{refreshing ? '—' : value}</strong>
-                  <h2>{label}</h2>
-                  <p>{note}</p>
+            <dl className="lms-metric-strip">
+              {[
+                ['Students', summary.users.students, `${summary.users.activeStudents} active`],
+                ['Instructors', summary.users.instructors, `${summary.users.activeInstructors} active`],
+                ['Active courses', summary.courses.active, `${summary.courses.total} in catalog`],
+                [
+                  'Enrollments',
+                  summary.enrollments.total,
+                  `${pluralize(summary.enrollments.uniqueStudents, 'student')} enrolled`,
+                ],
+              ].map(([label, value, note]) => (
+                <div className="lms-metric-cell admin-metric" key={label}>
+                  <dt className="lms-metric-label">{label}</dt>
+                  <dd className="admin-metric-details">
+                    <strong className="lms-metric-value">{refreshing ? '—' : value}</strong>
+                    <span className="lms-metric-meta">{note}</span>
+                  </dd>
                 </div>
-              </div>
-            ))}
+              ))}
+            </dl>
           </section>
 
-          <div className="admin-content-grid">
-            <section className="admin-panel">
-              <div className="admin-panel-heading">
-                <h2>Course overview</h2>
-                <Link to="/admin/courses">
-                  View all
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
+          <section className="admin-panel" aria-labelledby="admin-course-overview-title">
+            <div className="admin-panel-heading">
+              <h2 id="admin-course-overview-title">Course overview</h2>
+              <Link to="/admin/courses">
+                View all
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
 
-              <div className="admin-table-toolbar">
-                <div className="admin-search">
-                  <Search size={15} aria-hidden="true" />
-                  <input
-                    ref={searchInputRef}
-                    aria-label="Search courses"
-                    placeholder="Search by course code, name, or instructor…"
-                    value={search}
-                    onChange={(event) => setSearch(event.target.value)}
-                  />
-                  {search && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearch('')
-                        searchInputRef.current?.focus()
-                      }}
-                      aria-label="Clear course search"
-                    >
-                      <X size={15} aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-
-                <div className="admin-filter-group" role="group" aria-label="Filter courses by status">
-                  {STATUS_FILTERS.map((opt) => {
-                    const active = statusFilter === opt.value
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        className={`admin-filter-pill ${active ? 'is-active' : ''}`}
-                        aria-pressed={active}
-                        onClick={() => setStatusFilter(opt.value)}
-                      >
-                        {opt.label}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              <CourseTable
-                courses={filteredCourses}
-                totalCatalogCount={courses.length}
-                statusFilter={statusFilter}
-                search={search}
-                onSelect={setSelectedCourseId}
-                onClearFilters={clearFilters}
-              />
-
-              <div className="admin-table-footer">
-                <span>
-                  {filteredCourses.length === courses.length
-                    ? pluralize(courses.length, 'course')
-                    : `Showing ${filteredCourses.length} of ${pluralize(courses.length, 'course')}`}
-                </span>
-                <Link to="/admin/statistics" className="lms-link">
-                  View statistics &amp; reports
-                </Link>
-              </div>
-            </section>
-
-            <div className="admin-side-stack">
-              <section className="admin-panel">
-                <div className="admin-panel-heading">
-                  <h2>
-                    Needs attention <span className="admin-count">{attention.totalCount}</span>
-                  </h2>
-                  <AlertCircle size={17} aria-hidden="true" />
-                </div>
-
-                {attention.totalCount === 0 ? (
-                  <p className="admin-attention-empty">
-                    All active courses have an assigned instructor and no password resets are pending.
-                  </p>
-                ) : (
-                  <>
-                    {summary.pendingPasswordResets > 0 && (
-                      <div className="admin-attention-row">
-                        <div className="admin-attention-info">
-                          <strong>Password reset requests</strong>
-                          <p>
-                            {pluralize(summary.pendingPasswordResets, 'pending request')}
-                            {latestReset?.email ? ` · ${latestReset.email}` : ''}
-                          </p>
-                        </div>
-                        <Link
-                          className="admin-button"
-                          to="/admin/password-resets"
-                          aria-label="Review pending password resets"
-                        >
-                          Review
-                        </Link>
-                      </div>
-                    )}
-
-                    {visibleUnassigned.map((item) => (
-                      <div className="admin-attention-row" key={item.id}>
-                        <div className="admin-attention-info">
-                          <strong>{item.code}</strong>
-                          <span className="admin-attention-sub">{item.name}</span>
-                          <p>
-                            No instructor assigned
-                            {item.enrolledCount === 0
-                              ? ' · 0 students'
-                              : ` · ${pluralize(item.enrolledCount, 'student')} enrolled`}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          className="admin-button"
-                          aria-label={`Review ${item.code}`}
-                          onClick={() => setSelectedCourseId(item.id)}
-                        >
-                          Review
-                        </button>
-                      </div>
-                    ))}
-
-                    {attention.unassignedCourses.length > visibleUnassigned.length && (
-                      <div className="admin-attention-more">
-                        <Link to="/admin/enrollments" className="lms-link">
-                          View all {attention.unassignedCourses.length} unassigned courses
-                        </Link>
-                      </div>
-                    )}
-                  </>
+            <div className="admin-table-toolbar">
+              <div className="admin-search">
+                <Search size={15} aria-hidden="true" />
+                <input
+                  ref={searchInputRef}
+                  aria-label="Search courses"
+                  placeholder="Course code, name or instructor"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearch('')
+                      searchInputRef.current?.focus()
+                    }}
+                    aria-label="Clear course search"
+                  >
+                    <X size={15} aria-hidden="true" />
+                  </button>
                 )}
-              </section>
+              </div>
 
-              <aside className="admin-panel admin-quick-access" aria-label="Quick access">
-                <div className="admin-panel-heading">
-                  <h2>Quick access</h2>
-                </div>
-                {adminNavigation.slice(1).map((item) => {
-                  const QuickIcon = quickAccessIcons[item.icon] || BookOpen
+              <div className="admin-filter-group" role="group" aria-label="Filter courses by status">
+                {STATUS_FILTERS.map((opt) => {
+                  const active = statusFilter === opt.value
                   return (
-                    <Link key={item.path} to={item.path}>
-                      <span className="admin-shortcut-icon" aria-hidden="true">
-                        <QuickIcon size={16} />
-                      </span>
-                      <strong>{item.label}</strong>
-                      <ChevronRight size={15} aria-hidden="true" />
-                    </Link>
+                    <button
+                      key={opt.value}
+                      type="button"
+                      className={`admin-filter-pill ${active ? 'is-active' : ''}`}
+                      aria-pressed={active}
+                      onClick={() => setStatusFilter(opt.value)}
+                    >
+                      {opt.label}
+                    </button>
                   )
                 })}
-              </aside>
-
-              <section className="admin-panel">
-                <div className="admin-panel-heading">
-                  <h2>Academic snapshot</h2>
-                  <BarChart3 size={17} aria-hidden="true" />
-                </div>
-                <dl className="admin-enrollment-summary">
-                  <div>
-                    <dt>Total enrollments</dt>
-                    <dd>{summary.enrollments.total}</dd>
-                  </div>
-                  <div>
-                    <dt>Unique students enrolled</dt>
-                    <dd>{summary.enrollments.uniqueStudents}</dd>
-                  </div>
-                  <div>
-                    <dt>Active courses without students</dt>
-                    <dd>{summary.courses.unenrolledActive}</dd>
-                  </div>
-                  <div>
-                    <dt>Pending password resets</dt>
-                    <dd>{summary.pendingPasswordResets}</dd>
-                  </div>
-                  <div>
-                    <dt>Assignments / quizzes</dt>
-                    <dd>{summary.assessments.assignments} / {summary.assessments.quizzes}</dd>
-                  </div>
-                </dl>
-              </section>
+              </div>
             </div>
-          </div>
+
+            <CourseTable
+              courses={filteredCourses}
+              totalCatalogCount={courses.length}
+              statusFilter={statusFilter}
+              search={search}
+              onSelect={setSelectedCourseId}
+              onClearFilters={clearFilters}
+            />
+
+            <div className="admin-table-footer">
+              <span>
+                {filteredCourses.length === courses.length
+                  ? pluralize(courses.length, 'course')
+                  : `Showing ${filteredCourses.length} of ${pluralize(courses.length, 'course')}`}
+              </span>
+              <Link to="/admin/statistics" className="lms-link">
+                View statistics &amp; reports
+              </Link>
+            </div>
+          </section>
         </>
       )}
 
@@ -570,14 +485,6 @@ export default function AdminDashboard() {
         <Dialog onDismiss={() => setSelectedCourseId(null)} aria-labelledby="course-dialog-title">
           <header className="dialog-header">
             <h2 id="course-dialog-title">{selectedCourse.code}</h2>
-            <button
-              type="button"
-              className="dialog-close"
-              onClick={() => setSelectedCourseId(null)}
-              aria-label="Close course details"
-            >
-              <Icon name="close" />
-            </button>
           </header>
           <div className="dialog-body admin-class-details">
             <h3>{selectedCourse.name}</h3>
@@ -629,6 +536,6 @@ export default function AdminDashboard() {
           </footer>
         </Dialog>
       )}
-    </>
+    </AdminWorkspaceLayout>
   )
 }

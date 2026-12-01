@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import Dialog from '../../../components/ui/Dialog'
-import Icon from '../../../components/ui/Icon'
 import { changeUserStatus, userErrorMessage } from './userPreview'
 
 export default function UserStatusDialog({ user, authenticated = false, preview = false, onClose, onSaved }) {
@@ -44,13 +43,7 @@ export default function UserStatusDialog({ user, authenticated = false, preview 
     aria-describedby="user-status-description"
   >
     <header className="dialog-header">
-      <div>
-        <p className="dialog-eyebrow">ACCOUNT STATUS</p>
-        <h2 id="user-status-title">{action} user?</h2>
-      </div>
-      <button className="dialog-close" aria-label="Close status confirmation" onClick={onClose}>
-        <Icon name="close" />
-      </button>
+      <h2 id="user-status-title">{action} user?</h2>
     </header>
 
     <div className="dialog-body user-form">
@@ -60,17 +53,11 @@ export default function UserStatusDialog({ user, authenticated = false, preview 
       </div>
       <p id="user-status-description">
         {preview
-          ? deactivate
-            ? 'Mark this account as inactive. In the connected system, active sessions are revoked and the user cannot access the LMS. Their account record is kept.'
-            : 'Mark this account as active. In the connected system, access is determined by the assigned role.'
+          ? 'Sample data in this tab only.'
           : deactivate
-            ? 'Mark this account as inactive. Active sessions will be ended immediately and the user will not be able to sign in until reactivated. Their account record is kept.'
-            : 'Mark this account as active. The user will be able to sign in again with permissions based on their assigned role.'}
+            ? 'This signs the user out on all devices and blocks sign-in until reactivation.'
+            : 'The user can sign in again with their assigned role.'}
       </p>
-      <div className="user-info">
-        <Icon name="shield" size={20} />
-        <p>{preview ? 'This updates sample data only. No real account access will change.' : 'Account status changes take effect immediately.'}</p>
-      </div>
       {message && <p className="user-error-summary" role="alert">{message}</p>}
       <span className="sr-only" role="status">{busy ? 'Updating account status.' : ''}</span>
     </div>

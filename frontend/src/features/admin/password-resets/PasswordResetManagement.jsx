@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../../app/AuthContext'
+import { AdminWorkspaceLayout } from '../../../components/layout/AdminShell'
 import Icon from '../../../components/ui/Icon'
 import ResetRequestDetailsDialog from './ResetRequestDetailsDialog'
 import ResetPasswordDialog from './ResetPasswordDialog'
@@ -131,18 +132,15 @@ export default function PasswordResetManagement() {
   const hasFilters = Boolean(query || statusFilter !== 'All statuses' || accountFilter !== 'All accounts')
 
   return (
-    <div className="user-page reset-page">
-      <div className="admin-page-heading">
-        <div className="lms-page-title-row">
-          <h1>Password resets</h1>
-          <span className="admin-count">{loading || error ? '—' : `${pendingCount} pending`}</span>
-        </div>
+    <AdminWorkspaceLayout
+      contentClassName="user-page reset-page"
+      actions={(
         <button ref={refreshButton} type="button" className="admin-button" onClick={refresh} disabled={loading}>
           <Icon name="refresh" size={15} className={loading ? 'admin-spinning' : ''} />
           {loading ? 'Loading…' : 'Refresh'}
         </button>
-      </div>
-
+      )}
+    >
       {data.preview && (
         <div className="user-preview-notice">
           <span className="admin-sample-label">Sample data</span>
@@ -163,7 +161,7 @@ export default function PasswordResetManagement() {
       </div>
 
       <section className="admin-panel user-directory" aria-label="Recovery requests">
-        <div className="user-filters reset-filters" style={{ paddingTop: '14px' }}>
+        <div className="user-filters reset-filters">
           <div className="user-field">
             <label htmlFor="reset-search">Search requests</label>
             <div className="user-search-control">
@@ -172,7 +170,7 @@ export default function PasswordResetManagement() {
                 ref={searchRef}
                 id="reset-search"
                 type="search"
-                placeholder="Name, email, request ID or note…"
+                placeholder="Name, email, ID or note"
                 value={query}
                 onChange={(event) => filter(setQuery, event.target.value)}
               />
@@ -206,19 +204,21 @@ export default function PasswordResetManagement() {
           </button>
         </div>
 
-        <div className="user-results-summary" role="status" aria-atomic="true">
-          {loading
-            ? 'Loading requests…'
-            : error
-              ? 'Request queue unavailable'
-              : `${filtered.length} ${filtered.length === 1 ? 'request' : 'requests'}${hasFilters ? ' matching filters' : ''}`}
+        <div className={loading || error ? 'sr-only' : 'reset-queue-counts'} role="status" aria-atomic="true">
+          <span className="sr-only">
+            {loading
+              ? 'Loading requests…'
+              : error
+                ? ''
+                : `${filtered.length} ${filtered.length === 1 ? 'request' : 'requests'}${hasFilters ? ' matching filters' : ''}. `}
+          </span>
           {!loading && !error && <span>{pendingCount} pending · {completedCount} completed · {rejectedCount} rejected</span>}
         </div>
 
         {error ? (
           <div className="user-empty" role="alert">
             <Icon name="alert" size={26} />
-            <h3>Unable to load reset requests</h3>
+            <h2>Unable to load reset requests</h2>
             <p>{error}</p>
             <button type="button" className="admin-button" onClick={refresh}>Try again</button>
           </div>
@@ -229,7 +229,7 @@ export default function PasswordResetManagement() {
         ) : (
           <>
             {rows.length ? (
-              <div className="admin-table-scroll">
+              <div className="admin-table-scroll" role="region" aria-label="Password reset requests table" tabIndex={0}>
                 <table className="admin-table user-table reset-table">
                   <caption className="sr-only">Password reset requests queue</caption>
                   <colgroup>
@@ -361,12 +361,7 @@ export default function PasswordResetManagement() {
             ) : (
               <div className="user-empty">
                 <span className="user-empty-icon"><Icon name={hasFilters ? 'search' : 'lock'} size={24} /></span>
-                <h3>{hasFilters ? 'No matching requests' : 'No password reset requests'}</h3>
-                <p>
-                  {hasFilters
-                    ? 'Try another search term or clear filters.'
-                    : 'Password reset requests will appear here.'}
-                </p>
+                <h2>{hasFilters ? 'No matching requests' : 'No password reset requests'}</h2>
                 {hasFilters && <button type="button" className="admin-button" onClick={clearFilters}>Clear all filters</button>}
               </div>
             )}
@@ -438,6 +433,6 @@ export default function PasswordResetManagement() {
           onSaved={handleSaved}
         />
       )}
-    </div>
+    </AdminWorkspaceLayout>
   )
 }

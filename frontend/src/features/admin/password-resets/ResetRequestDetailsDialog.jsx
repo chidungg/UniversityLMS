@@ -12,11 +12,7 @@ export default function ResetRequestDetailsDialog({ item, onClose, onStartReset,
   return <Dialog onDismiss={onClose} aria-labelledby="reset-details-title">
     <div className="reset-dialog-scope">
       <header className="dialog-header">
-        <div>
-          <p className="dialog-eyebrow">PASSWORD RESET REQUEST</p>
-          <h2 id="reset-details-title">{request.id}</h2>
-        </div>
-        <button type="button" className="dialog-close" aria-label="Close request details" onClick={onClose}><Icon name="close" /></button>
+        <h2 id="reset-details-title">Reset request details</h2>
       </header>
       <div className="dialog-body user-form reset-details">
         <div className="user-confirm-identity">
@@ -33,20 +29,18 @@ export default function ResetRequestDetailsDialog({ item, onClose, onStartReset,
           <div><dt>Submitted</dt><dd>{formatRequestDate(request.submittedAt)}</dd></div>
           <div><dt>Reviewed</dt><dd>{request.reviewedAt ? formatRequestDate(request.reviewedAt) : 'Pending review'}</dd></div>
         </dl>
-        <div className="reset-details-section">
-          <h3>Requester note</h3>
-          <p>{request.note || 'No note provided.'}</p>
-        </div>
-        {request.status !== 'Pending' && (
+        {request.note?.trim() && (
           <div className="reset-details-section">
-            <h3>{request.status === 'Rejected' ? 'Rejection reason' : 'Resolution note'}</h3>
-            <p>{request.resolutionNote || 'No resolution note recorded.'}</p>
+            <h3>Requester note</h3>
+            <p>{request.note}</p>
           </div>
         )}
-        <div className="user-info">
-          <Icon name="shield" size={20} />
-          <p>Passwords are never shown or stored in request history. Verify identity before issuing a temporary password.</p>
-        </div>
+        {request.status !== 'Pending' && request.resolutionNote?.trim() && (
+          <div className="reset-details-section">
+            <h3>{request.status === 'Rejected' ? 'Rejection reason' : 'Resolution note'}</h3>
+            <p>{request.resolutionNote}</p>
+          </div>
+        )}
       </div>
       <footer className="dialog-actions">
         <button type="button" className="secondary-button" onClick={onClose}>Close</button>

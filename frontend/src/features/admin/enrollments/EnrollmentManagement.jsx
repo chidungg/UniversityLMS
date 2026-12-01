@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../../app/AuthContext'
+import { AdminWorkspaceLayout } from '../../../components/layout/AdminShell'
 import Icon from '../../../components/ui/Icon'
 import EnrollStudentDialog from './EnrollStudentDialog'
 import AssignInstructorDialog from './AssignInstructorDialog'
@@ -197,9 +198,9 @@ export default function EnrollmentManagement() {
   const manageLabel = 'Manage courses'
 
   return (
-    <div className="user-page enroll-page">
-      <div className="admin-page-heading">
-        <h1>Enrollment &amp; assignment</h1>
+    <AdminWorkspaceLayout
+      contentClassName="user-page enroll-page"
+      actions={(
         <button
           ref={enrollButton}
           type="button"
@@ -210,8 +211,8 @@ export default function EnrollmentManagement() {
           <span className="user-plus" aria-hidden="true">+</span>
           Enroll student
         </button>
-      </div>
-
+      )}
+    >
       {preview && (
         <div className="user-preview-notice">
           <span className="admin-sample-label">Sample data</span>
@@ -235,7 +236,7 @@ export default function EnrollmentManagement() {
         <section className="admin-panel user-directory" aria-label="Enrollment workspace error">
           <div className="user-empty" role="alert">
             <Icon name="alert" size={26} />
-            <h3>Unable to load enrollments</h3>
+            <h2>Unable to load enrollments</h2>
             <p>{error}</p>
             <button type="button" className="admin-button" onClick={refresh}>Try again</button>
           </div>
@@ -254,12 +255,7 @@ export default function EnrollmentManagement() {
         <section className="admin-panel user-directory" aria-label={`No ${unitSingular}s available`}>
           <div className="user-empty">
             <span className="user-empty-icon"><Icon name={preview ? 'classes' : 'book'} size={24} /></span>
-            <h3>{preview ? 'No classes available' : 'No courses available'}</h3>
-            <p>
-              {preview
-                ? 'Create a class before assigning an instructor or enrolling students.'
-                : 'Create a course in Courses before assigning an instructor or enrolling students.'}
-            </p>
+            <h2>{preview ? 'No classes available' : 'No courses available'}</h2>
             <Link className="admin-button user-primary" to={managePath}>{manageLabel}</Link>
           </div>
         </section>
@@ -290,12 +286,8 @@ export default function EnrollmentManagement() {
               </div>
               <dl className="enroll-meta" aria-label={`Selected ${unitSingular} summary`}>
                 <div className="enroll-meta-item">
-                  <dt>Status:</dt>
+                  <dt>Status</dt>
                   <dd><Status status={selectedItem.status} /></dd>
-                </div>
-                <div className="enroll-meta-item">
-                  <dt>Enrolled:</dt>
-                  <dd>{roster.length} {roster.length === 1 ? 'student' : 'students'}</dd>
                 </div>
               </dl>
             </section>
@@ -351,7 +343,6 @@ export default function EnrollmentManagement() {
                     <span className="enroll-unassigned-icon" aria-hidden="true"><Icon name="instructor" size={18} /></span>
                     <div className="enroll-instructor-details">
                       <strong>No instructor assigned</strong>
-                      <span>Select Assign instructor to add teaching staff.</span>
                     </div>
                   </div>
                 )}
@@ -363,7 +354,7 @@ export default function EnrollmentManagement() {
             <div className="enroll-inactive-notice" role="status">
               <Icon name="alert" size={18} />
               <p>
-                {selectedItem.code} is inactive. New assignments and enrollments are disabled until activated.
+                Activate {selectedItem.code} to assign instructors or enroll students.
               </p>
               <Link to={managePath}>{manageLabel}<Icon name="arrow" size={14} /></Link>
             </div>
@@ -385,7 +376,7 @@ export default function EnrollmentManagement() {
                     ref={searchRef}
                     id="enroll-student-filter"
                     type="search"
-                    placeholder="Search by student name or email…"
+                    placeholder="Name or email"
                     value={query}
                     onChange={(event) => filter(setQuery, event.target.value)}
                   />
@@ -408,12 +399,12 @@ export default function EnrollmentManagement() {
               </button>
             </div>
 
-            <div className="user-results-summary" role="status" aria-atomic="true">
+            <div className="sr-only" role="status" aria-atomic="true">
               {`${filteredStudents.length} ${filteredStudents.length === 1 ? 'student' : 'students'}${hasFilters ? ' matching filters' : ` enrolled in ${selectedItem.code}`}`}
             </div>
 
             {rows.length ? (
-              <div className="admin-table-scroll">
+              <div className="admin-table-scroll" role="region" aria-label="Enrolled students table" tabIndex={0}>
                 <table className="admin-table user-table enroll-table">
                   <caption className="sr-only">
                     Enrolled students in {selectedItem.code} ({selectedItem.name}){preview ? ', sample data' : ''}
@@ -479,13 +470,6 @@ export default function EnrollmentManagement() {
               <div className="user-empty">
                 <span className="user-empty-icon"><Icon name={hasFilters ? 'search' : 'enroll'} size={24} /></span>
                 <h3>{hasFilters ? 'No matching students' : 'No students enrolled yet'}</h3>
-                <p>
-                  {hasFilters
-                    ? 'Try another search term or clear filters.'
-                    : isInactive
-                      ? `Activate ${selectedItem.code} before enrolling students.`
-                      : `Enroll students to grant access to ${selectedItem.code}.`}
-                </p>
                 {hasFilters ? (
                   <button type="button" className="admin-button" onClick={clearFilters}>Clear all filters</button>
                 ) : !isInactive ? (
@@ -569,6 +553,6 @@ export default function EnrollmentManagement() {
           onSaved={(result, feedback) => handleSaved(result, feedback, dialog.type === 'unenroll' ? enrollButton : assignButton)}
         />
       )}
-    </div>
+    </AdminWorkspaceLayout>
   )
 }

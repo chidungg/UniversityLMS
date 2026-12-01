@@ -26,12 +26,12 @@
 
 .course-description-cell {
   font-size: 13px;
-  color: #111111;
+  color: var(--color-text);
   line-height: 1.5;
 }
 
 .course-no-description {
-  color: #111111;
+  color: var(--color-text);
 }
 
 .course-read-more {
@@ -58,21 +58,21 @@
   padding: 9px 11px;
   border: 1px solid var(--color-input-border);
   border-radius: var(--radius-control);
-  background: #FFFFFF;
-  color: #111111;
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 13px;
   line-height: 1.5;
 }
 
 .course-form textarea:focus {
   outline: none;
-  border-color: #111111;
-  box-shadow: 0 0 0 1px #111111;
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-text);
 }
 
 .course-optional,
 .course-character-count {
-  color: #111111;
+  color: var(--color-text);
   font-size: 12px;
   font-weight: 400;
 }
@@ -100,7 +100,7 @@
 }
 
 .course-details p {
-  color: #111111;
+  color: var(--color-text);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -108,7 +108,7 @@
 .course-linked-classes {
   margin: 6px 0 0;
   padding-left: 18px;
-  color: #111111;
+  color: var(--color-text);
   font-size: 13px;
 }
 
@@ -128,7 +128,7 @@
 
 .course-counts dt {
   font-size: 11px;
-  color: #111111;
+  color: var(--color-text);
   font-weight: 500;
 }
 
@@ -136,7 +136,7 @@
   margin: 3px 0 0;
   font-size: 16px;
   font-weight: 700;
-  color: #000000;
+  color: var(--color-text-strong);
   font-variant-numeric: tabular-nums;
 }
 

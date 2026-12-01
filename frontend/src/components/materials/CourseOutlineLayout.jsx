@@ -5,36 +5,49 @@ import { getMaterialTitle, groupMaterialsByWeek } from "../../utils/materialWeek
 import { courseActivityId, courseWeekId } from "../../utils/courseActivityAnchors";
 import "./courseOutline.css";
 
-export function CourseOutlineLayout({ breadcrumbs, outline, outlineOpen, onToggleOutline, children }) {
+export function CourseOutlineLayout({ breadcrumbs, outline, outlineTitle = "Course outline", outlineOpen, onToggleOutline, outlineDetails, renderHeading, children }) {
   const outlineId = useId();
+  const toggleLabel = `${outlineOpen ? "Hide" : "Show"} ${outlineTitle.toLowerCase()}`;
+  const hasSidebar = (outline && outlineOpen) || outlineDetails;
+  const outlineToggle = outline && (
+    <button
+      type="button"
+      className="course-outline-toggle"
+      aria-controls={outlineId}
+      aria-expanded={outlineOpen}
+      aria-label={toggleLabel}
+      title={outlineOpen || renderHeading ? toggleLabel : undefined}
+      onClick={onToggleOutline}
+    >
+      <PanelLeft size={18} aria-hidden="true" />
+      {!outlineOpen && !renderHeading && <span>{outlineTitle}</span>}
+    </button>
+  );
+  const outlinePanel = outline && (
+    <aside id={outlineId} className="course-outline-panel" hidden={!outlineOpen} aria-label={`${outlineTitle} panel`}>
+      <div className="course-outline-heading">{outlineTitle}</div>
+      <div className="course-outline-scroll">{outline}</div>
+    </aside>
+  );
 
   return (
-    <div className={`course-outline-layout${outline && outlineOpen ? " has-outline" : ""}`}>
-      {(outline || breadcrumbs) && (
+    <div className={`course-outline-layout${hasSidebar ? " has-outline" : ""}`}>
+      {(outline || breadcrumbs || renderHeading) && (
         <div className="course-outline-location">
-          {outline && (
-            <button
-              type="button"
-              className="course-outline-toggle"
-              aria-controls={outlineId}
-              aria-expanded={outlineOpen}
-              aria-label={outlineOpen ? "Hide course outline" : "Show course outline"}
-              title={outlineOpen ? "Hide course outline" : undefined}
-              onClick={onToggleOutline}
-            >
-              <PanelLeft size={18} aria-hidden="true" />
-              {!outlineOpen && <span>Course outline</span>}
-            </button>
+          {renderHeading ? renderHeading(outlineToggle) : (
+            <>
+              {outlineToggle}
+              <Breadcrumb items={breadcrumbs} />
+            </>
           )}
-          <Breadcrumb items={breadcrumbs} />
         </div>
       )}
-      {outline && (
-        <aside id={outlineId} className="course-outline-panel" hidden={!outlineOpen} aria-label="Course outline panel">
-          <div className="course-outline-heading">Course outline</div>
-          <div className="course-outline-scroll">{outline}</div>
-        </aside>
-      )}
+      {outlineDetails ? (
+        <div className="course-outline-sidebar">
+          {outlinePanel}
+          {outlineDetails}
+        </div>
+      ) : outlinePanel}
       <div className="course-outline-content">{children}</div>
     </div>
   );

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AlertCircle, BarChart3, ChevronRight, RefreshCw, RotateCcw } from 'lucide-react'
 import { useAuth } from '../../../app/AuthContext'
+import { AdminWorkspaceLayout } from '../../../components/layout/AdminShell'
 import StatisticsCharts from './StatisticsCharts'
 import {
   ACTIVITY_OPTIONS,
@@ -54,13 +55,13 @@ const COLUMNS_BY_ACTIVITY = {
   ],
 }
 
-const NO_DATA_COPY = {
-  empty_system: 'No courses have been created yet.',
-  no_matching_courses: 'No courses match the selected criteria.',
-  no_enrollment_data: 'No enrollment records match the selected criteria.',
-  no_submission_data: 'No assignment submission records match the selected criteria.',
-  no_quiz_data: 'No quiz attempt records match the selected criteria.',
-  no_period_activity: 'No activity was recorded during the selected time range.',
+const NO_DATA_HEADINGS = {
+  empty_system: 'No courses yet',
+  no_matching_courses: 'No courses match these filters',
+  no_enrollment_data: 'No enrollments match these filters',
+  no_submission_data: 'No submissions match these filters',
+  no_quiz_data: 'No quiz attempts match these filters',
+  no_period_activity: 'No activity in this time range',
 }
 
 function CourseStatus({ status }) {
@@ -78,6 +79,19 @@ function SortIcon({ active, dir }) {
 
 function formatPct(value) {
   return value === null || value === undefined ? '—' : `${value}%`
+}
+
+function StatisticsMetric({ label, value, average, focused, children }) {
+  return (
+    <div className={`stat-metric${focused ? ' is-focused' : ''}`}>
+      <span className="stat-metric-label">{label}</span>
+      <div className="stat-metric-value-row">
+        <strong className="stat-metric-value">{value}</strong>
+        {average && <span className="stat-metric-average">Avg {average}</span>}
+      </div>
+      <span className="stat-metric-meta">{children}</span>
+    </div>
+  )
 }
 
 export default function StatisticsManagement() {
@@ -209,26 +223,11 @@ export default function StatisticsManagement() {
   const preview = Boolean(report?.preview)
   const hasData = Boolean(meta?.hasData)
 
-  const activeCriterionParts = []
-  if (filters.courseId !== 'all') {
-    const match = courseOptions.find((item) => item.id === filters.courseId)
-    activeCriterionParts.push(match ? `${match.code} — ${match.name}` : 'Selected course')
-  }
-  if (filters.courseStatus !== 'all') activeCriterionParts.push(`${filters.courseStatus} courses`)
-  if (filters.activityType !== 'all') {
-    const label = ACTIVITY_OPTIONS.find((item) => item.value === filters.activityType)?.label
-    if (label) activeCriterionParts.push(label)
-  }
-  if (filters.period !== 'all') {
-    const label = PERIOD_OPTIONS.find((item) => item.value === filters.period)?.label
-    if (label) activeCriterionParts.push(label)
-  }
-
   return (
-    <div className="user-page stat-page">
-      <div className="admin-page-heading">
-        <h1>Statistics &amp; reports</h1>
-        <div className="admin-heading-actions">
+    <AdminWorkspaceLayout
+      contentClassName="user-page stat-page"
+      actions={(
+        <>
           {updatedText && !error && (
             <span className="stat-updated-at">Updated {updatedText}</span>
           )}
@@ -241,13 +240,12 @@ export default function StatisticsManagement() {
             <RefreshCw size={15} className={loading || refreshing ? 'admin-spinning' : ''} aria-hidden="true" />
             {loading || refreshing ? 'Loading…' : 'Refresh'}
           </button>
-        </div>
-      </div>
-
+        </>
+      )}
+    >
       {preview && (
         <div className="user-preview-notice">
           <span className="admin-sample-label">Sample data</span>
-          <p>Offline preview built from sample records.</p>
         </div>
       )}
 
@@ -323,11 +321,7 @@ export default function StatisticsManagement() {
           </button>
         </div>
 
-        {(refreshing || activeCriterionParts.length > 0) && (
-          <div className="stat-criteria-status" role="status" aria-live="polite">
-            {refreshing ? 'Refreshing…' : `Filtered by: ${activeCriterionParts.join(' · ')}`}
-          </div>
-        )}
+        <span className="sr-only" role="status">{refreshing ? 'Updating reports…' : ''}</span>
       </section>
 
       {loading ? (
@@ -373,8 +367,7 @@ export default function StatisticsManagement() {
             <span className="user-empty-icon" aria-hidden="true">
               <BarChart3 size={24} />
             </span>
-            <h2>No statistical data is currently available</h2>
-            <p>{NO_DATA_COPY[meta?.noDataReason] || 'No statistical records match the selected criteria.'}</p>
+            <h2>{NO_DATA_HEADINGS[meta?.noDataReason] || 'No data to report'}</h2>
             <div className="stat-empty-actions">
               {hasActiveFilters && (
                 <button type="button" className="admin-button user-primary" onClick={resetFilters}>
@@ -393,39 +386,36 @@ export default function StatisticsManagement() {
       ) : (
         <div className="stat-content" aria-busy={refreshing}>
           <section className="stat-summary-strip" aria-label="Statistical summary metrics">
-            <div className="stat-metric">
-              <span className="stat-metric-label">Courses</span>
-              <strong className="stat-metric-value">{summary.courses.total}</strong>
-              <span className="stat-metric-meta">
-                {summary.courses.active} active · {summary.courses.inactive} inactive
-              </span>
-            </div>
+            <StatisticsMetric label="Courses" value={summary.courses.total}>
+              {summary.courses.active} active · {summary.courses.inactive} inactive
+            </StatisticsMetric>
 
-            <div className={`stat-metric ${filters.activityType === 'enrollments' ? 'is-focused' : ''}`}>
-              <span className="stat-metric-label">Enrollments</span>
-              <strong className="stat-metric-value">{summary.enrollments.total}</strong>
-              <span className="stat-metric-meta">
-                {summary.enrollments.uniqueStudents} {summary.enrollments.uniqueStudents === 1 ? 'student' : 'students'} · avg {summary.enrollments.averagePerCourse}/course
-              </span>
-            </div>
+            <StatisticsMetric
+              label="Enrollments"
+              value={summary.enrollments.total}
+              average={`${summary.enrollments.averagePerCourse}/course`}
+              focused={filters.activityType === 'enrollments'}
+            >
+              {summary.enrollments.uniqueStudents} {summary.enrollments.uniqueStudents === 1 ? 'student' : 'students'}
+            </StatisticsMetric>
 
-            <div className={`stat-metric ${filters.activityType === 'assignments' ? 'is-focused' : ''}`}>
-              <span className="stat-metric-label">Assignment submissions</span>
-              <strong className="stat-metric-value">{summary.submissions.total}</strong>
-              <span className="stat-metric-meta">
-                {summary.submissions.graded} graded · {summary.submissions.pendingGrading} pending
-                {summary.submissions.averageScorePct !== null ? ` · avg ${summary.submissions.averageScorePct}%` : ''}
-              </span>
-            </div>
+            <StatisticsMetric
+              label="Assignment submissions"
+              value={summary.submissions.total}
+              average={summary.submissions.averageScorePct != null ? formatPct(summary.submissions.averageScorePct) : undefined}
+              focused={filters.activityType === 'assignments'}
+            >
+              {summary.submissions.graded} graded · {summary.submissions.pendingGrading} pending
+            </StatisticsMetric>
 
-            <div className={`stat-metric ${filters.activityType === 'quizzes' ? 'is-focused' : ''}`}>
-              <span className="stat-metric-label">Quiz attempts</span>
-              <strong className="stat-metric-value">{summary.quizAttempts.total}</strong>
-              <span className="stat-metric-meta">
-                {summary.quizAttempts.completed} completed · {summary.quizAttempts.inProgress} in progress
-                {summary.quizAttempts.averageScorePct !== null ? ` · avg ${summary.quizAttempts.averageScorePct}%` : ''}
-              </span>
-            </div>
+            <StatisticsMetric
+              label="Quiz attempts"
+              value={summary.quizAttempts.total}
+              average={summary.quizAttempts.averageScorePct != null ? formatPct(summary.quizAttempts.averageScorePct) : undefined}
+              focused={filters.activityType === 'quizzes'}
+            >
+              {summary.quizAttempts.completed} completed · {summary.quizAttempts.inProgress} in progress
+            </StatisticsMetric>
           </section>
 
           <section className="admin-panel user-directory stat-table-panel" aria-labelledby="stat-table-title">
@@ -435,7 +425,7 @@ export default function StatisticsManagement() {
               </h2>
             </div>
 
-            <div className="admin-table-scroll">
+            <div className="admin-table-scroll" role="region" aria-label="Course statistics table" tabIndex={0}>
               <table className="admin-table stat-table">
                 <caption className="sr-only">Course statistics breakdown table</caption>
                 <thead>
@@ -583,6 +573,6 @@ export default function StatisticsManagement() {
           />
         </div>
       )}
-    </div>
+    </AdminWorkspaceLayout>
   )
 }

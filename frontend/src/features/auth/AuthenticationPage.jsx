@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { useAuth } from '../../app/AuthContext'
 import { Button } from '../../components/ui/Button'
@@ -42,10 +42,6 @@ export function PasswordField({ id, label, value, onChange, autoComplete = 'new-
 }
 
 export function ChangePasswordDialog({ onDismiss, message, showLogout = false }) {
-  return <ChangePassword inDialog onDismiss={onDismiss} message={message} showLogout={showLogout} />
-}
-
-function ChangePassword({ inDialog = false, onDismiss, message, showLogout }) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [values, setValues] = useState({ currentPassword: '', password: '', confirmPassword: '' })
@@ -132,56 +128,31 @@ function ChangePassword({ inDialog = false, onDismiss, message, showLogout }) {
           disabled={busy}
         />
         <p className="session-hint" id={hintId}>At least 8 characters.</p>
-        {!inDialog && (
-          <button className="session-primary" type="submit" disabled={busy}>
-            {busy ? 'Saving…' : 'Save new password'}
-          </button>
-        )}
       </form>
     </>
   )
 
-  if (inDialog) {
-    return (
-      <Dialog
-        className="dialog portal-password-dialog"
-        aria-labelledby={titleId}
-        onDismiss={dismiss}
-        initialFocusRef={currentPasswordRef}
-      >
-        <div className="dialog-header">
-          <h2 id={titleId}>{title}</h2>
-          {canDismiss && (
-            <button className="dialog-close" type="button" aria-label="Close change password" disabled={busy} onClick={dismiss}>
-              <X size={18} aria-hidden="true" />
-            </button>
-          )}
-        </div>
-        <div className="dialog-body">{form}</div>
-        <div className="dialog-actions">
-          {showLogout && <LogoutButton />}
-          <Button type="submit" form={formId} loading={busy}>{busy ? 'Saving…' : 'Save new password'}</Button>
-        </div>
-      </Dialog>
-    )
-  }
-
   return (
-    <main className="lms-workspace session-page">
-      <section className="session-card" aria-labelledby={titleId}>
-        <div className="session-brand">University LMS</div>
-        <h1 id={titleId}>{title}</h1>
-        {form}
-        <div className="session-footer-actions">
-          {!user?.mustChangePassword && (
-            <Link className="lms-link" to={roleRoutes[user?.role] || '/'}>
-              Back to workspace
-            </Link>
-          )}
-          <LogoutButton />
-        </div>
-      </section>
-    </main>
+    <Dialog
+      className="dialog portal-password-dialog"
+      aria-labelledby={titleId}
+      onDismiss={dismiss}
+      initialFocusRef={currentPasswordRef}
+    >
+      <div className="dialog-header">
+        <h2 id={titleId}>{title}</h2>
+        {canDismiss && (
+          <button className="dialog-close" type="button" aria-label="Close change password" disabled={busy} onClick={dismiss}>
+            <X size={18} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      <div className="dialog-body">{form}</div>
+      <div className="dialog-actions">
+        {showLogout && <LogoutButton />}
+        <Button type="submit" form={formId} loading={busy}>{busy ? 'Saving…' : 'Save new password'}</Button>
+      </div>
+    </Dialog>
   )
 }
 
@@ -194,20 +165,16 @@ export default function AuthenticationPage() {
     document.title = `${title} | University LMS`
   }, [])
 
-  if (loading || sessionError) return <SessionStatus />
+  if (loading || sessionError || !user) return <SessionStatus />
 
-  if (user?.role === 'Student' || user?.role === 'Instructor') {
-    const portal = user.role.toLowerCase()
-    return (
-      <main className={`lms-workspace lms-portal-${portal} ${portal}-workspace password-route`}>
-        <ChangePasswordDialog
-          message={state?.message}
-          onDismiss={user.mustChangePassword ? undefined : () => navigate(roleRoutes[user.role], { replace: true })}
-          showLogout
-        />
-      </main>
-    )
-  }
-
-  return <ChangePassword message={state?.message} />
+  const portal = user.role === 'Administrator' ? 'admin' : user.role.toLowerCase()
+  return (
+    <main className={`lms-workspace lms-portal-${portal} ${portal}-workspace password-route`}>
+      <ChangePasswordDialog
+        message={state?.message}
+        onDismiss={() => navigate(roleRoutes[user.role], { replace: true })}
+        showLogout
+      />
+    </main>
+  )
 }

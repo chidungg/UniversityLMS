@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../../app/AuthContext'
+import { AdminWorkspaceLayout } from '../../../components/layout/AdminShell'
 import Icon from '../../../components/ui/Icon'
 import UserFormDialog from './UserFormDialog'
 import UserStatusDialog from './UserStatusDialog'
@@ -114,13 +115,11 @@ export default function UserManagement() {
   }
 
   return (
-    <div className="user-page">
-      <div className="admin-page-heading">
-        <div className="lms-page-title-row">
-          <h1>User management</h1>
-          <span className="admin-count">{loading || loadError ? '—' : users.length}</span>
-        </div>
-        <div className="admin-heading-actions">
+    <AdminWorkspaceLayout
+      contentClassName="user-page"
+      titleDetail={<span className="admin-count">{loading || loadError ? '—' : users.length}</span>}
+      actions={(
+        <>
           <button type="button" className="admin-button" onClick={load} disabled={loading}>
             <Icon name="refresh" className={loading ? 'admin-spinning' : ''} size={15} />
             {loading ? 'Loading…' : 'Refresh'}
@@ -135,9 +134,9 @@ export default function UserManagement() {
             <span aria-hidden="true" className="user-plus">+</span>
             Add user
           </button>
-        </div>
-      </div>
-
+        </>
+      )}
+    >
       {preview && (
         <div className="user-preview-notice">
           <span className="admin-sample-label">Sample data</span>
@@ -158,7 +157,7 @@ export default function UserManagement() {
       </div>
 
       <section className="admin-panel user-directory" aria-label="Account directory">
-        <div className="user-filters" style={{ paddingTop: '14px' }}>
+        <div className="user-filters">
           <div className="user-field user-search-field">
             <label htmlFor="user-search">Search users</label>
             <div className="user-search-control">
@@ -167,7 +166,7 @@ export default function UserManagement() {
                 ref={searchRef}
                 id="user-search"
                 type="search"
-                placeholder="Search by name or email…"
+                placeholder="Name or email"
                 value={query}
                 onChange={(event) => filter(setQuery, event.target.value)}
               />
@@ -193,18 +192,18 @@ export default function UserManagement() {
           </button>
         </div>
 
-        <div className="user-results-summary" role="status" aria-atomic="true">
+        <div className="sr-only" role="status" aria-atomic="true">
           {loading
             ? 'Loading accounts…'
             : loadError
-              ? 'Directory unavailable'
+              ? ''
               : `${filtered.length} ${filtered.length === 1 ? 'user' : 'users'}${hasFilters ? ' matching filters' : ''}`}
         </div>
 
         {loadError ? (
           <div className="user-empty" role="alert">
             <Icon name="alert" size={26} />
-            <h3>Unable to load users</h3>
+            <h2>Unable to load users</h2>
             <p>{loadError}</p>
             <button type="button" className="admin-button" onClick={load}>Try again</button>
           </div>
@@ -215,7 +214,7 @@ export default function UserManagement() {
         ) : (
           <>
             {rows.length ? (
-              <div className="admin-table-scroll">
+              <div className="admin-table-scroll" role="region" aria-label="User accounts table" tabIndex={0}>
                 <table className="admin-table user-table">
                   <caption className="sr-only">{preview ? 'University user accounts, sample data' : 'University user accounts'}</caption>
                   <colgroup>
@@ -292,8 +291,7 @@ export default function UserManagement() {
             ) : (
               <div className="user-empty">
                 <span className="user-empty-icon"><Icon name={hasFilters ? 'search' : 'users'} size={24} /></span>
-                <h3>{hasFilters ? 'No users found' : 'No users yet'}</h3>
-                <p>{hasFilters ? 'Try another search term or clear filters.' : 'Add your first user account.'}</p>
+                <h2>{hasFilters ? 'No users found' : 'No users yet'}</h2>
                 <button type="button" className="admin-button" onClick={hasFilters ? clearFilters : () => setDialog({ type: 'form' })}>
                   {hasFilters ? 'Clear all filters' : 'Add your first user'}
                 </button>
@@ -341,6 +339,6 @@ export default function UserManagement() {
           onSaved={saved}
         />
       )}
-    </div>
+    </AdminWorkspaceLayout>
   )
 }

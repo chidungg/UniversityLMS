@@ -117,25 +117,16 @@ export default function EnrollStudentDialog({ selectedItem, authenticated = fals
   }
 
   return (
-    <Dialog initialFocusRef={searchRef} onDismiss={close} aria-labelledby="enroll-student-title" aria-describedby="enroll-student-description">
+    <Dialog initialFocusRef={searchRef} onDismiss={close} aria-labelledby="enroll-student-title" aria-describedby="enroll-student-course">
       <header className="dialog-header">
-        <div>
-          <p className="dialog-eyebrow">ENROLLMENT & ASSIGNMENT</p>
-          <h2 id="enroll-student-title">Enroll student</h2>
-        </div>
-        <button type="button" className="dialog-close" aria-label="Close enroll student dialog" onClick={close}>
-          <Icon name="close" />
-        </button>
+        <h2 id="enroll-student-title">Enroll student</h2>
       </header>
       <form noValidate onSubmit={submit} aria-busy={busy || loadingCandidates}>
         <div className="dialog-body user-form">
-          <div className="user-confirm-identity">
+          <div id="enroll-student-course" className="user-confirm-identity">
             <strong>{selectedItem.code}</strong>
             <span>{selectedItem.name}</span>
           </div>
-          <p id="enroll-student-description">
-            Find an active student account to enroll in this {unitSingular}. Each student can only be enrolled once per {unitSingular}.
-          </p>
           {fieldError && (
             <div className="user-error-summary" ref={summaryRef} tabIndex={-1} role="alert">
               <strong>Please review your selection:</strong>
@@ -159,27 +150,21 @@ export default function EnrollStudentDialog({ selectedItem, authenticated = fals
                 autoComplete="off"
                 value={search}
                 disabled={busy}
-                placeholder="Search by student name or email…"
+                placeholder="Name or email"
                 aria-invalid={Boolean(fieldError)}
-                aria-describedby={fieldError ? 'enroll-student-error' : 'enroll-student-help'}
+                aria-describedby={fieldError ? 'enroll-student-error' : undefined}
                 onChange={(event) => { setSearch(event.target.value); setFieldError(''); setMessage('') }}
               />
             </div>
-            <p id="enroll-student-help" className="user-field-help">
-              Search by full name or email. Already-enrolled or ineligible accounts are labeled below.
-            </p>
             {fieldError && <p id="enroll-student-error" className="user-field-error">{fieldError}</p>}
           </div>
 
           <fieldset className="enroll-picker-fieldset" disabled={busy}>
             <legend className="sr-only">Matching accounts for student enrollment</legend>
-            <div className="enroll-picker-meta" role="status" aria-atomic="true">
-              <span>
-                {loadingCandidates
-                  ? 'Searching available students…'
-                  : candidates.length
-                    ? `${eligibleCount} eligible ${eligibleCount === 1 ? 'student' : 'students'} available`
-                    : 'No matching users'}
+            <div className="enroll-picker-meta">
+              <span role="status" aria-atomic="true">
+                {!loadingCandidates && !loadError && candidates.length > 0 &&
+                  `${eligibleCount} eligible ${eligibleCount === 1 ? 'student' : 'students'}`}
               </span>
               {trimmed && (
                 <button type="button" className="admin-row-link" onClick={() => { setSearch(''); setFieldError(''); searchRef.current?.focus() }}>
@@ -231,13 +216,11 @@ export default function EnrollStudentDialog({ selectedItem, authenticated = fals
                               </span>
                             </div>
                             <span className="enroll-option-email">{user.email}</span>
-                            <span className={`enroll-option-reason ${!alreadyEnrolled ? 'is-warning' : ''}`}>
-                              {alreadyEnrolled
-                                ? `This student is already enrolled in ${selectedItem.code}.`
-                                : !isTargetRole
-                                  ? 'Invalid enrollment — only Student accounts can be enrolled.'
-                                  : 'Inactive account — activate this student in User management first.'}
-                            </span>
+                            {!alreadyEnrolled && (
+                              <span className="enroll-option-reason is-warning">
+                                {!isTargetRole ? 'Requires the Student role.' : 'Activate in User management.'}
+                              </span>
+                            )}
                           </div>
                         </div>
                       )}
@@ -246,31 +229,19 @@ export default function EnrollStudentDialog({ selectedItem, authenticated = fals
                 </ul>
                 {candidates.length > MAX_VISIBLE_OPTIONS && (
                   <p className="enroll-picker-overflow">
-                    Showing the first {MAX_VISIBLE_OPTIONS} of {candidates.length} matching accounts. Refine your search to find a specific student.
+                    Showing {MAX_VISIBLE_OPTIONS} of {candidates.length} matches.
                   </p>
                 )}
               </>
             ) : (
-              <div className="enroll-picker-empty">
+              <div className="enroll-picker-empty" role="status">
                 <Icon name="search" size={24} />
-                <strong>No user found</strong>
-                <p>
-                  {trimmed
-                    ? `No account matches “${search.trim()}”. Check the name or email, or add the student in User management.`
-                    : 'No student accounts are available in this workspace yet.'}
-                </p>
+                <strong>{trimmed ? 'No user found' : 'No student accounts'}</strong>
               </div>
             )}
           </fieldset>
 
-          <div className="user-info">
-            <Icon name="enroll" size={20} />
-            <p>
-              {preview
-                ? 'Changes are saved in this browser tab only. No live student enrollment is modified.'
-                : 'Enrolling a student grants access to this course’s materials, assignments and quizzes immediately.'}
-            </p>
-          </div>
+          {preview && <p className="user-field-help">Sample data in this tab only.</p>}
           {message && <p className="user-error-summary" role="alert">{message}</p>}
           <span className="sr-only" role="status">{busy ? 'Enrolling student.' : ''}</span>
         </div>

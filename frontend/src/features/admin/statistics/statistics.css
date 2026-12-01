@@ -1,14 +1,12 @@
-/* Admin Statistics & Reports — Flat Monochrome Charts (0% Gradient, 100% Black Ink) */
-
 .stat-updated-at {
   font-size: 12px;
-  color: #111111;
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-criteria-panel {
-  margin-top: 16px;
-  padding: 14px 18px;
+  margin-top: 18px;
+  padding: 14px var(--admin-panel-padding);
 }
 
 .stat-filters {
@@ -22,14 +20,6 @@
   white-space: nowrap;
 }
 
-.stat-criteria-status {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border-subtle);
-  font-size: 12px;
-  color: #111111;
-}
-
 .stat-content,
 .stat-loading-stack {
   display: grid;
@@ -37,70 +27,54 @@
   margin-top: 18px;
 }
 
-/* Unified 4-column flat metric strip with hairline dividers */
-.stat-summary-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  overflow: hidden;
-}
-
 .stat-metric {
   display: grid;
   gap: 4px;
-  padding: 15px 18px;
-  border-right: 1px solid var(--color-border-subtle);
   align-content: start;
 }
 
-.stat-metric:last-child {
-  border-right: 0;
-}
-
 .stat-metric.is-focused {
-  background: var(--table-head-bg);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 
 .stat-metric-label {
   font-size: 12px;
   font-weight: 600;
-  color: #111111;
+  color: var(--color-text-muted);
+}
+
+.stat-metric-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
 }
 
 .stat-metric-value {
   font-size: 24px;
   line-height: 1.2;
   font-weight: 700;
-  color: #000000;
+  color: var(--color-text-strong);
   font-variant-numeric: tabular-nums;
 }
 
-.stat-metric-meta {
+.stat-metric-meta,
+.stat-metric-average {
   font-size: 12px;
   line-height: 1.4;
-  color: #111111;
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.stat-skeleton-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
+.stat-metric-average {
+  white-space: nowrap;
 }
 
 .stat-skeleton-metric {
   display: grid;
   gap: 8px;
-  padding: 16px 18px;
-  border-right: 1px solid var(--color-border-subtle);
-}
-
-.stat-skeleton-metric:last-child {
-  border-right: 0;
 }
 
 .stat-skeleton-sm,
@@ -108,7 +82,7 @@
 .stat-skeleton-md {
   display: block;
   border-radius: 2px;
-  background: #E4E4E7;
+  background: var(--color-border-subtle);
 }
 
 .stat-skeleton-sm { width: 45%; height: 11px; }
@@ -130,7 +104,7 @@
 
 .stat-table thead th {
   font-size: 12px;
-  color: #000000;
+  color: var(--color-text-muted);
   padding: 10px 14px;
   white-space: nowrap;
 }
@@ -142,7 +116,7 @@
 .stat-table thead button {
   background: transparent;
   border: 0;
-  color: #000000;
+  color: inherit;
   padding: 3px 0;
   font: inherit;
   font-weight: 600;
@@ -167,12 +141,12 @@
 
 .stat-table th:first-child,
 .stat-table td:first-child {
-  padding-left: 18px;
+  padding-left: var(--admin-panel-padding);
 }
 
 .stat-table th:last-child,
 .stat-table td:last-child {
-  padding-right: 18px;
+  padding-right: var(--admin-panel-padding);
 }
 
 .stat-table td.is-numeric {
@@ -194,11 +168,11 @@
   margin-top: 2px;
   font-size: 12px;
   font-weight: 400;
-  color: #111111;
+  color: var(--color-text);
 }
 
 .stat-unassigned {
-  color: #111111;
+  color: var(--color-text);
 }
 
 .stat-sub-note {
@@ -206,11 +180,11 @@
   margin-left: 6px;
   padding: 1px 5px;
   border-radius: 2px;
-  background: #FEF3C7;
-  border: 1px solid #FCD34D;
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
   font-size: 11px;
   font-weight: 500;
-  color: #111111;
+  color: var(--color-text);
 }
 
 /* Error & empty states */
@@ -220,9 +194,9 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  border-color: #FCA5A5;
-  border-left: 3px solid #DC2626;
-  background: #FEE2E2;
+  border-color: var(--color-danger-border);
+  border-left: 3px solid var(--color-danger-accent);
+  background: var(--color-danger-bg);
 }
 
 .stat-error-icon {
@@ -231,8 +205,8 @@
   width: 38px;
   height: 38px;
   border-radius: var(--radius-sm);
-  background: #FFFFFF;
-  color: #111111;
+  background: var(--color-surface);
+  color: var(--color-text);
   border: 1px solid var(--color-border);
   flex-shrink: 0;
 }
@@ -240,13 +214,13 @@
 .stat-error-panel h2 {
   font-size: 15px;
   font-weight: 600;
-  color: #000000;
+  color: var(--color-text-strong);
 }
 
 .stat-error-panel p {
   margin-top: 4px;
   font-size: 13px;
-  color: #111111;
+  color: var(--color-text);
 }
 
 .stat-error-actions,
@@ -257,7 +231,6 @@
   margin-top: 12px;
 }
 
-/* Comparison charts — 100% solid flat charcoal tones, zero gradients */
 .stat-charts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -270,7 +243,7 @@
 }
 
 .stat-chart-panel {
-  padding: 16px 18px;
+  padding: 16px var(--admin-panel-padding);
 }
 
 .stat-chart-header {
@@ -284,9 +257,9 @@
 }
 
 .stat-chart-header h3 {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
-  color: #000000;
+  color: var(--color-text-strong);
 }
 
 .stat-chart-controls {
@@ -298,6 +271,7 @@
 
 .stat-legend {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
@@ -308,7 +282,7 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 500;
-  color: #111111;
+  color: var(--color-text);
 }
 
 .stat-swatch {
@@ -318,13 +292,15 @@
   display: inline-block;
 }
 
-.stat-swatch.is-enrollment,
-.stat-swatch.is-assignment {
-  background: #4F46E5;
+.stat-swatch.is-assignment,
+.stat-bar-fill.is-enrollment,
+.stat-bar-fill.is-assignment {
+  background: var(--student-blue);
 }
 
-.stat-swatch.is-quiz {
-  background: #0D9488;
+.stat-swatch.is-quiz,
+.stat-bar-fill.is-quiz {
+  background: #14756e;
 }
 
 .stat-series-toggle {
@@ -338,10 +314,11 @@
 .stat-series-toggle button {
   border: 0;
   background: transparent;
-  color: #111111;
+  color: var(--color-text);
   font: inherit;
   font-size: 12px;
   font-weight: 500;
+  min-height: 34px;
   padding: 5px 10px;
   cursor: pointer;
 }
@@ -352,14 +329,18 @@
 
 .stat-series-toggle button.is-selected {
   background: var(--accent-soft);
-  color: #000000;
+  color: var(--student-navy);
   font-weight: 600;
+}
+
+.stat-series-toggle button:focus-visible {
+  outline-offset: -3px;
 }
 
 .stat-chart-empty {
   padding: 24px 16px;
   text-align: center;
-  color: #111111;
+  color: var(--color-text);
   font-size: 13px;
 }
 
@@ -371,7 +352,7 @@
   padding-bottom: 6px;
   font-size: 11px;
   font-weight: 600;
-  color: #111111;
+  color: var(--color-text);
 }
 
 .stat-scale-header > span:last-child {
@@ -411,13 +392,13 @@
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: #000000;
+  color: var(--color-text-strong);
 }
 
 .stat-bar-label span {
   display: block;
   font-size: 11px;
-  color: #111111;
+  color: var(--color-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -446,24 +427,15 @@
   transition: width 180ms ease;
 }
 
-.stat-bar-fill.is-enrollment,
-.stat-bar-fill.is-assignment {
-  background: #4F46E5;
-}
-
-.stat-bar-fill.is-quiz {
-  background: #0D9488;
-}
-
 .stat-bar-value {
   text-align: right;
   font-size: 12px;
-  color: #111111;
+  color: var(--color-text);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-bar-value strong {
-  color: #000000;
+  color: var(--color-text-strong);
   font-weight: 600;
 }
 
@@ -482,10 +454,15 @@
   padding-top: 10px;
   border-top: 1px solid var(--color-border-subtle);
   font-size: 12px;
-  color: #111111;
+  color: var(--color-text);
 }
 
-@media (max-width: 1199px) {
+@container admin-content (max-width: 900px) {
+  .stat-summary-strip,
+  .stat-skeleton-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .stat-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -494,21 +471,29 @@
     justify-self: start;
     min-height: 34px;
   }
-  .stat-summary-strip,
-  .stat-skeleton-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .stat-metric:nth-child(2n),
-  .stat-skeleton-metric:nth-child(2n) {
-    border-right: 0;
-  }
-  .stat-metric:nth-child(n + 3),
-  .stat-skeleton-metric:nth-child(n + 3) {
-    border-top: 1px solid var(--color-border-subtle);
-  }
   .stat-charts-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@container admin-content (max-width: 440px) {
+  .stat-summary-strip,
+  .stat-skeleton-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .stat-filters { grid-template-columns: minmax(0, 1fr); }
+
+  .stat-scale-header,
+  .stat-bar-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 68px;
+    gap: 8px;
+  }
+
+  .stat-bar-label strong { overflow-wrap: anywhere; }
+  .stat-scale-ticks span:nth-child(even) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
