@@ -48,6 +48,19 @@ export const api = {
       responseType: "blob", timeoutMs: 120_000,
     });
   },
+  getCourseAssistantStatus: async (courseId, { signal } = {}) => {
+    return await request(`/student/courses/${encodeURIComponent(courseId)}/assistant/status`, {
+      signal,
+    });
+  },
+  askCourseAssistant: async (courseId, question, { signal } = {}) => {
+    return await request(`/student/courses/${encodeURIComponent(courseId)}/assistant/ask`, {
+      method: "POST",
+      body: { question },
+      signal,
+      timeoutMs: 95_000,
+    });
+  },
   // S02: Assignments
   getAssignments: async (params = {}) => {
     const query = new URLSearchParams(params).toString();

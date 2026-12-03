@@ -12,6 +12,7 @@ import instructorRoutes from './routes/instructorRoutes.js';
 import { allowedOrigins, protectMutation } from './middlewares/authSecurity.js';
 import { jwtSecret } from './config/auth.js';
 import { verifyAuthStorage } from './scripts/migrateAuth.js';
+import { ensureAiIndexStorage, startAiSyncWorker } from './services/aiSyncWorker.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -91,6 +92,8 @@ const startServer = async () => {
   jwtSecret();
   await connectDB();
   await verifyAuthStorage();
+  await ensureAiIndexStorage();
+  startAiSyncWorker();
 
   app.listen(PORT, () => {
     console.log(`Backend running at http://localhost:${PORT}`);

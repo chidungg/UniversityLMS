@@ -28,6 +28,10 @@ import {
   getAnnouncementDetails,
 } from "../controllers/announcementController.js";
 import {
+  getCourseAssistantStatus,
+  askCourseAssistant,
+} from "../controllers/studentRagController.js";
+import {
   getRecipients,
   getConversations,
   getMessagesWithUser,
@@ -44,6 +48,8 @@ router.get("/dashboard", getDashboard);
 router.get("/courses", getAvailableCourses);
 router.get("/courses/:courseId", getCourseDetails);
 router.get("/courses/:courseId/materials", getMaterials);
+router.get("/courses/:courseId/assistant/status", getCourseAssistantStatus);
+router.post("/courses/:courseId/assistant/ask", askCourseAssistant);
 router.get("/materials/:materialId", getMaterial);
 router.get("/materials/:materialId/download", downloadMaterial);
 

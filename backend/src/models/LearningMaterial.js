@@ -12,6 +12,14 @@ const learningMaterialSchema = new Schema(
     fileName: { type: String, default: null },
     fileSize: { type: Number, default: null },
     storageKey: { type: String, select: false },
+    aiStatus: {
+      type: String,
+      enum: ["none", "pending", "processing", "ready", "failed", "unsupported"],
+      select: false,
+    },
+    aiIndexVersion: { type: String, select: false },
+    aiTotalChunks: { type: Number, select: false },
+    aiAvailableForRag: { type: Boolean, select: false },
     uploadedAt: { type: Date, default: Date.now },
   },
   { collection: "learningmaterials", autoCreate: false, autoIndex: false }

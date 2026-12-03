@@ -14,6 +14,9 @@ backend/.env.*
 frontend/.env
 frontend/.env.*
 !frontend/.env.example
+ai-service/.env
+ai-service/.env.*
+!ai-service/.env.example
 backend/schema.json
 schema.json
 
@@ -22,8 +25,30 @@ backend/uploads/**
 !backend/uploads/.gitkeep
 uploads/**
 !uploads/.gitkeep
+backend/private-materials.local/
 demo-assets/
 backend/demo-assets/
+
+# Archives & backups
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Python / AI Service runtime, caches, samples & heavy artifacts
+.venv/
+venv/
+ai-service/.venv/
+ai-service/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+ai-service/app/samples/
+ai-service/evaluation/
+qdrant_storage/
 
 # Editor & IDE
 .vscode/
@@ -39,8 +64,17 @@ backend/demo-assets/
 # Test & Coverage
 backend/.npm-cache/
 backend/.cache/
+frontend/.npm-cache/
 coverage/
 .nyc_output/
+tests/
+**/tests/
+test-results/
+playwright-report/
+blob-report/
+frontend/playwright.ai-rag.config.js
+backend/src/scripts/serveAiRagTest.js
+backend/src/scripts/verifyAiQdrantLive.js
 
 # Logs & System
 logs/
