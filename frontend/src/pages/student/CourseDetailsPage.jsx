@@ -11,6 +11,7 @@ const courseTabs = [
   { path: "/assignments", label: "Assignments" },
   { path: "/quizzes", label: "Quizzes" },
   { path: "/announcements", label: "Announcements" },
+  { path: "/assistant", label: "AI Assistant" },
 ];
 
 export const CourseDetailsPage = () => {

@@ -5,6 +5,7 @@ import Course from "../models/Course.js";
 import LearningMaterial from "../models/LearningMaterial.js";
 import { escapeRegex } from "../utils/helpers.js";
 import { materialExternalUrl, MAX_MATERIAL_FILE_SIZE, removeStoredMaterial, sendMaterialResource } from "../utils/materialStorage.js";
+import { enqueueMaterialIngestion, handleMaterialResourceReplaced, revokeAndCleanupMaterial } from "../services/aiSyncWorker.js";
 import { requireAssignedCourse } from "./instructorCourseController.js";
 
 const courseFields = "courseCode courseName isActive";
@@ -140,6 +141,11 @@ export async function createMaterial(req, res) {
     document.set(materialChanges(req, document));
     return document.save();
   });
+  try {
+    await enqueueMaterialIngestion(material);
+  } catch (error) {
+    console.error("AI indexing enqueue failed:", error?.code || error?.name || "ERROR");
+  }
   res.status(201).json({ status: "success", message: "Learning material uploaded successfully.", data: publicMaterial(material, req.materialCourse) });
 }
 
@@ -165,6 +171,16 @@ export async function updateMaterial(req, res) {
     if (changes.fileUrl) await removeUpload(original.storageKey);
     return updated;
   });
+  const nextStorageKey = req.file
+    ? req.file.filename
+    : material.fileUrl !== original.fileUrl
+      ? null
+      : original.storageKey;
+  try {
+    await handleMaterialResourceReplaced({ ...material, storageKey: nextStorageKey }, original);
+  } catch (error) {
+    console.error("AI index invalidation failed:", error?.code || error?.name || "ERROR");
+  }
   res.json({ status: "success", message: "Learning material updated successfully.", data: publicMaterial(material, req.materialCourse) });
 }
 
@@ -172,6 +188,11 @@ export async function deleteMaterial(req, res) {
   const original = req.learningMaterial;
   verifyMaterialChanged(await LearningMaterial.findOneAndDelete(currentMaterialFilter(original)).lean());
   await removeUpload(original.storageKey);
+  try {
+    await revokeAndCleanupMaterial(original);
+  } catch (error) {
+    console.error("AI vector cleanup scheduling failed:", error?.code || error?.name || "ERROR");
+  }
   res.status(204).end();
 }
 

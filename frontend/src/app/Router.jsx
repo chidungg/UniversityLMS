@@ -10,6 +10,7 @@ import { CourseDetailsPage } from "../pages/student/CourseDetailsPage";
 import { StudentCourseOutlinePreferences } from "../pages/student/StudentCourseLayout";
 import { CourseActivitiesPage } from "../pages/student/CourseActivitiesPage";
 import { CourseMaterialsPage } from "../pages/student/CourseMaterialsPage";
+import { CourseAssistantPage } from "../pages/student/CourseAssistantPage";
 import { MyAssignmentsPage } from "../pages/student/MyAssignmentsPage";
 import { AssignmentDetailsPage } from "../pages/student/AssignmentDetailsPage";
 import { QuizListPage } from "../pages/student/quizzes/QuizListPage";
@@ -74,6 +75,7 @@ export const AppRouter = () => {
                 <Route path="quizzes" element={<CourseActivitiesPage key="quizzes" view="quizzes" />} />
                 <Route path="announcements" element={<AnnouncementsPage />} />
                 <Route path="materials" element={<CourseMaterialsPage inCourse />} />
+                <Route path="assistant" element={<CourseAssistantPage />} />
               </Route>
               <Route path="assignments" element={<MyAssignmentsPage />} />
               <Route path="assignments/:assignmentId" element={<AssignmentDetailsPage />} />

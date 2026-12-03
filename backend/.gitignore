@@ -11,14 +11,29 @@ node_modules/
 demo-assets/
 uploads/**
 !uploads/.gitkeep
+private-materials.local/
+*.local
+
+# Archives & Caches
+*.zip
+*.rar
+*.7z
+*.tar.gz
+.cache/
+.npm-cache/
 
 # Logs
 logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Coverage
+# Tests & Coverage
+tests/
+src/scripts/serveAiRagTest.js
+src/scripts/verifyAiQdrantLive.js
 coverage/
 .nyc_output/
 

@@ -9,6 +9,7 @@ lerna-debug.log*
 
 # Dependencies & Build outputs
 node_modules/
+.npm-cache/
 dist/
 dist-ssr/
 *.local
@@ -17,6 +18,19 @@ dist-ssr/
 .env
 .env.*
 !.env.example
+
+# Tests & Reports
+tests/
+src/tests/
+test-results/
+playwright-report/
+blob-report/
+playwright.ai-rag.config.js
+
+# Archives
+*.zip
+*.rar
+*.7z
 
 # Editor directories and files
 .vscode/
@@ -29,4 +43,3 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
-.env
