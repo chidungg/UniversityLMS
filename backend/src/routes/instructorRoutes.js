@@ -37,6 +37,11 @@ import {
   listInstructorQuizzes,
   updateQuiz,
 } from "../controllers/instructorQuizController.js";
+import {
+  generateCourseQuizDraft,
+  getCourseQuizAiMaterials,
+  quizGenerateRateLimit,
+} from "../controllers/instructorQuizAiController.js";
 import { uploadMaterialFile } from "../middlewares/materialUpload.js";
 import {
   getInstructorAnnouncements,
@@ -74,6 +79,8 @@ router.get("/assignments/:assignmentId/submissions/:submissionId/download", down
 router.patch("/assignments/:assignmentId/submissions/:submissionId/grade", gradeAssignmentSubmission);
 router.get("/quizzes", listInstructorQuizzes);
 router.post("/courses/:courseId/quizzes", createQuiz);
+router.get("/courses/:courseId/quiz/materials", getCourseQuizAiMaterials);
+router.post("/courses/:courseId/quiz/generate", quizGenerateRateLimit, generateCourseQuizDraft);
 router.get("/quizzes/:quizId", getInstructorQuiz);
 router.put("/quizzes/:quizId", updateQuiz);
 router.delete("/quizzes/:quizId", deleteQuiz);

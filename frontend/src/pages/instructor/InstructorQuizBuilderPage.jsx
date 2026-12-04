@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Save,
   ArrowLeft,
+  Sparkles,
 } from "lucide-react";
 import { api } from "../../services/api";
 import { instructorCoursePath, requireInstructorResourceCourse } from "./instructorCoursePath";
@@ -19,6 +20,8 @@ import { Input } from "../../components/ui/Input";
 import { Textarea } from "../../components/ui/Textarea";
 import { LoadingSpinner } from "../../components/ui/LoadingSpinner";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { AiQuizGeneratorModal } from "./components/AiQuizGeneratorModal";
+import { SuccessBanner } from "./components/SuccessBanner";
 import { toLocalDateTimeInput } from "./components/formatters";
 
 const OPTION_IDS = ["A", "B", "C", "D"];
@@ -65,6 +68,8 @@ function QuizEditor({ quizId, course, refreshCourse }) {
   const [timeLimit, setTimeLimit] = useState("30");
   const [questions, setQuestions] = useState(() => [createEmptyQuestion()]);
   const [fieldErrors, setFieldErrors] = useState({});
+  const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [aiFeedback, setAiFeedback] = useState("");
   const saveAttempt = useRef(0);
 
   const initForm = useCallback(async (signal) => {
@@ -142,6 +147,37 @@ function QuizEditor({ quizId, course, refreshCourse }) {
 
   const addQuestion = () => {
     setQuestions((prev) => [...prev, createEmptyQuestion()]);
+  };
+
+  const handleAddAiQuestions = (selectedQuestions) => {
+    if (!Array.isArray(selectedQuestions) || selectedQuestions.length === 0) return;
+    const mapped = selectedQuestions.map((question) => ({
+      id: newQuestionId(),
+      type: "single_choice",
+      prompt: question.prompt,
+      points: Number(question.points) || 2,
+      correctOptionId: question.correctOptionId,
+      explanation: question.explanation ?? "",
+      options: question.options.map(({ id, text }) => ({ id, text })),
+    }));
+    setQuestions((prev) => {
+      const isUntouchedSingleBlank =
+        prev.length === 1 &&
+        !prev[0].prompt.trim() &&
+        !prev[0].correctOptionId &&
+        !(prev[0].explanation || "").trim() &&
+        prev[0].options.every((opt) => !opt.text.trim());
+      return isUntouchedSingleBlank ? mapped : [...prev, ...mapped];
+    });
+    setFieldErrors((prev) => {
+      if (!prev.questions) return prev;
+      const next = { ...prev };
+      delete next.questions;
+      return next;
+    });
+    setAiFeedback(
+      `Added ${mapped.length} AI-generated ${mapped.length === 1 ? "question" : "questions"} to this quiz draft. Review and save when ready.`
+    );
   };
 
   const duplicateQuestion = (qIndex) => {
@@ -273,6 +309,7 @@ function QuizEditor({ quizId, course, refreshCourse }) {
   }
 
   return (
+    <>
     <form onSubmit={handleSubmit} className="lms-page" style={{ paddingBottom: "28px" }}>
       <div className="lms-page-header">
         <div className="lms-page-header-left">
@@ -299,6 +336,7 @@ function QuizEditor({ quizId, course, refreshCourse }) {
       {submitError && (
         <ErrorBanner message={submitError} onRetry={refreshRequired ? () => initForm() : undefined} />
       )}
+      <SuccessBanner message={aiFeedback} onDismiss={() => setAiFeedback("")} />
       {!writableCourse && (
         <div className="lms-notice-banner">
           This course is inactive.
@@ -403,9 +441,21 @@ function QuizEditor({ quizId, course, refreshCourse }) {
       >
         <div className="lms-section-head">
           <h2>2. Questions &amp; Answer Keys ({questions.length})</h2>
-          <Button type="button" variant="outline" size="sm" icon={Plus} onClick={addQuestion}>
-            Add Question
-          </Button>
+          <div className="lms-row-actions">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              icon={Sparkles}
+              disabled={configLocked || saving}
+              onClick={() => setAiModalOpen(true)}
+            >
+              Generate with AI
+            </Button>
+            <Button type="button" variant="outline" size="sm" icon={Plus} onClick={addQuestion}>
+              Add Question
+            </Button>
+          </div>
         </div>
 
         {questions.map((q, qIndex) => {
@@ -600,5 +650,14 @@ function QuizEditor({ quizId, course, refreshCourse }) {
         </Button>
       </div>
     </form>
+
+    <AiQuizGeneratorModal
+      isOpen={aiModalOpen}
+      onClose={() => setAiModalOpen(false)}
+      courseId={courseId}
+      courseName={course.courseName}
+      onAddQuestions={handleAddAiQuestions}
+    />
+    </>
   );
 }

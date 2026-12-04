@@ -4,6 +4,7 @@ import path from "node:path";
 const SUPPORTED_EXTENSIONS = new Set([".pdf", ".docx", ".pptx"]);
 const DEFAULT_CONTROL_TIMEOUT_MS = 30_000;
 const DEFAULT_RAG_TIMEOUT_MS = 90_000;
+const DEFAULT_QUIZ_TIMEOUT_MS = 180_000;
 const DEFAULT_INGESTION_TIMEOUT_MS = 300_000;
 const MAX_AI_FILENAME_LENGTH = 180;
 const WINDOWS_RESERVED_BASENAMES = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
@@ -69,6 +70,7 @@ export function getAiServiceConfig(env = process.env) {
     timeouts: {
       controlMs: parsePositiveInt(env.AI_CONTROL_TIMEOUT_MS, DEFAULT_CONTROL_TIMEOUT_MS),
       ragMs: parsePositiveInt(env.AI_RAG_TIMEOUT_MS, DEFAULT_RAG_TIMEOUT_MS),
+      quizMs: parsePositiveInt(env.AI_QUIZ_TIMEOUT_MS, DEFAULT_QUIZ_TIMEOUT_MS),
       ingestionMs: parsePositiveInt(env.AI_INGESTION_TIMEOUT_MS, DEFAULT_INGESTION_TIMEOUT_MS),
     },
   };
@@ -382,6 +384,121 @@ function validateRagResponse(data, expectedCourseId, authorizedPairs) {
   return data;
 }
 
+function validateQuizCitationScope(citation, expectedCourseId, authorizedPairs) {
+  if (
+    !citation ||
+    typeof citation !== "object" ||
+    String(citation.course_id) !== String(expectedCourseId) ||
+    !Array.isArray(citation.source_spans) ||
+    citation.source_spans.length === 0
+  ) {
+    throw new AiServiceError("AI Service quiz citation failed scope validation.", {
+      code: "AI_SCOPE_VIOLATION",
+      statusCode: 502,
+    });
+  }
+  const key = `${citation.material_id}:${citation.index_version}`;
+  if (!authorizedPairs.has(key)) {
+    throw new AiServiceError("AI Service quiz citation referenced an unauthorized material version.", {
+      code: "AI_SCOPE_VIOLATION",
+      statusCode: 502,
+    });
+  }
+}
+
+function validateQuizGenerationResponse(data, expectedCourseId, authorizedPairs) {
+  if (!data || typeof data !== "object") {
+    throw new AiServiceError("Invalid AI Service quiz generation response.", {
+      code: "AI_INVALID_RESPONSE",
+      statusCode: 502,
+    });
+  }
+  if (!["generated", "partial", "insufficient_context"].includes(data.status)) {
+    throw new AiServiceError("Invalid AI Service quiz generation status.", {
+      code: "AI_INVALID_RESPONSE",
+      statusCode: 502,
+    });
+  }
+  if (!Array.isArray(data.questions) || !Array.isArray(data.citations)) {
+    throw new AiServiceError("Invalid AI Service quiz questions or citations.", {
+      code: "AI_INVALID_RESPONSE",
+      statusCode: 502,
+    });
+  }
+
+  if (data.status === "insufficient_context" && data.questions.length > 0) {
+    throw new AiServiceError("AI Service returned questions for insufficient context.", {
+      code: "AI_INVALID_RESPONSE",
+      statusCode: 502,
+    });
+  }
+
+  if ((data.status === "generated" || data.status === "partial") && data.questions.length === 0) {
+    throw new AiServiceError("AI Service returned no questions for a generated status.", {
+      code: "AI_INVALID_RESPONSE",
+      statusCode: 502,
+    });
+  }
+
+  for (const question of data.questions) {
+    if (
+      !question ||
+      typeof question !== "object" ||
+      typeof question.question !== "string" ||
+      !question.question.trim() ||
+      typeof question.explanation !== "string" ||
+      !question.explanation.trim() ||
+      !["easy", "medium", "hard"].includes(question.difficulty) ||
+      !Array.isArray(question.options) ||
+      question.options.length !== 4 ||
+      !Array.isArray(question.source_ids) ||
+      question.source_ids.length === 0 ||
+      !Array.isArray(question.citations) ||
+      question.citations.length === 0
+    ) {
+      throw new AiServiceError("AI Service returned a malformed generated quiz question.", {
+        code: "AI_INVALID_RESPONSE",
+        statusCode: 502,
+      });
+    }
+
+    const optionIds = new Set();
+    for (const option of question.options) {
+      if (
+        !option ||
+        typeof option.id !== "string" ||
+        !option.id.trim() ||
+        optionIds.has(option.id) ||
+        typeof option.text !== "string" ||
+        !option.text.trim()
+      ) {
+        throw new AiServiceError("AI Service returned invalid quiz answer options.", {
+          code: "AI_INVALID_RESPONSE",
+          statusCode: 502,
+        });
+      }
+      optionIds.add(option.id);
+    }
+
+    if (typeof question.correct_option_id !== "string" || !optionIds.has(question.correct_option_id)) {
+      throw new AiServiceError("AI Service returned an invalid correct answer option.", {
+        code: "AI_INVALID_RESPONSE",
+        statusCode: 502,
+      });
+    }
+
+    for (const citation of question.citations) {
+      validateQuizCitationScope(citation, expectedCourseId, authorizedPairs);
+    }
+  }
+
+  for (const citation of data.citations) {
+    validateQuizCitationScope(citation, expectedCourseId, authorizedPairs);
+  }
+
+  return data;
+}
+
 export function createAiServiceClient({ configProvider = () => getAiServiceConfig(), fetchImpl = globalThis.fetch } = {}) {
   async function sendRequest(pathname, { method = "GET", headers = {}, body, timeoutMs, authenticated = true } = {}) {
     const config = configProvider();
@@ -559,6 +676,61 @@ export function createAiServiceClient({ configProvider = () => getAiServiceConfi
       });
 
       return validateRagResponse(data, courseId, authorizedPairs);
+    },
+
+    async generateQuizDraft({
+      courseId,
+      activeVersions,
+      selectedMaterialIds,
+      numQuestions,
+      difficulty,
+      topic = null,
+      language = "en",
+      maxContextTokens,
+    }) {
+      const config = configProvider();
+      if (!config) {
+        throw new AiServiceError("AI Service integration is not configured.", {
+          code: "AI_SERVICE_NOT_CONFIGURED",
+          statusCode: 503,
+          retryable: true,
+        });
+      }
+
+      const normalizedVersions = activeVersions.map((v) => ({
+        material_id: String(v.materialId ?? v.material_id),
+        index_version: String(v.indexVersion ?? v.index_version),
+        total_chunks: Number(v.totalChunks ?? v.total_chunks),
+      }));
+
+      const normalizedSelectedIds = selectedMaterialIds.map((id) => String(id));
+
+      const payload = {
+        course_id: String(courseId),
+        active_versions: normalizedVersions,
+        selected_material_ids: normalizedSelectedIds,
+        num_questions: Number(numQuestions),
+        difficulty: String(difficulty),
+        topic: typeof topic === "string" && topic.trim() ? topic.trim() : null,
+        language: String(language),
+        ...(maxContextTokens !== undefined ? { max_context_tokens: maxContextTokens } : {}),
+      };
+
+      const selectedSet = new Set(normalizedSelectedIds);
+      const authorizedPairs = new Set(
+        normalizedVersions
+          .filter((v) => selectedSet.has(v.material_id))
+          .map((v) => `${v.material_id}:${v.index_version}`)
+      );
+
+      const data = await sendRequest("/internal/quiz/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        timeoutMs: config.timeouts.quizMs,
+      });
+
+      return validateQuizGenerationResponse(data, courseId, authorizedPairs);
     },
   };
 }

@@ -223,6 +223,17 @@ export const api = {
   getInstructorQuizResults: (quizId, { signal } = {}) =>
     request(`/instructor/quizzes/${encodeURIComponent(quizId)}/results`, { signal }),
 
+  getInstructorQuizAiMaterials: (courseId, { signal } = {}) =>
+    request(`/instructor/courses/${encodeURIComponent(courseId)}/quiz/materials`, { signal }),
+
+  generateInstructorQuizWithAi: (courseId, body, { signal } = {}) =>
+    request(`/instructor/courses/${encodeURIComponent(courseId)}/quiz/generate`, {
+      method: "POST",
+      body,
+      signal,
+      timeoutMs: 185_000,
+    }),
+
   // I06: Monitor Students (Gradebook & Learning Progress)
   getInstructorCourseGradebook: (courseId, params = {}, { signal } = {}) => {
     const query = new URLSearchParams(params).toString();
