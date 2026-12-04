@@ -187,6 +187,19 @@ class RAGMetricsResponse(AttributeResponse):
 
     citation_count: int
 
+    # Optional Phase 4 Advanced RAG metrics (backward-compatible).
+    query_embedding_time: float | None = None
+    dense_retrieval_time: float | None = None
+    sparse_retrieval_time: float | None = None
+    fusion_time: float | None = None
+    reranking_time: float | None = None
+
+    dense_candidate_count: int | None = None
+    sparse_candidate_count: int | None = None
+    fused_candidate_count: int | None = None
+    reranked_candidate_count: int | None = None
+    rerank_selected_count: int | None = None
+
 
 class GenerationMetadataResponse(AttributeResponse):
 

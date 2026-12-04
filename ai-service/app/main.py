@@ -1,4 +1,15 @@
+import sys
+from pathlib import Path
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
+
+if "pytest" not in sys.modules:
+    load_dotenv(
+        Path(__file__).resolve().parent.parent / ".env",
+        override=False,
+    )
+
 from app.api.ingestion import router as ingestion_router
 from app.api.rag import router as rag_router
 app = FastAPI(title="University LMS AI Service")

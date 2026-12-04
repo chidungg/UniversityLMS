@@ -28,6 +28,24 @@ from app.services.rag_pipeline import (
     run_basic_rag,
 )
 
+from app.services.rag_config import (
+    RAGConfigurationError,
+    get_rag_retrieval_config,
+)
+
+from app.services.advanced_rag_pipeline import (
+    run_hybrid_rag,
+    run_advanced_rag,
+)
+
+from app.services.hybrid_retrieval_service import (
+    HybridRetrievalError,
+)
+
+from app.services.reranker_service import (
+    RerankerError,
+)
+
 from app.services.gemini_service import (
     GeminiServiceError,
     GeminiConfigurationError,
@@ -93,15 +111,77 @@ def ask_question(
 
     try:
 
-        result = run_basic_rag(
-            question=request.question,
-            course_id=request.course_id,
-            active_versions=active_versions,
-            top_k=request.top_k,
-            max_context_tokens=(
-                request.max_context_tokens
-            ),
-        )
+        retrieval_config = get_rag_retrieval_config()
+
+        if retrieval_config.strategy == "dense":
+
+            result = run_basic_rag(
+                question=request.question,
+                course_id=request.course_id,
+                active_versions=active_versions,
+                top_k=request.top_k,
+                max_context_tokens=(
+                    request.max_context_tokens
+                ),
+            )
+
+        elif retrieval_config.strategy == "hybrid":
+
+            result = run_hybrid_rag(
+                question=request.question,
+                course_id=request.course_id,
+                active_versions=active_versions,
+                top_k=request.top_k,
+                max_context_tokens=(
+                    request.max_context_tokens
+                ),
+                dense_candidates=max(
+                    retrieval_config.dense_candidates,
+                    request.top_k,
+                ),
+                sparse_candidates=max(
+                    retrieval_config.sparse_candidates,
+                    request.top_k,
+                ),
+                rrf_k=retrieval_config.rrf_k,
+            )
+
+        else:
+
+            result = run_advanced_rag(
+                question=request.question,
+                course_id=request.course_id,
+                active_versions=active_versions,
+                top_k=request.top_k,
+                max_context_tokens=(
+                    request.max_context_tokens
+                ),
+                dense_candidates=max(
+                    retrieval_config.dense_candidates,
+                    request.top_k,
+                ),
+                sparse_candidates=max(
+                    retrieval_config.sparse_candidates,
+                    request.top_k,
+                ),
+                rrf_k=retrieval_config.rrf_k,
+                rerank_candidates=max(
+                    retrieval_config.rerank_candidates,
+                    request.top_k,
+                ),
+                reranker_model=(
+                    retrieval_config.reranker_model
+                ),
+                reranker_batch_size=(
+                    retrieval_config.reranker_batch_size
+                ),
+                reranker_max_length=(
+                    retrieval_config.reranker_max_length
+                ),
+                reranker_normalize=(
+                    retrieval_config.reranker_normalize
+                ),
+            )
 
         answer = result.answer_result
 
@@ -143,6 +223,18 @@ def ask_question(
             generation=generation,
         )
 
+    except RAGConfigurationError as exc:
+
+        logger.error(
+            "RAG retrieval configuration failure: %s",
+            type(exc).__name__,
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="RAG retrieval strategy not properly configured",
+        ) from None
+
     except GeminiConfigurationError as exc:
 
         logger.error(
@@ -160,6 +252,8 @@ def ask_question(
         StructuredAnswerError,
         CitationError,
         RetrievalResultError,
+        HybridRetrievalError,
+        RerankerError,
     ) as exc:
 
         logger.error(
