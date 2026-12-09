@@ -1,0 +1,360 @@
+[{
+  "_id": {
+    "$oid": "bb521ae4b95fcdfc2756eb32"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-10-08T09:00:00.000Z"
+  },
+  "description": "Submit your solution, source code, or methodology report. Maximum 10 points.",
+  "dueDate": {
+    "$date": "2026-10-25T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Build a Student Management Program"
+},
+{
+  "_id": {
+    "$oid": "bdf2b3c3898373057715f55c"
+  },
+  "__v": 1,
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-10-15T09:00:00.000Z"
+  },
+  "description": "Individual assignment; explain your conceptual approach and empirical results.",
+  "dueDate": {
+    "$date": "2026-11-07T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Array and String Processing"
+},
+{
+  "_id": {
+    "$oid": "6b91ab29a14fd697de5c1a19"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-10-22T09:00:00.000Z"
+  },
+  "description": "Final topic assignment covering all concepts of the module.",
+  "dueDate": {
+    "$date": "2026-11-19T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Comprehensive Programming Project"
+},
+{
+  "_id": {
+    "$oid": "95be1ed40a7420a96d88c793"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "createdAt": {
+    "$date": "2026-10-08T09:00:00.000Z"
+  },
+  "description": "Submit your solution, source code, or methodology report. Maximum 10 points.",
+  "dueDate": {
+    "$date": "2026-10-25T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Library Management ERD Design"
+},
+{
+  "_id": {
+    "$oid": "daf35b8169119f7d1d26f340"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "createdAt": {
+    "$date": "2026-10-15T09:00:00.000Z"
+  },
+  "description": "Individual assignment; explain your conceptual approach and empirical results.",
+  "dueDate": {
+    "$date": "2026-11-07T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Assignment Management REST API"
+},
+{
+  "_id": {
+    "$oid": "0e5e553690ef64da1ece1c2e"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "createdAt": {
+    "$date": "2026-10-08T09:00:00.000Z"
+  },
+  "description": "Submit your solution, source code, or methodology report. Maximum 10 points.",
+  "dueDate": {
+    "$date": "2026-10-25T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Build Course Landing Page"
+},
+{
+  "_id": {
+    "$oid": "10fd3394bda2520cd6e16463"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "createdAt": {
+    "$date": "2026-10-22T09:00:00.000Z"
+  },
+  "description": "Final topic assignment covering all concepts of the module.",
+  "dueDate": {
+    "$date": "2026-11-19T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Query Optimization with Indexes"
+},
+{
+  "_id": {
+    "$oid": "e4b8de4fde78f176782ab7bc"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "createdAt": {
+    "$date": "2026-10-22T09:00:00.000Z"
+  },
+  "description": "Final topic assignment covering all concepts of the module.",
+  "dueDate": {
+    "$date": "2026-11-19T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Software Test Plan Formulation"
+},
+{
+  "_id": {
+    "$oid": "ed2819f71f316a9aa12f0e9c"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "createdAt": {
+    "$date": "2026-10-15T09:00:00.000Z"
+  },
+  "description": "Individual assignment; explain your conceptual approach and empirical results.",
+  "dueDate": {
+    "$date": "2026-11-07T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Analytical SQL Query Formulation"
+},
+{
+  "_id": {
+    "$oid": "a8abb6fd1127aba0295e5c6b"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "createdAt": {
+    "$date": "2026-10-08T09:00:00.000Z"
+  },
+  "description": "Submit your solution, source code, or methodology report. Maximum 10 points.",
+  "dueDate": {
+    "$date": "2026-10-25T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "LMS Use Case Specification"
+},
+{
+  "_id": {
+    "$oid": "0c094f8c0af9bfa88791ecae"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "createdAt": {
+    "$date": "2026-10-15T09:00:00.000Z"
+  },
+  "description": "Individual assignment; explain your conceptual approach and empirical results.",
+  "dueDate": {
+    "$date": "2026-11-07T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Class Diagram Architecture Design"
+},
+{
+  "_id": {
+    "$oid": "d4ef774cd5e78ec69124b792"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "createdAt": {
+    "$date": "2026-10-22T09:00:00.000Z"
+  },
+  "description": "Final topic assignment covering all concepts of the module.",
+  "dueDate": {
+    "$date": "2026-11-19T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Integrate React with Express Backend"
+},
+{
+  "_id": {
+    "$oid": "ca5457e6356e14537c6a3df1"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "createdAt": {
+    "$date": "2026-10-15T09:00:00.000Z"
+  },
+  "description": "Individual assignment; explain your conceptual approach and empirical results.",
+  "dueDate": {
+    "$date": "2026-11-07T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Classification Model Construction"
+},
+{
+  "_id": {
+    "$oid": "66125513072810941b4c5202"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "createdAt": {
+    "$date": "2026-10-22T09:00:00.000Z"
+  },
+  "description": "Final topic assignment covering all concepts of the module.",
+  "dueDate": {
+    "$date": "2026-11-19T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Precision and Recall Evaluation"
+},
+{
+  "_id": {
+    "$oid": "deb93ef3b386313a1b884496"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "createdAt": {
+    "$date": "2026-10-08T09:00:00.000Z"
+  },
+  "description": "Submit your solution, source code, or methodology report. Maximum 10 points.",
+  "dueDate": {
+    "$date": "2026-10-25T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "TCP Packet Capture and Analysis"
+},
+{
+  "_id": {
+    "$oid": "5313fdcb35562478f6bd0fd7"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "createdAt": {
+    "$date": "2026-10-08T09:00:00.000Z"
+  },
+  "description": "Submit your solution, source code, or methodology report. Maximum 10 points.",
+  "dueDate": {
+    "$date": "2026-10-25T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Exploratory Dataset Analysis"
+},
+{
+  "_id": {
+    "$oid": "8b0a5a8a48d3e3ba919503bf"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "0751f894c79d315d601ac716"
+  },
+  "createdAt": {
+    "$date": "2026-06-02T09:00:00.000Z"
+  },
+  "description": "Submit your solution, source code, or methodology report. Maximum 10 points.",
+  "dueDate": {
+    "$date": "2026-07-02T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Logic and Proof Techniques"
+},
+{
+  "_id": {
+    "$oid": "da95b178ca80867260d15128"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "createdAt": {
+    "$date": "2026-10-22T09:00:00.000Z"
+  },
+  "description": "Final topic assignment covering all concepts of the module.",
+  "dueDate": {
+    "$date": "2026-11-19T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "DNS and HTTP Protocol Investigation"
+},
+{
+  "_id": {
+    "$oid": "cf67d4575e2377f1af5551be"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "createdAt": {
+    "$date": "2026-10-15T09:00:00.000Z"
+  },
+  "description": "Individual assignment; explain your conceptual approach and empirical results.",
+  "dueDate": {
+    "$date": "2026-11-07T23:59:00.000Z"
+  },
+  "maxScore": 10,
+  "title": "Campus LAN Architecture Design"
+},
+{
+  "_id": {
+    "$oid": "6b09748fe708f1e084b812f5"
+  },
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "title": "Comprehensive Programming Project 1",
+  "description": "",
+  "dueDate": {
+    "$date": "2026-12-04T16:59:00.000Z"
+  },
+  "maxScore": 10,
+  "createdAt": {
+    "$date": "2026-11-27T12:16:15.011Z"
+  },
+  "__v": 2
+}]

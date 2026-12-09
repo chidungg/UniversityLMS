@@ -1,0 +1,2731 @@
+[{
+  "_id": {
+    "$oid": "577ca58ae4a1c975f1869a83"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "879c69a1cb7cef21f43e5e84"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-10-22T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b35d5047b34f766ef9f763df"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "d79fe7bc876c2355d37d1c54"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "879c69a1cb7cef21f43e5e84"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-10-22T08:06:00.000Z"
+  },
+  "studentId": {
+    "$oid": "15b4872065193f457d7799c7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:26:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "e62c38b5fecfb3995dd2aa5d"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "879c69a1cb7cef21f43e5e84"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-10-22T08:04:00.000Z"
+  },
+  "studentId": {
+    "$oid": "87f4d171dbd52c36af4ed303"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:24:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "34dba9621dfe1a0d9eb9ae78"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "879c69a1cb7cef21f43e5e84"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-10-22T08:05:00.000Z"
+  },
+  "studentId": {
+    "$oid": "977bb853db6d8895beca75c7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:25:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "561517e78584408ca44cd434"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "879c69a1cb7cef21f43e5e84"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-10-22T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "cffd31b345ac41ac48e5b2a9"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "46c6fce7d1bb8b5bdab10c05"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "a45479d501ff2165cc332aad"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-10-22T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "cffd31b345ac41ac48e5b2a9"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "ee6e7a1a5b98296f7167ef45"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "ee7f2619bb9db8576b1e9a78"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-11-08T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b35d5047b34f766ef9f763df"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "04d1eb56308959a421e650e4"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "a45479d501ff2165cc332aad"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-10-22T08:05:00.000Z"
+  },
+  "studentId": {
+    "$oid": "d6b25dcd8bfaf73a904486b5"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:25:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "81326afc24148d0b2fb08d6e"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "a45479d501ff2165cc332aad"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-10-22T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "977bb853db6d8895beca75c7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "eba2866828caf2da3f9c9ece"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "a45479d501ff2165cc332aad"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-10-22T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b35d5047b34f766ef9f763df"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "f90f6b9777f0c24d2488f0bc"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "a45479d501ff2165cc332aad"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-10-22T08:04:00.000Z"
+  },
+  "studentId": {
+    "$oid": "15b4872065193f457d7799c7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:24:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "36b12cc2549813c270ef9c4c"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "a45479d501ff2165cc332aad"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-10-22T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "87f4d171dbd52c36af4ed303"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "2d8c3c3c5c82e0addc3e29e6"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "ee7f2619bb9db8576b1e9a78"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-11-08T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "cffd31b345ac41ac48e5b2a9"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "80837a2edb3d748f36745b96"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "4b524c8113f0e5e548b70549"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-10-22T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "87f4d171dbd52c36af4ed303"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "54622644db31acee1b3c26f8"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "6736080b1535a1b636026967"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-11-08T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b35d5047b34f766ef9f763df"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "53c9c1275c82a74893a817a6"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "6736080b1535a1b636026967"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-11-08T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "977bb853db6d8895beca75c7"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "843ef91bad4a60a60e22ffa8"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "4b524c8113f0e5e548b70549"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-10-22T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "d6b25dcd8bfaf73a904486b5"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "abd39d11fc8d63c8111e4f02"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "a45479d501ff2165cc332aad"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-10-22T08:06:00.000Z"
+  },
+  "studentId": {
+    "$oid": "2d27a055a18aed7ea5904bce"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:26:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "59e140cb45975d50abd2b7c2"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "4b524c8113f0e5e548b70549"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-10-22T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "977bb853db6d8895beca75c7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "654f4477c01ef13c11209bb6"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "6736080b1535a1b636026967"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-11-08T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "87f4d171dbd52c36af4ed303"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "b25e79c89c2effd1edb965c6"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "6736080b1535a1b636026967"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "cffd31b345ac41ac48e5b2a9"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "424c094909bd21143b8d7dd1"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "4b524c8113f0e5e548b70549"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-10-22T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "15b4872065193f457d7799c7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "02b5f30861fac76e4860e3cb"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "207f8bbea09a337d4f25a311"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-11-08T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b974e5e4bdfe6d893e374f0c"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "2d06cf630ce56b55faf91346"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "4b524c8113f0e5e548b70549"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-10-22T08:04:00.000Z"
+  },
+  "studentId": {
+    "$oid": "2d27a055a18aed7ea5904bce"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:24:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "8f453b0a863d31ced6d2fd62"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "2a436b734415707641876fc5"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-10-22T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "2d27a055a18aed7ea5904bce"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "5b0af39a0d668e293eb30d1b"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "2a436b734415707641876fc5"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-10-22T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b974e5e4bdfe6d893e374f0c"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "282975e7340df59ed4685993"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "8a6e3c4fdc1e8eaa0f5cd024"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-10-22T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "15b4872065193f457d7799c7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "8b495519824c6239e32cd132"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "9fc029b26308a6e4c4f30487"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-11-08T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "15b4872065193f457d7799c7"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "34d17a75cc16e03711c39c39"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "207f8bbea09a337d4f25a311"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "15b4872065193f457d7799c7"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "3b1d707f04964e892a6ef7ba"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "2a436b734415707641876fc5"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-10-22T08:05:00.000Z"
+  },
+  "studentId": {
+    "$oid": "df6f4a311591794a703cddb1"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:25:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "7f2f1fbab55323d8018da289"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "87c53ca3ecb1fff8d0516171"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-11-08T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "a0ad1c7fdf9bebcf28969ce7"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "34c459e54d05a67d836c5fa2"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "4b524c8113f0e5e548b70549"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-10-22T08:06:00.000Z"
+  },
+  "studentId": {
+    "$oid": "a0ad1c7fdf9bebcf28969ce7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:26:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "8fedcbe62e97e4286f2be18f"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "8a6e3c4fdc1e8eaa0f5cd024"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-10-22T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "d6b25dcd8bfaf73a904486b5"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "91d4ff75a18f66662833da25"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "8a6e3c4fdc1e8eaa0f5cd024"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-10-22T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b974e5e4bdfe6d893e374f0c"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ffcc2f701e39c4c6adaaaf6"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "8a6e3c4fdc1e8eaa0f5cd024"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-10-22T08:05:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b1291ac6349fab86499d31ac"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:25:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "be80b0a2699dc0c440d2ed14"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "8a6e3c4fdc1e8eaa0f5cd024"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-10-22T08:06:00.000Z"
+  },
+  "studentId": {
+    "$oid": "25da1b94e5a690417d88f372"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:26:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "24c49622b352d8c656066cb2"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "2a436b734415707641876fc5"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-10-22T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "a0ad1c7fdf9bebcf28969ce7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "1e2729ff70bd0de3e845eb76"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "87c53ca3ecb1fff8d0516171"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "2d27a055a18aed7ea5904bce"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "9c8dd114b209eb5c80ab1c22"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "9fc029b26308a6e4c4f30487"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-11-08T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "977bb853db6d8895beca75c7"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "4c7d1f9a5f9f299414045dc1"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "8a6e3c4fdc1e8eaa0f5cd024"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-10-22T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "2d27a055a18aed7ea5904bce"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "3072926313df2fb08c4891b9"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "9fc029b26308a6e4c4f30487"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "87f4d171dbd52c36af4ed303"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "bb88343de7f92d1d9357536c"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "2a436b734415707641876fc5"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-10-22T08:04:00.000Z"
+  },
+  "studentId": {
+    "$oid": "25da1b94e5a690417d88f372"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:24:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "df3ad8be1885fbcd2e08291b"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "87c53ca3ecb1fff8d0516171"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-11-08T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b974e5e4bdfe6d893e374f0c"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "513ba32e28b1cba6a7c414a4"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "4b524c8113f0e5e548b70549"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-10-22T08:05:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b974e5e4bdfe6d893e374f0c"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:25:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "068fe721562769d2a10fb845"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "D"
+    }
+  ],
+  "quizId": {
+    "$oid": "9fc029b26308a6e4c4f30487"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-11-08T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "d6b25dcd8bfaf73a904486b5"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "70b7dd0863663602ecd7b575"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "207f8bbea09a337d4f25a311"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-11-08T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "d6b25dcd8bfaf73a904486b5"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "c306bfec680c944a23248653"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "207f8bbea09a337d4f25a311"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-11-08T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "2d27a055a18aed7ea5904bce"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "a689f3249b899dfccd43e8e5"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "2a436b734415707641876fc5"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-10-22T08:06:00.000Z"
+  },
+  "studentId": {
+    "$oid": "1060b38ccbbf18053d43b633"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:26:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "1fa1e0c172670eec414ce816"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "8a6e3c4fdc1e8eaa0f5cd024"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-10-22T08:04:00.000Z"
+  },
+  "studentId": {
+    "$oid": "a0ad1c7fdf9bebcf28969ce7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:24:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "ef4f7e7988fc9a419774ac75"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "2a436b734415707641876fc5"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-10-22T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b1291ac6349fab86499d31ac"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "14ea17cd28408ac723018392"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "c12caaa757055c81b7efb962"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-10-22T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b1291ac6349fab86499d31ac"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "fcdffb3007214c3425a8615a"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "87c53ca3ecb1fff8d0516171"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-11-08T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b1291ac6349fab86499d31ac"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "82c4200e9f2cf3fe59f92d75"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "c12caaa757055c81b7efb962"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-10-22T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "a0ad1c7fdf9bebcf28969ce7"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "35e7016809cc932859eb04e5"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "c12caaa757055c81b7efb962"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-10-22T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "25da1b94e5a690417d88f372"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "83990e57f524958066579505"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "c12caaa757055c81b7efb962"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-10-22T08:04:00.000Z"
+  },
+  "studentId": {
+    "$oid": "1060b38ccbbf18053d43b633"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:24:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "e06739a24c646ed670b969d7"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "c12caaa757055c81b7efb962"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-10-22T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "df6f4a311591794a703cddb1"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "7e83ea825142aa485b09027a"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "c12caaa757055c81b7efb962"
+  },
+  "result": 8,
+  "startedAt": {
+    "$date": "2026-10-22T08:05:00.000Z"
+  },
+  "studentId": {
+    "$oid": "1ed4e106e972b63246c3b060"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:25:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "f4467e8deb77bba78e7b8524"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "A"
+    }
+  ],
+  "quizId": {
+    "$oid": "c12caaa757055c81b7efb962"
+  },
+  "result": 10,
+  "startedAt": {
+    "$date": "2026-10-22T08:06:00.000Z"
+  },
+  "studentId": {
+    "$oid": "98e3e1c5b7b884cf0f622a4d"
+  },
+  "submittedAt": {
+    "$date": "2026-10-22T08:26:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "f49526951b0122454b3de9ae"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "44bc03a60afbe46d54f6ba39"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "a0ad1c7fdf9bebcf28969ce7"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "5aea8098647a59ed0d345771"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "44bc03a60afbe46d54f6ba39"
+  },
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-11-08T08:02:00.000Z"
+  },
+  "studentId": {
+    "$oid": "25da1b94e5a690417d88f372"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:22:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "be4b812f4b9f741f6ba124e4"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "quizId": {
+    "$oid": "f6f39c74d8f5eeef9843c54a"
+  },
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-06-17T08:00:00.000Z"
+  },
+  "studentId": {
+    "$oid": "25da1b94e5a690417d88f372"
+  },
+  "submittedAt": {
+    "$date": "2026-06-17T08:20:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "805d17a892d1b592a4a99166"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "44bc03a60afbe46d54f6ba39"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-11-08T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "b1291ac6349fab86499d31ac"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "68c0a95ed77a29a793aa0da3"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "f6f39c74d8f5eeef9843c54a"
+  },
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-06-17T08:01:00.000Z"
+  },
+  "studentId": {
+    "$oid": "df6f4a311591794a703cddb1"
+  },
+  "submittedAt": {
+    "$date": "2026-06-17T08:21:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "540db2d4e9af6cdd211ec522"
+  },
+  "__v": 0,
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "C"
+    }
+  ],
+  "quizId": {
+    "$oid": "44bc03a60afbe46d54f6ba39"
+  },
+  "result": 6,
+  "startedAt": {
+    "$date": "2026-11-08T08:03:00.000Z"
+  },
+  "studentId": {
+    "$oid": "df6f4a311591794a703cddb1"
+  },
+  "submittedAt": {
+    "$date": "2026-11-08T08:23:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b09783ee708f1e084b812f8"
+  },
+  "quizId": {
+    "$oid": "879c69a1cb7cef21f43e5e84"
+  },
+  "studentId": {
+    "$oid": "1d0896ec8cc60f07c79dfeb1"
+  },
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "B"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "result": 4,
+  "startedAt": {
+    "$date": "2026-11-27T12:31:58.641Z"
+  },
+  "submittedAt": {
+    "$date": "2026-11-27T12:32:52.179Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b0a74cbaecb370eed3cb9c2"
+  },
+  "quizId": {
+    "$oid": "6b0a74a4aecb370eed3cb9bf"
+  },
+  "studentId": {
+    "$oid": "1d0896ec8cc60f07c79dfeb1"
+  },
+  "answers": [
+    {
+      "questionId": "q-1v9s96u-7ps4hw",
+      "selectedOptionId": "A"
+    }
+  ],
+  "result": 2,
+  "startedAt": {
+    "$date": "2026-11-28T06:29:31.912Z"
+  },
+  "submittedAt": {
+    "$date": "2026-11-28T06:29:36.240Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b13faf3bed493a834490c05"
+  },
+  "quizId": {
+    "$oid": "44bc03a60afbe46d54f6ba39"
+  },
+  "studentId": {
+    "$oid": "1d0896ec8cc60f07c79dfeb1"
+  },
+  "answers": [
+    {
+      "questionId": "Q1",
+      "selectedOptionId": "A"
+    },
+    {
+      "questionId": "Q2",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q3",
+      "selectedOptionId": "C"
+    },
+    {
+      "questionId": "Q4",
+      "selectedOptionId": "D"
+    },
+    {
+      "questionId": "Q5",
+      "selectedOptionId": "B"
+    }
+  ],
+  "result": 0,
+  "startedAt": {
+    "$date": "2026-12-05T11:52:19.278Z"
+  },
+  "submittedAt": {
+    "$date": "2026-12-05T11:52:46.072Z"
+  },
+  "__v": 0
+}]
