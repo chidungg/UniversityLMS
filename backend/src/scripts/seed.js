@@ -1,14 +1,21 @@
-require('dotenv').config();
-const fs = require('fs');
-const path = require('path');
-const { MongoClient } = require('mongodb');
-const { EJSON } = require('bson');
+import 'dotenv/config';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { MongoClient } from 'mongodb';
+import { EJSON } from 'bson';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const SEED_DIR = path.join(__dirname, '../../seed-data');
 
 async function runSeed() {
   if (!process.env.MONGO_URI) {
     throw new Error('Missing MONGO_URI in backend/.env');
+  }
+
+  if (!fs.existsSync(SEED_DIR)) {
+    throw new Error(`Seed directory not found: ${SEED_DIR}`);
   }
 
   const client = new MongoClient(process.env.MONGO_URI);
@@ -23,7 +30,9 @@ async function runSeed() {
     }
 
     for (const file of files) {
-      const collectionName = path.basename(file, '.json');
+      const collectionName = path
+        .basename(file, '.json')
+        .replace(/^UniversityLMS\./, '');
       const raw = fs.readFileSync(path.join(SEED_DIR, file), 'utf-8');
       const docs = EJSON.parse(raw);
 
