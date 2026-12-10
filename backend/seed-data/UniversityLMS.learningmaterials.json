@@ -1,0 +1,263 @@
+[{
+  "_id": {
+    "$oid": "b17992268545a022f803fb3e"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "description": "Lecture slides covering core concepts with illustrative examples.",
+  "title": "Lecture: Data Modeling",
+  "type": "LectureNote",
+  "uploadedAt": {
+    "$date": "2026-10-12T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "b015e8c096de17cc4569f74e"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "description": "Recorded video lesson walking through the topic step by step.",
+  "title": "Video Lesson: UML and Use Cases",
+  "type": "Video",
+  "uploadedAt": {
+    "$date": "2026-10-17T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ad8b8c04d7b0672eae5b092"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "description": "Recorded video lesson walking through the topic step by step.",
+  "title": "Video Lesson: Queries and Filtering",
+  "type": "Video",
+  "uploadedAt": {
+    "$date": "2026-10-18T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "64c837f9d3d33bfd7b503b96"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "description": "Lab exercises and reference documents for hands-on practice.",
+  "title": "Lab Material: Indexing and Optimization",
+  "type": "Attachment",
+  "uploadedAt": {
+    "$date": "2026-10-24T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "9fba60e21d71bf376f3691cb"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "description": "Lab exercises and reference documents for hands-on practice.",
+  "title": "Lab Material: API Integration",
+  "type": "Attachment",
+  "uploadedAt": {
+    "$date": "2026-10-25T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "787a2f866c743bf1f3095756"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "description": "Lab exercises and reference documents for hands-on practice.",
+  "title": "Lab Material: Software Testing",
+  "type": "Attachment",
+  "uploadedAt": {
+    "$date": "2026-10-23T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "eba28053f2a18c975adfb9d9"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "description": "Lecture slides covering core concepts with illustrative examples.",
+  "title": "Lecture: HTTP and REST",
+  "type": "LectureNote",
+  "uploadedAt": {
+    "$date": "2026-10-13T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "ce5a790e8165b4cb2bc0690b"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "description": "Lecture slides covering core concepts with illustrative examples.",
+  "title": "Lecture: Requirements Analysis",
+  "type": "LectureNote",
+  "uploadedAt": {
+    "$date": "2026-10-11T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "d255c2225722eb68a433020c"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "description": "Recorded video lesson walking through the topic step by step.",
+  "title": "Video Lesson: React Components",
+  "type": "Video",
+  "uploadedAt": {
+    "$date": "2026-10-19T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "cf4d3118b18960c548cc2a32"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "description": "Recorded video lesson walking through the topic step by step.",
+  "title": "Video Lesson: Supervised Learning",
+  "type": "Video",
+  "uploadedAt": {
+    "$date": "2026-10-19T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "57090c778d9ac3b8d6ac5e0c"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "description": "Lab exercises and reference documents for hands-on practice.",
+  "title": "Lab Material: Network Services",
+  "type": "Attachment",
+  "uploadedAt": {
+    "$date": "2026-10-24T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "aef3e7cd1e2d28f9d24a88a0"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "description": "Recorded video lesson walking through the topic step by step.",
+  "title": "Video Lesson: Routing and IP Addressing",
+  "type": "Video",
+  "uploadedAt": {
+    "$date": "2026-10-18T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "c9ed5b72220bf0a4e035bd3a"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "description": "Lecture slides covering core concepts with illustrative examples.",
+  "title": "Lecture: AI Overview",
+  "type": "LectureNote",
+  "uploadedAt": {
+    "$date": "2026-10-13T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "af5c36003418dc0add266fe8"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "description": "Lab exercises and reference documents for hands-on practice.",
+  "title": "Lab Material: Model Evaluation",
+  "type": "Attachment",
+  "uploadedAt": {
+    "$date": "2026-10-25T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6a54c25fc41ded3917ff7442"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "0751f894c79d315d601ac716"
+  },
+  "description": "Lecture slides covering core concepts with illustrative examples.",
+  "title": "Lecture: Propositional Logic",
+  "type": "LectureNote",
+  "uploadedAt": {
+    "$date": "2026-10-11T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "2c67ff07be58ff0c2c0f86a4"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "description": "Lecture slides covering core concepts with illustrative examples.",
+  "title": "Lecture: TCP/IP Model",
+  "type": "LectureNote",
+  "uploadedAt": {
+    "$date": "2026-10-12T09:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b10fcaa259da78e67663a92"
+  },
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "title": "Week 03 — UNIT III",
+  "description": "",
+  "type": "LectureNote",
+  "fileUrl": "/api/student/materials/6b10fcaa259da78e67663a92/download",
+  "fileName": "UNIT III.pdf",
+  "fileSize": 505623,
+  "storageKey": "99393392-c018-451e-986d-1f4be2e7da9b.pdf",
+  "uploadedAt": {
+    "$date": "2026-12-03T05:22:50.575Z"
+  },
+  "__v": 0,
+  "aiAvailableForRag": true,
+  "aiIndexVersion": "v1",
+  "aiStatus": "ready",
+  "aiTotalChunks": 60
+}]

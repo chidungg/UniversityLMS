@@ -1,0 +1,633 @@
+[{
+  "_id": {
+    "$oid": "6b10e11b7ced8e5e5dd7754a"
+  },
+  "materialId": {
+    "$oid": "6b10e11adb6744ed1c664278"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:17:37.834Z"
+  },
+  "cleanupAttempts": 1,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T03:25:15.005Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:02:08.023Z"
+  },
+  "fileName": "PecinovskyOOP.pdf",
+  "fileSize": 6209574,
+  "fileType": "pdf",
+  "ingestionAttempts": 0,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": "0c2369e9-78ee-442f-996d-4306740cb02e.pdf",
+  "updatedAt": {
+    "$date": "2026-12-03T05:17:37.834Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 1
+},
+{
+  "_id": {
+    "$oid": "6b10f7d57ced8e5e5dd78390"
+  },
+  "materialId": {
+    "$oid": "6b03bb474a0f785829e7145d"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:02:12.002Z"
+  },
+  "cleanupAttempts": 0,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:02:12.002Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:02:12.002Z"
+  },
+  "fileName": null,
+  "fileSize": null,
+  "fileType": null,
+  "ingestionAttempts": 0,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": null,
+  "updatedAt": {
+    "$date": "2026-12-03T05:02:12.002Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 0
+},
+{
+  "_id": {
+    "$oid": "6b10f7d97ced8e5e5dd78391"
+  },
+  "materialId": {
+    "$oid": "b975fb846d9a5fb594f08508"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:02:16.040Z"
+  },
+  "cleanupAttempts": 0,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:02:16.040Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:02:16.040Z"
+  },
+  "fileName": null,
+  "fileSize": null,
+  "fileType": null,
+  "ingestionAttempts": 0,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": null,
+  "updatedAt": {
+    "$date": "2026-12-03T05:02:16.040Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 0
+},
+{
+  "_id": {
+    "$oid": "6b10f7db7ced8e5e5dd78392"
+  },
+  "materialId": {
+    "$oid": "d3ca1009121689f42afd8f69"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:02:18.631Z"
+  },
+  "cleanupAttempts": 0,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:02:18.631Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:02:18.631Z"
+  },
+  "fileName": null,
+  "fileSize": null,
+  "fileType": null,
+  "ingestionAttempts": 0,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": null,
+  "updatedAt": {
+    "$date": "2026-12-03T05:02:18.631Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 0
+},
+{
+  "_id": {
+    "$oid": "6b10f7dd7ced8e5e5dd78393"
+  },
+  "materialId": {
+    "$oid": "1e1d580c1e0ea82ed1da90bc"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:02:20.964Z"
+  },
+  "cleanupAttempts": 0,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:02:20.964Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:02:20.964Z"
+  },
+  "fileName": null,
+  "fileSize": null,
+  "fileType": null,
+  "ingestionAttempts": 0,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": null,
+  "updatedAt": {
+    "$date": "2026-12-03T05:02:20.964Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 0
+},
+{
+  "_id": {
+    "$oid": "6b10f7e37ced8e5e5dd78394"
+  },
+  "materialId": {
+    "$oid": "6b0a73eaaecb370eed3cb9bc"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:17:37.967Z"
+  },
+  "cleanupAttempts": 1,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:02:26.225Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:02:26.225Z"
+  },
+  "fileName": null,
+  "fileSize": null,
+  "fileType": null,
+  "ingestionAttempts": 0,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": null,
+  "updatedAt": {
+    "$date": "2026-12-03T05:17:37.967Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 0
+},
+{
+  "_id": {
+    "$oid": "6b10f8107ced8e5e5dd783ad"
+  },
+  "materialId": {
+    "$oid": "6b10f80faaaa62b3af9e9e06"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:17:38.088Z"
+  },
+  "cleanupAttempts": 1,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:03:11.185Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:12:57.365Z"
+  },
+  "fileName": "PecinovskyOOP.pdf",
+  "fileSize": 6209574,
+  "fileType": "pdf",
+  "ingestionAttempts": 0,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": "f0864beb-b3cc-402d-bb2a-66c1da0fc405.pdf",
+  "updatedAt": {
+    "$date": "2026-12-03T05:17:38.088Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 1
+},
+{
+  "_id": {
+    "$oid": "6b10fa697ced8e5e5dd784b5"
+  },
+  "materialId": {
+    "$oid": "6b10fa68aaaa62b3af9e9e09"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:17:38.233Z"
+  },
+  "cleanupAttempts": 1,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:13:12.539Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:15:28.645Z"
+  },
+  "fileName": "PecinovskyOOP.pdf",
+  "fileSize": 6209574,
+  "fileType": "pdf",
+  "ingestionAttempts": 0,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": "fed39a83-7129-4cdc-a8d2-d2386bd1e785.pdf",
+  "updatedAt": {
+    "$date": "2026-12-03T05:17:38.233Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 1
+},
+{
+  "_id": {
+    "$oid": "6b10fb997ced8e5e5dd78538"
+  },
+  "materialId": {
+    "$oid": "6b10fb98259da78e67663a8f"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-03T05:21:53.418Z"
+  },
+  "cleanupAttempts": 6,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:18:16.461Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-03T05:20:15.699Z"
+  },
+  "fileName": "PecinovskyOOP.pdf",
+  "fileSize": 6209574,
+  "fileType": "pdf",
+  "ingestionAttempts": 1,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": "75a59627-11b5-4125-878f-07ac7e56b12e.pdf",
+  "updatedAt": {
+    "$date": "2026-12-03T05:21:53.418Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 1
+},
+{
+  "_id": {
+    "$oid": "6b10fcab7ced8e5e5dd785c3"
+  },
+  "materialId": {
+    "$oid": "6b10fcaa259da78e67663a92"
+  },
+  "__v": 0,
+  "activeIndexVersion": "v1",
+  "activeStorageKey": "99393392-c018-451e-986d-1f4be2e7da9b.pdf",
+  "activeTotalChunks": 60,
+  "availableForRag": true,
+  "cleanedAt": null,
+  "cleanupAttempts": 0,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "none",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-03T05:22:50.704Z"
+  },
+  "deletedAt": null,
+  "fileName": "UNIT III.pdf",
+  "fileSize": 505623,
+  "fileType": "pdf",
+  "ingestionAttempts": 1,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "ready",
+  "isDeleted": false,
+  "lastCleanupError": null,
+  "lastIngestionError": null,
+  "pendingIndexVersion": null,
+  "storageKey": "99393392-c018-451e-986d-1f4be2e7da9b.pdf",
+  "updatedAt": {
+    "$date": "2026-12-03T05:23:31.791Z"
+  },
+  "verifiedAt": {
+    "$date": "2026-12-03T05:23:31.791Z"
+  },
+  "versionSequence": 1
+},
+{
+  "_id": {
+    "$oid": "6b123ed87ced8e5e5dd81d01"
+  },
+  "materialId": {
+    "$oid": "6b123ed879df02f68114002c"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-04T08:34:18.412Z"
+  },
+  "cleanupAttempts": 72,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-04T04:17:28.684Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-04T07:36:03.409Z"
+  },
+  "fileName": "PecinovskyOOP.pdf",
+  "fileSize": 6209574,
+  "fileType": "pdf",
+  "ingestionAttempts": 5,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": "AI Service is currently busy or temporarily unavailable.",
+  "pendingIndexVersion": null,
+  "storageKey": "2fa08379-d355-487e-a9d9-e21526a3157c.pdf",
+  "updatedAt": {
+    "$date": "2026-12-04T08:34:18.413Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 1
+},
+{
+  "_id": {
+    "$oid": "6b126da17ced8e5e5dd8338a"
+  },
+  "materialId": {
+    "$oid": "6b126da179df02f68114002d"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": {
+    "$date": "2026-12-04T08:33:56.155Z"
+  },
+  "cleanupAttempts": 1,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "completed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-04T07:37:05.515Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-04T08:33:55.585Z"
+  },
+  "fileName": "PecinovskyOOP.pdf",
+  "fileSize": 6209574,
+  "fileType": "pdf",
+  "ingestionAttempts": 5,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": null,
+  "lastIngestionError": "AI Service is currently busy or temporarily unavailable.",
+  "pendingIndexVersion": null,
+  "storageKey": "31a04ca2-50cf-4407-8952-1e46aca9dc94.pdf",
+  "updatedAt": {
+    "$date": "2026-12-04T08:33:56.156Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 1
+},
+{
+  "_id": {
+    "$oid": "6b127b0b7ced8e5e5dd83ad9"
+  },
+  "materialId": {
+    "$oid": "6b127b0b79df02f68114002e"
+  },
+  "__v": 0,
+  "activeIndexVersion": null,
+  "activeStorageKey": null,
+  "activeTotalChunks": 0,
+  "availableForRag": false,
+  "cleanedAt": null,
+  "cleanupAttempts": 100,
+  "cleanupLockToken": null,
+  "cleanupLockedAt": null,
+  "cleanupNextRetryAt": null,
+  "cleanupStatus": "failed",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-12-04T08:34:19.241Z"
+  },
+  "deletedAt": {
+    "$date": "2026-12-04T08:48:25.461Z"
+  },
+  "fileName": "PecinovskyOOP.pdf",
+  "fileSize": 6209574,
+  "fileType": "pdf",
+  "ingestionAttempts": 5,
+  "ingestionLockToken": null,
+  "ingestionLockedAt": null,
+  "ingestionMaxAttempts": 5,
+  "ingestionNextRetryAt": null,
+  "ingestionStatus": "none",
+  "isDeleted": true,
+  "lastCleanupError": "AI Service is unreachable.",
+  "lastIngestionError": "AI Service is currently busy or temporarily unavailable.",
+  "pendingIndexVersion": null,
+  "storageKey": "58fdf868-6c1c-4d1d-b9cc-28e42377f4cc.pdf",
+  "updatedAt": {
+    "$date": "2026-12-04T15:01:39.483Z"
+  },
+  "verifiedAt": null,
+  "versionSequence": 1
+}]

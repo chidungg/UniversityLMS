@@ -1,0 +1,196 @@
+[{
+  "_id": {
+    "$oid": "942c24736bb8032e4fcff786"
+  },
+  "__v": 0,
+  "content": "Welcome to Programming Techniques. Please review the syllabus and course materials.",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-09-26T09:00:00.000Z"
+  },
+  "title": "Welcome to Programming Techniques"
+},
+{
+  "_id": {
+    "$oid": "28f0fae447f6aeec79394b0c"
+  },
+  "__v": 0,
+  "content": "Please keep track of assignment deadlines and quiz schedules in the system.",
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "createdAt": {
+    "$date": "2026-10-21T09:00:00.000Z"
+  },
+  "title": "Course Schedule and Updates"
+},
+{
+  "_id": {
+    "$oid": "0e02ff9226daa85d315c31a5"
+  },
+  "__v": 0,
+  "content": "Welcome to Web Development. Please review the syllabus and course materials.",
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "createdAt": {
+    "$date": "2026-09-26T09:00:00.000Z"
+  },
+  "title": "Welcome to Web Development"
+},
+{
+  "_id": {
+    "$oid": "d8fee880dd6af5a41d68cf1f"
+  },
+  "__v": 0,
+  "content": "Please keep track of assignment deadlines and quiz schedules in the system.",
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "createdAt": {
+    "$date": "2026-10-21T09:00:00.000Z"
+  },
+  "title": "Course Schedule and Updates"
+},
+{
+  "_id": {
+    "$oid": "6e78ae8c1c9c9c2c001b9ed1"
+  },
+  "__v": 0,
+  "content": "Welcome to Database Systems. Please review the syllabus and course materials.",
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "createdAt": {
+    "$date": "2026-09-26T09:00:00.000Z"
+  },
+  "title": "Welcome to Database Systems"
+},
+{
+  "_id": {
+    "$oid": "d0f0ed3934350ce6d3cd0ada"
+  },
+  "__v": 0,
+  "content": "Please keep track of assignment deadlines and quiz schedules in the system.",
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "createdAt": {
+    "$date": "2026-10-21T09:00:00.000Z"
+  },
+  "title": "Course Schedule and Updates"
+},
+{
+  "_id": {
+    "$oid": "8e475fb16e4ada8009274d16"
+  },
+  "__v": 0,
+  "content": "Welcome to Software Engineering. Please review the syllabus and course materials.",
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "createdAt": {
+    "$date": "2026-09-26T09:00:00.000Z"
+  },
+  "title": "Welcome to Software Engineering"
+},
+{
+  "_id": {
+    "$oid": "b46ddcd07129d7c37bf07c70"
+  },
+  "__v": 0,
+  "content": "Welcome to Computer Networks. Please review the syllabus and course materials.",
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "createdAt": {
+    "$date": "2026-09-26T09:00:00.000Z"
+  },
+  "title": "Welcome to Computer Networks"
+},
+{
+  "_id": {
+    "$oid": "b060d7839adfdf738c05994a"
+  },
+  "__v": 0,
+  "content": "Please keep track of assignment deadlines and quiz schedules in the system.",
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "createdAt": {
+    "$date": "2026-10-21T09:00:00.000Z"
+  },
+  "title": "Course Schedule and Updates"
+},
+{
+  "_id": {
+    "$oid": "b52e7c311faa2debf5dd6c8f"
+  },
+  "__v": 0,
+  "content": "Please keep track of assignment deadlines and quiz schedules in the system.",
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "createdAt": {
+    "$date": "2026-10-21T09:00:00.000Z"
+  },
+  "title": "Course Schedule and Updates"
+},
+{
+  "_id": {
+    "$oid": "d7a4385e49015a1f30bcb961"
+  },
+  "__v": 0,
+  "content": "Welcome to Introduction to Artificial Intelligence. Please review the syllabus and course materials.",
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "createdAt": {
+    "$date": "2026-09-26T09:00:00.000Z"
+  },
+  "title": "Welcome to Introduction to Artificial Intelligence"
+},
+{
+  "_id": {
+    "$oid": "ec3e915db5a293bbc50569d5"
+  },
+  "__v": 0,
+  "content": "Welcome to Discrete Mathematics. Please review the syllabus and course materials.",
+  "courseId": {
+    "$oid": "0751f894c79d315d601ac716"
+  },
+  "createdAt": {
+    "$date": "2026-06-02T09:00:00.000Z"
+  },
+  "title": "Welcome to Discrete Mathematics"
+},
+{
+  "_id": {
+    "$oid": "a46c3f96b668d79afded4f53"
+  },
+  "__v": 0,
+  "content": "Please keep track of assignment deadlines and quiz schedules in the system.",
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "createdAt": {
+    "$date": "2026-10-21T09:00:00.000Z"
+  },
+  "title": "Course Schedule and Updates"
+},
+{
+  "_id": {
+    "$oid": "6b07d388db9136a2bc590b49"
+  },
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "title": "Kiểm tra vào 27/11/2026",
+  "content": "vào ngày 27/11 chúng ta có bài kiểm tra, các em chuẩn bị kỹ lưỡng nhé",
+  "createdAt": {
+    "$date": "2026-11-26T06:36:56.637Z"
+  },
+  "__v": 0
+}]

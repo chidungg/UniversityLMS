@@ -1,0 +1,2467 @@
+[{
+  "_id": {
+    "$oid": "879c69a1cb7cef21f43e5e84"
+  },
+  "__v": 12,
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "description": "Covers Variables and Data Types. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-12-28T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which operator is used for strict equality comparison in JavaScript?",
+      "options": [
+        {
+          "id": "A",
+          "text": "=="
+        },
+        {
+          "id": "B",
+          "text": "==="
+        },
+        {
+          "id": "C",
+          "text": "="
+        },
+        {
+          "id": "D",
+          "text": "!=="
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "Which structure is best suited for iterating over array elements?",
+      "options": [
+        {
+          "id": "A",
+          "text": "if"
+        },
+        {
+          "id": "B",
+          "text": "for"
+        },
+        {
+          "id": "C",
+          "text": "switch"
+        },
+        {
+          "id": "D",
+          "text": "try"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "Which keyword declares a reassignable variable in JavaScript?",
+      "options": [
+        {
+          "id": "A",
+          "text": "const"
+        },
+        {
+          "id": "B",
+          "text": "import"
+        },
+        {
+          "id": "C",
+          "text": "let"
+        },
+        {
+          "id": "D",
+          "text": "return"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "Which of the following values is of boolean type?",
+      "options": [
+        {
+          "id": "A",
+          "text": "42"
+        },
+        {
+          "id": "B",
+          "text": "true"
+        },
+        {
+          "id": "C",
+          "text": "hello"
+        },
+        {
+          "id": "D",
+          "text": "null"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What is the result of 3 + 2?",
+      "options": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "32"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-10-18T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 1 — Variables and Data Types"
+},
+{
+  "_id": {
+    "$oid": "a45479d501ff2165cc332aad"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "description": "Covers Data Modeling. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-10-28T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "In MongoDB, what is an individual record typically called?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Row"
+        },
+        {
+          "id": "B",
+          "text": "Document"
+        },
+        {
+          "id": "C",
+          "text": "Sheet"
+        },
+        {
+          "id": "D",
+          "text": "Cell"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "Which field serves as the default unique identifier in MongoDB?",
+      "options": [
+        {
+          "id": "A",
+          "text": "id"
+        },
+        {
+          "id": "B",
+          "text": "key"
+        },
+        {
+          "id": "C",
+          "text": "_id"
+        },
+        {
+          "id": "D",
+          "text": "uuid"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "What is the primary benefit of adding an index?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Decorating data"
+        },
+        {
+          "id": "B",
+          "text": "Faster query execution"
+        },
+        {
+          "id": "C",
+          "text": "Password encryption"
+        },
+        {
+          "id": "D",
+          "text": "Building UI"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "In SQL, which statement is used to retrieve data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SELECT"
+        },
+        {
+          "id": "B",
+          "text": "UPDATE"
+        },
+        {
+          "id": "C",
+          "text": "DELETE"
+        },
+        {
+          "id": "D",
+          "text": "DROP"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What is the purpose of a unique constraint?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Allow duplicates"
+        },
+        {
+          "id": "B",
+          "text": "Prevent duplicate values"
+        },
+        {
+          "id": "C",
+          "text": "Drop collection"
+        },
+        {
+          "id": "D",
+          "text": "Increase RAM"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-10-18T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 1 — Data Modeling"
+},
+{
+  "_id": {
+    "$oid": "9c0d3090ff50f4c57fa6434f"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "description": "Review of Loops and Functions. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-11-20T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which operator is used for strict equality comparison in JavaScript?",
+      "options": [
+        {
+          "id": "A",
+          "text": "=="
+        },
+        {
+          "id": "B",
+          "text": "==="
+        },
+        {
+          "id": "C",
+          "text": "="
+        },
+        {
+          "id": "D",
+          "text": "!=="
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "Which structure is best suited for iterating over array elements?",
+      "options": [
+        {
+          "id": "A",
+          "text": "if"
+        },
+        {
+          "id": "B",
+          "text": "for"
+        },
+        {
+          "id": "C",
+          "text": "switch"
+        },
+        {
+          "id": "D",
+          "text": "try"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "Which keyword declares a reassignable variable in JavaScript?",
+      "options": [
+        {
+          "id": "A",
+          "text": "const"
+        },
+        {
+          "id": "B",
+          "text": "import"
+        },
+        {
+          "id": "C",
+          "text": "let"
+        },
+        {
+          "id": "D",
+          "text": "return"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "Which of the following values is of boolean type?",
+      "options": [
+        {
+          "id": "A",
+          "text": "42"
+        },
+        {
+          "id": "B",
+          "text": "true"
+        },
+        {
+          "id": "C",
+          "text": "hello"
+        },
+        {
+          "id": "D",
+          "text": "null"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What is the result of 3 + 2?",
+      "options": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "32"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-14T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 3 — Review: Loops and Functions"
+},
+{
+  "_id": {
+    "$oid": "ee7f2619bb9db8576b1e9a78"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "description": "Covers Control Flow Structures. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-11-14T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which structure is best suited for iterating over array elements?",
+      "options": [
+        {
+          "id": "A",
+          "text": "if"
+        },
+        {
+          "id": "B",
+          "text": "for"
+        },
+        {
+          "id": "C",
+          "text": "switch"
+        },
+        {
+          "id": "D",
+          "text": "try"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "Which keyword declares a reassignable variable in JavaScript?",
+      "options": [
+        {
+          "id": "A",
+          "text": "const"
+        },
+        {
+          "id": "B",
+          "text": "import"
+        },
+        {
+          "id": "C",
+          "text": "let"
+        },
+        {
+          "id": "D",
+          "text": "return"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "Which of the following values is of boolean type?",
+      "options": [
+        {
+          "id": "A",
+          "text": "42"
+        },
+        {
+          "id": "B",
+          "text": "true"
+        },
+        {
+          "id": "C",
+          "text": "hello"
+        },
+        {
+          "id": "D",
+          "text": "null"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "What is the result of 3 + 2?",
+      "options": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "32"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What construct is used to encapsulate reusable logic into a named block?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Loop"
+        },
+        {
+          "id": "B",
+          "text": "Function"
+        },
+        {
+          "id": "C",
+          "text": "Array"
+        },
+        {
+          "id": "D",
+          "text": "Object"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 2 — Control Flow Structures"
+},
+{
+  "_id": {
+    "$oid": "207f8bbea09a337d4f25a311"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "description": "Covers UML and Use Cases. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-11-14T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "What does a unit test primarily verify?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An individual unit of logic"
+        },
+        {
+          "id": "B",
+          "text": "Entire organization"
+        },
+        {
+          "id": "C",
+          "text": "Physical network cable"
+        },
+        {
+          "id": "D",
+          "text": "Poster design"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What is Git primarily used for?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Version control"
+        },
+        {
+          "id": "B",
+          "text": "Cloud photo storage"
+        },
+        {
+          "id": "C",
+          "text": "Running databases"
+        },
+        {
+          "id": "D",
+          "text": "UX design"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "What is the primary goal of requirement validation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Check correctness and completeness"
+        },
+        {
+          "id": "B",
+          "text": "Increase font size"
+        },
+        {
+          "id": "C",
+          "text": "Delete logs"
+        },
+        {
+          "id": "D",
+          "text": "Change IP address"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "Which modeling standard does a class diagram belong to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UML"
+        },
+        {
+          "id": "B",
+          "text": "CSS"
+        },
+        {
+          "id": "C",
+          "text": "HTML"
+        },
+        {
+          "id": "D",
+          "text": "HTTP"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What engineering practice does a Pull Request facilitate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Code review"
+        },
+        {
+          "id": "B",
+          "text": "Password generation"
+        },
+        {
+          "id": "C",
+          "text": "Automated email dispatch"
+        },
+        {
+          "id": "D",
+          "text": "PDF rendering"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 2 — UML and Use Cases"
+},
+{
+  "_id": {
+    "$oid": "8a6e3c4fdc1e8eaa0f5cd024"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c7c1d3bfacb4b0affbd4df73"
+  },
+  "description": "Covers Requirements Analysis. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-10-28T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "What does a use case primarily describe?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Actor-system interactions"
+        },
+        {
+          "id": "B",
+          "text": "UI colors"
+        },
+        {
+          "id": "C",
+          "text": "RAM configuration"
+        },
+        {
+          "id": "D",
+          "text": "Image formats"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What does a unit test primarily verify?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An individual unit of logic"
+        },
+        {
+          "id": "B",
+          "text": "Entire organization"
+        },
+        {
+          "id": "C",
+          "text": "Physical network cable"
+        },
+        {
+          "id": "D",
+          "text": "Poster design"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "What is Git primarily used for?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Version control"
+        },
+        {
+          "id": "B",
+          "text": "Cloud photo storage"
+        },
+        {
+          "id": "C",
+          "text": "Running databases"
+        },
+        {
+          "id": "D",
+          "text": "UX design"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "What is the primary goal of requirement validation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Check correctness and completeness"
+        },
+        {
+          "id": "B",
+          "text": "Increase font size"
+        },
+        {
+          "id": "C",
+          "text": "Delete logs"
+        },
+        {
+          "id": "D",
+          "text": "Change IP address"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "Which modeling standard does a class diagram belong to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UML"
+        },
+        {
+          "id": "B",
+          "text": "CSS"
+        },
+        {
+          "id": "C",
+          "text": "HTML"
+        },
+        {
+          "id": "D",
+          "text": "HTTP"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-10-18T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 1 — Requirements Analysis"
+},
+{
+  "_id": {
+    "$oid": "6736080b1535a1b636026967"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "description": "Covers Queries and Filtering. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-11-14T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which field serves as the default unique identifier in MongoDB?",
+      "options": [
+        {
+          "id": "A",
+          "text": "id"
+        },
+        {
+          "id": "B",
+          "text": "key"
+        },
+        {
+          "id": "C",
+          "text": "_id"
+        },
+        {
+          "id": "D",
+          "text": "uuid"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What is the primary benefit of adding an index?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Decorating data"
+        },
+        {
+          "id": "B",
+          "text": "Faster query execution"
+        },
+        {
+          "id": "C",
+          "text": "Password encryption"
+        },
+        {
+          "id": "D",
+          "text": "Building UI"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "In SQL, which statement is used to retrieve data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SELECT"
+        },
+        {
+          "id": "B",
+          "text": "UPDATE"
+        },
+        {
+          "id": "C",
+          "text": "DELETE"
+        },
+        {
+          "id": "D",
+          "text": "DROP"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "What is the purpose of a unique constraint?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Allow duplicates"
+        },
+        {
+          "id": "B",
+          "text": "Prevent duplicate values"
+        },
+        {
+          "id": "C",
+          "text": "Drop collection"
+        },
+        {
+          "id": "D",
+          "text": "Increase RAM"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What does a 1-to-N relationship represent?",
+      "options": [
+        {
+          "id": "A",
+          "text": "One-to-Many"
+        },
+        {
+          "id": "B",
+          "text": "One-to-One"
+        },
+        {
+          "id": "C",
+          "text": "No relationship"
+        },
+        {
+          "id": "D",
+          "text": "Many-to-Many"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 2 — Queries and Filtering"
+},
+{
+  "_id": {
+    "$oid": "9fc029b26308a6e4c4f30487"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "description": "Covers React Components. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-11-14T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "What does HTTP status code 201 commonly indicate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Not Found"
+        },
+        {
+          "id": "B",
+          "text": "Created"
+        },
+        {
+          "id": "C",
+          "text": "Unauthorized"
+        },
+        {
+          "id": "D",
+          "text": "Bad Gateway"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What syntax does React use to describe component UI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "JSX"
+        },
+        {
+          "id": "B",
+          "text": "SQL"
+        },
+        {
+          "id": "C",
+          "text": "BSON"
+        },
+        {
+          "id": "D",
+          "text": "CSV"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "What is the default port for the Vite development server?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3000"
+        },
+        {
+          "id": "B",
+          "text": "3306"
+        },
+        {
+          "id": "C",
+          "text": "5173"
+        },
+        {
+          "id": "D",
+          "text": "27017"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "Which data format is most commonly exchanged via REST APIs?",
+      "options": [
+        {
+          "id": "A",
+          "text": "JSON"
+        },
+        {
+          "id": "B",
+          "text": "PNG"
+        },
+        {
+          "id": "C",
+          "text": "MP3"
+        },
+        {
+          "id": "D",
+          "text": "EXE"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "In which layer is Express primarily utilized?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Frontend"
+        },
+        {
+          "id": "B",
+          "text": "Backend"
+        },
+        {
+          "id": "C",
+          "text": "Database engine"
+        },
+        {
+          "id": "D",
+          "text": "Operating system"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 2 — React Components"
+},
+{
+  "_id": {
+    "$oid": "d2fc5cd23c56df48202d9cef"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "description": "Review of Indexing and Optimization. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-11-20T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "In MongoDB, what is an individual record typically called?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Row"
+        },
+        {
+          "id": "B",
+          "text": "Document"
+        },
+        {
+          "id": "C",
+          "text": "Sheet"
+        },
+        {
+          "id": "D",
+          "text": "Cell"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "Which field serves as the default unique identifier in MongoDB?",
+      "options": [
+        {
+          "id": "A",
+          "text": "id"
+        },
+        {
+          "id": "B",
+          "text": "key"
+        },
+        {
+          "id": "C",
+          "text": "_id"
+        },
+        {
+          "id": "D",
+          "text": "uuid"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "What is the primary benefit of adding an index?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Decorating data"
+        },
+        {
+          "id": "B",
+          "text": "Faster query execution"
+        },
+        {
+          "id": "C",
+          "text": "Password encryption"
+        },
+        {
+          "id": "D",
+          "text": "Building UI"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "In SQL, which statement is used to retrieve data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SELECT"
+        },
+        {
+          "id": "B",
+          "text": "UPDATE"
+        },
+        {
+          "id": "C",
+          "text": "DELETE"
+        },
+        {
+          "id": "D",
+          "text": "DROP"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What is the purpose of a unique constraint?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Allow duplicates"
+        },
+        {
+          "id": "B",
+          "text": "Prevent duplicate values"
+        },
+        {
+          "id": "C",
+          "text": "Drop collection"
+        },
+        {
+          "id": "D",
+          "text": "Increase RAM"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-14T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 3 — Review: Indexing and Optimization"
+},
+{
+  "_id": {
+    "$oid": "4b524c8113f0e5e548b70549"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "description": "Covers HTTP and REST. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-10-28T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which HTTP method is typically used to retrieve data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "POST"
+        },
+        {
+          "id": "B",
+          "text": "GET"
+        },
+        {
+          "id": "C",
+          "text": "DELETE"
+        },
+        {
+          "id": "D",
+          "text": "PATCH"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What does HTTP status code 201 commonly indicate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Not Found"
+        },
+        {
+          "id": "B",
+          "text": "Created"
+        },
+        {
+          "id": "C",
+          "text": "Unauthorized"
+        },
+        {
+          "id": "D",
+          "text": "Bad Gateway"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "What syntax does React use to describe component UI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "JSX"
+        },
+        {
+          "id": "B",
+          "text": "SQL"
+        },
+        {
+          "id": "C",
+          "text": "BSON"
+        },
+        {
+          "id": "D",
+          "text": "CSV"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "What is the default port for the Vite development server?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3000"
+        },
+        {
+          "id": "B",
+          "text": "3306"
+        },
+        {
+          "id": "C",
+          "text": "5173"
+        },
+        {
+          "id": "D",
+          "text": "27017"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "Which data format is most commonly exchanged via REST APIs?",
+      "options": [
+        {
+          "id": "A",
+          "text": "JSON"
+        },
+        {
+          "id": "B",
+          "text": "PNG"
+        },
+        {
+          "id": "C",
+          "text": "MP3"
+        },
+        {
+          "id": "D",
+          "text": "EXE"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-10-18T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 1 — HTTP and REST"
+},
+{
+  "_id": {
+    "$oid": "2a436b734415707641876fc5"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "description": "Covers TCP/IP Model. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-10-28T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which transport layer protocol is connection-oriented?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UDP"
+        },
+        {
+          "id": "B",
+          "text": "IP"
+        },
+        {
+          "id": "C",
+          "text": "TCP"
+        },
+        {
+          "id": "D",
+          "text": "ICMP"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What is the primary function of DNS?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Domain name resolution"
+        },
+        {
+          "id": "B",
+          "text": "Video compression"
+        },
+        {
+          "id": "C",
+          "text": "Account creation"
+        },
+        {
+          "id": "D",
+          "text": "Reading CSV files"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "Which layer of the TCP/IP stack does HTTP belong to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Application"
+        },
+        {
+          "id": "B",
+          "text": "Physical"
+        },
+        {
+          "id": "C",
+          "text": "Data Link"
+        },
+        {
+          "id": "D",
+          "text": "Network"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "How many bits are in an IPv4 address?",
+      "options": [
+        {
+          "id": "A",
+          "text": "16"
+        },
+        {
+          "id": "B",
+          "text": "32"
+        },
+        {
+          "id": "C",
+          "text": "64"
+        },
+        {
+          "id": "D",
+          "text": "128"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "Which security mechanism does HTTPS add over HTTP?",
+      "options": [
+        {
+          "id": "A",
+          "text": "TLS"
+        },
+        {
+          "id": "B",
+          "text": "FTP"
+        },
+        {
+          "id": "C",
+          "text": "SMTP"
+        },
+        {
+          "id": "D",
+          "text": "ARP"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-10-18T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 1 — TCP/IP Model"
+},
+{
+  "_id": {
+    "$oid": "87c53ca3ecb1fff8d0516171"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "c40f7b3cb5e7a713cc0e95d3"
+  },
+  "description": "Covers Routing and IP Addressing. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-11-14T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "What is the primary function of DNS?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Domain name resolution"
+        },
+        {
+          "id": "B",
+          "text": "Video compression"
+        },
+        {
+          "id": "C",
+          "text": "Account creation"
+        },
+        {
+          "id": "D",
+          "text": "Reading CSV files"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "Which layer of the TCP/IP stack does HTTP belong to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Application"
+        },
+        {
+          "id": "B",
+          "text": "Physical"
+        },
+        {
+          "id": "C",
+          "text": "Data Link"
+        },
+        {
+          "id": "D",
+          "text": "Network"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "How many bits are in an IPv4 address?",
+      "options": [
+        {
+          "id": "A",
+          "text": "16"
+        },
+        {
+          "id": "B",
+          "text": "32"
+        },
+        {
+          "id": "C",
+          "text": "64"
+        },
+        {
+          "id": "D",
+          "text": "128"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "Which security mechanism does HTTPS add over HTTP?",
+      "options": [
+        {
+          "id": "A",
+          "text": "TLS"
+        },
+        {
+          "id": "B",
+          "text": "FTP"
+        },
+        {
+          "id": "C",
+          "text": "SMTP"
+        },
+        {
+          "id": "D",
+          "text": "ARP"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What is the primary function of a router?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Routing network packets"
+        },
+        {
+          "id": "B",
+          "text": "Text editing"
+        },
+        {
+          "id": "C",
+          "text": "QR code scanning"
+        },
+        {
+          "id": "D",
+          "text": "Password storage"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 2 — Routing and IP Addressing"
+},
+{
+  "_id": {
+    "$oid": "44bc03a60afbe46d54f6ba39"
+  },
+  "__v": 4,
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "description": "Covers Supervised Learning. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-12-14T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "What does overfitting mean in machine learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Model generalizes well"
+        },
+        {
+          "id": "B",
+          "text": "Model fits training data excessively"
+        },
+        {
+          "id": "C",
+          "text": "No parameters present"
+        },
+        {
+          "id": "D",
+          "text": "Empty dataset"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What is the purpose of the test dataset?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Post-training model evaluation"
+        },
+        {
+          "id": "B",
+          "text": "Password storage"
+        },
+        {
+          "id": "C",
+          "text": "API creation"
+        },
+        {
+          "id": "D",
+          "text": "Font changing"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "Which denominator formula is used to calculate Precision?",
+      "options": [
+        {
+          "id": "A",
+          "text": "TP + FP"
+        },
+        {
+          "id": "B",
+          "text": "TP + FN"
+        },
+        {
+          "id": "C",
+          "text": "TN + FN"
+        },
+        {
+          "id": "D",
+          "text": "TP + TN"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "Which algorithm is standard for binary classification?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Logistic Regression"
+        },
+        {
+          "id": "B",
+          "text": "K-means"
+        },
+        {
+          "id": "C",
+          "text": "PCA"
+        },
+        {
+          "id": "D",
+          "text": "Apriori"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What is data leakage in machine learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Information leak from evaluation to training data"
+        },
+        {
+          "id": "B",
+          "text": "Internet connection loss"
+        },
+        {
+          "id": "C",
+          "text": "Hard drive failure"
+        },
+        {
+          "id": "D",
+          "text": "Data encryption"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-08T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 2 — Supervised Learning"
+},
+{
+  "_id": {
+    "$oid": "c12caaa757055c81b7efb962"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "b5a315ba87267c62667a1189"
+  },
+  "description": "Covers AI Overview. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-10-28T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "What type of training data does supervised learning require?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Labeled data"
+        },
+        {
+          "id": "B",
+          "text": "No data needed"
+        },
+        {
+          "id": "C",
+          "text": "Only images"
+        },
+        {
+          "id": "D",
+          "text": "Only audio"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What does overfitting mean in machine learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Model generalizes well"
+        },
+        {
+          "id": "B",
+          "text": "Model fits training data excessively"
+        },
+        {
+          "id": "C",
+          "text": "No parameters present"
+        },
+        {
+          "id": "D",
+          "text": "Empty dataset"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "What is the purpose of the test dataset?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Post-training model evaluation"
+        },
+        {
+          "id": "B",
+          "text": "Password storage"
+        },
+        {
+          "id": "C",
+          "text": "API creation"
+        },
+        {
+          "id": "D",
+          "text": "Font changing"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "Which denominator formula is used to calculate Precision?",
+      "options": [
+        {
+          "id": "A",
+          "text": "TP + FP"
+        },
+        {
+          "id": "B",
+          "text": "TP + FN"
+        },
+        {
+          "id": "C",
+          "text": "TN + FN"
+        },
+        {
+          "id": "D",
+          "text": "TP + TN"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "Which algorithm is standard for binary classification?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Logistic Regression"
+        },
+        {
+          "id": "B",
+          "text": "K-means"
+        },
+        {
+          "id": "C",
+          "text": "PCA"
+        },
+        {
+          "id": "D",
+          "text": "Apriori"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-10-18T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 1 — AI Overview"
+},
+{
+  "_id": {
+    "$oid": "f6f39c74d8f5eeef9843c54a"
+  },
+  "__v": 0,
+  "courseId": {
+    "$oid": "0751f894c79d315d601ac716"
+  },
+  "description": "Covers Propositional Logic. 5 questions, 30 minutes.",
+  "endTime": {
+    "$date": "2026-06-22T23:59:00.000Z"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which logical connective is true only when both operands are true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OR"
+        },
+        {
+          "id": "B",
+          "text": "AND"
+        },
+        {
+          "id": "C",
+          "text": "XOR"
+        },
+        {
+          "id": "D",
+          "text": "IMPLIES"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "How many subsets does a set with 3 elements have?",
+      "options": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "A relation that is reflexive, symmetric, and transitive is called what?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Equivalence relation"
+        },
+        {
+          "id": "B",
+          "text": "Partial order"
+        },
+        {
+          "id": "C",
+          "text": "Function"
+        },
+        {
+          "id": "D",
+          "text": "Bijection"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q4",
+      "type": "single_choice",
+      "prompt": "In how many ways can 3 distinct books be arranged on a shelf?",
+      "options": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "27"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    },
+    {
+      "id": "Q5",
+      "type": "single_choice",
+      "prompt": "What is the sum of vertex degrees in a graph with 5 edges?",
+      "options": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "25"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2
+    }
+  ],
+  "startTime": {
+    "$date": "2026-06-12T08:00:00.000Z"
+  },
+  "timeLimit": 30,
+  "title": "Quiz 1 — Propositional Logic"
+},
+{
+  "_id": {
+    "$oid": "6afdc490960d106c6c95f62b"
+  },
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "title": "Quiz 2 — Control Flow and Iteration",
+  "__v": 0,
+  "description": "Evaluates condition branching, for/while loops, and nested logic constructs.",
+  "endTime": {
+    "$date": "2026-11-23T15:30:23.492Z"
+  },
+  "maxScore": 6,
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which statement skips the current loop iteration and proceeds to the next?",
+      "options": [
+        {
+          "id": "A",
+          "text": "break"
+        },
+        {
+          "id": "B",
+          "text": "continue"
+        },
+        {
+          "id": "C",
+          "text": "return"
+        },
+        {
+          "id": "D",
+          "text": "exit"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2,
+      "explanation": "'continue' terminates execution of statements in the current iteration and continues with the next."
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "What will a while loop do if its initial condition evaluates to false?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Execute once"
+        },
+        {
+          "id": "B",
+          "text": "Never execute the loop body"
+        },
+        {
+          "id": "C",
+          "text": "Throw an error"
+        },
+        {
+          "id": "D",
+          "text": "Execute indefinitely"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2,
+      "explanation": "A while loop tests the condition before executing the body; if false, it never executes."
+    },
+    {
+      "id": "Q3",
+      "type": "single_choice",
+      "prompt": "Which construct is best suited to match a variable against multiple discrete constant values?",
+      "options": [
+        {
+          "id": "A",
+          "text": "switch"
+        },
+        {
+          "id": "B",
+          "text": "while"
+        },
+        {
+          "id": "C",
+          "text": "try-catch"
+        },
+        {
+          "id": "D",
+          "text": "ternary"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2,
+      "explanation": "The switch statement evaluates an expression and matches it to a case clause."
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-16T15:30:23.492Z"
+  },
+  "timeLimit": 20
+},
+{
+  "_id": {
+    "$oid": "6afdc490960d106c6c95f62c"
+  },
+  "courseId": {
+    "$oid": "d36830446a8aacb08126a070"
+  },
+  "title": "Quiz 2 — SQL Joins and Aggregation",
+  "__v": 0,
+  "description": "Upcoming assessment on INNER/OUTER JOINs and GROUP BY clauses.",
+  "endTime": {
+    "$date": "2026-11-28T15:30:23.492Z"
+  },
+  "maxScore": 4,
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which join returns all records from the left table and matched records from the right?",
+      "options": [
+        {
+          "id": "A",
+          "text": "INNER JOIN"
+        },
+        {
+          "id": "B",
+          "text": "LEFT JOIN"
+        },
+        {
+          "id": "C",
+          "text": "CROSS JOIN"
+        },
+        {
+          "id": "D",
+          "text": "RIGHT JOIN"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2,
+      "explanation": "LEFT JOIN returns all rows from the left table and matched records from the right table."
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "Which clause is used to filter groups created by GROUP BY?",
+      "options": [
+        {
+          "id": "A",
+          "text": "WHERE"
+        },
+        {
+          "id": "B",
+          "text": "HAVING"
+        },
+        {
+          "id": "C",
+          "text": "ORDER BY"
+        },
+        {
+          "id": "D",
+          "text": "LIMIT"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2,
+      "explanation": "HAVING is applied after grouping to filter aggregated results."
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-21T15:30:23.492Z"
+  },
+  "timeLimit": 25
+},
+{
+  "_id": {
+    "$oid": "6afdc490960d106c6c95f62d"
+  },
+  "courseId": {
+    "$oid": "fc179c0f258a8313305b2929"
+  },
+  "title": "Quiz 1 — HTTP Protocol and RESTful Concepts",
+  "__v": 0,
+  "description": "Past assessment evaluating knowledge of HTTP methods and status codes.",
+  "endTime": {
+    "$date": "2026-11-11T15:30:23.492Z"
+  },
+  "maxScore": 4,
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single_choice",
+      "prompt": "Which HTTP status code signifies that a requested resource was created successfully?",
+      "options": [
+        {
+          "id": "A",
+          "text": "200 OK"
+        },
+        {
+          "id": "B",
+          "text": "201 Created"
+        },
+        {
+          "id": "C",
+          "text": "204 No Content"
+        },
+        {
+          "id": "D",
+          "text": "301 Moved"
+        }
+      ],
+      "correctOptionId": "B",
+      "points": 2,
+      "explanation": "201 Created indicates the request has been fulfilled and a new resource has been created."
+    },
+    {
+      "id": "Q2",
+      "type": "single_choice",
+      "prompt": "Which HTTP method should be used to partially update an existing resource?",
+      "options": [
+        {
+          "id": "A",
+          "text": "GET"
+        },
+        {
+          "id": "B",
+          "text": "POST"
+        },
+        {
+          "id": "C",
+          "text": "PATCH"
+        },
+        {
+          "id": "D",
+          "text": "PUT"
+        }
+      ],
+      "correctOptionId": "C",
+      "points": 2,
+      "explanation": "PATCH applies partial modifications to a resource."
+    }
+  ],
+  "startTime": {
+    "$date": "2026-11-04T15:30:23.492Z"
+  },
+  "timeLimit": 15
+},
+{
+  "_id": {
+    "$oid": "6b0a74a4aecb370eed3cb9bf"
+  },
+  "courseId": {
+    "$oid": "a462dbb12dd5befa36bf130c"
+  },
+  "title": "Week 02 — abc",
+  "description": "",
+  "startTime": {
+    "$date": "2026-11-28T06:28:00.000Z"
+  },
+  "endTime": {
+    "$date": "2026-12-05T16:59:00.000Z"
+  },
+  "timeLimit": 30,
+  "maxScore": 2,
+  "questions": [
+    {
+      "id": "q-1v9s96u-7ps4hw",
+      "type": "single_choice",
+      "prompt": "abcd",
+      "options": [
+        {
+          "id": "A",
+          "text": "a"
+        },
+        {
+          "id": "B",
+          "text": "b"
+        },
+        {
+          "id": "C",
+          "text": "c"
+        },
+        {
+          "id": "D",
+          "text": "d"
+        }
+      ],
+      "correctOptionId": "A",
+      "points": 2,
+      "explanation": null
+    }
+  ],
+  "__v": 4
+}]
