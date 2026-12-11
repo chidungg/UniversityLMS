@@ -9,7 +9,7 @@ export const materialStorageDir = fileURLToPath(new URL("../../private-materials
 export const MAX_MATERIAL_FILE_SIZE = 50 * 1024 * 1024;
 const legacyRoots = ["demo-assets", "uploads"].map((dir) => fileURLToPath(new URL(`../../${dir}`, import.meta.url)));
 
-function storedFilePath(key) {
+export function storedFilePath(key) {
   if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.[a-z0-9]+$/.test(key)) {
     throw authError(400, "INVALID_MATERIAL_LOCATION", "Invalid file location format or access denied.");
   }

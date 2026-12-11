@@ -42,7 +42,15 @@ Mở `backend/.env` và cập nhật các biến môi trường:
 
 ## 3. Khởi chạy Server
 
-Chạy migration tạo index xác thực (bắt buộc ở lần thiết lập đầu tiên):
+Để chạy bộ demo trên MongoDB local, khởi động MongoDB và đặt `MONGO_URI` trong `backend/.env` trỏ vào database local. Sau đó chạy lệnh sau trong `backend`.
+
+```powershell
+npm run seed
+```
+
+Lệnh nạp dữ liệu từ `seed-data/`, chép 12 PDF từ `seed-data/materials/` vào `private-materials.local/` và tạo index xác thực. Chạy seed với database demo riêng vì lệnh thay toàn bộ bản ghi trong các collection có dữ liệu mẫu. Khi thiếu `MONGO_URI`, lệnh seed kết nối tới MongoDB tại `127.0.0.1:27017`. Dùng MongoDB local chạy Replica Set nếu demo các thao tác cần transaction.
+
+Nếu khởi tạo backend mà bỏ qua bộ seed, chạy migration tạo index xác thực:
 
 ```powershell
 npm run migrate:auth
